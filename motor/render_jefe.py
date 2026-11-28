@@ -1122,7 +1122,77 @@ def w5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Parte 12: preparar una reunión difícil con el jefe ----------
+P12_ITEMS = ["Más tiempo para el proyecto", "Los 3 clientes nuevos que cerré", "Las horas extra de octubre",
+             "Un cambio de tareas", "Los números del trimestre", "La capacitación que pedí"]
+
+
+def p12s1(im, d, t):
+    card(d, (90, 320, 990, 520), fill=(255, 255, 255), outline=(200, 205, 215), r=26)
+    d.rounded_rectangle((90, 320, 990, 395), 26, fill=RED)
+    d.rectangle((90, 365, 990, 395), fill=RED)
+    ctext(d, 330, "MAÑANA · 10:00", font("Black", 46), WHITE, 90, 990)
+    ctext(d, 420, "Reunión con tu jefe", font("ExtraBold", 54), (40, 50, 70), 90, 990)
+    n = max(1, 10 - int(t * 0.8))
+    d.rounded_rectangle((330, 560, 750, 690), 40, fill=AMBER)
+    ctext(d, 582, f"{n} MIN", font("Black", 72), BG, 330, 750)
+    d.text((110, 740), "Lo que querías decir:", font=font("Bold", 44), fill=MUTED)
+    for i, txt in enumerate(P12_ITEMS):
+        yy = 820 + i * 90
+        p = prog(t, 0.1 + i * 0.25, 0.25)
+        if p <= 0:
+            continue
+        gone = i % 2 == 1 and t > DURS[0] * 0.55
+        f = font("Medium", 44)
+        c = mix((110, 115, 130), p) if gone else mix(WHITE, p)
+        d.ellipse((120, yy + 16, 140, yy + 36), fill=c)
+        d.text((165, yy), txt, font=f, fill=c)
+        if gone:
+            g = prog(t, DURS[0] * 0.55 + (i // 2) * 0.2, 0.3)
+            w = d.textlength(txt, font=f)
+            d.line((160, yy + 28, 160 + (w + 10) * g, yy + 28), fill=RED, width=7)
+    if t > DURS[0] * 0.7:
+        d.rounded_rectangle((250, 1370, 830, 1460), 30, fill=RED)
+        ctext(d, 1385, "Te olvidás la mitad", font("Black", 50), WHITE, 250, 830)
+    stamp(d, t)
+
+
+P12_OBJ = ["\"No hay presupuesto\"", "\"Ahora no es el momento\"", "\"¿Y quién hace lo tuyo?\"",
+           "\"Todos están igual\"", "\"Volvamos a hablar en marzo\""]
+
+
+def p12s3(im, d, t):
+    d.text((90, 320), "Tu plan", font=font("Black", 60), fill=WHITE)
+    card(d, (50, 410, 1030, 560), fill=(255, 255, 255), outline=(200, 205, 215), r=22)
+    d.text((80, 425), "TU PEDIDO · 1 FRASE", font=font("ExtraBold", 30), fill=(205, 110, 70))
+    p = prog(t, 0.1, 0.3)
+    d.text((80, 475), "Dos semanas más para el proyecto X.", font=font("Bold", 40), fill=mix((40, 50, 70), p))
+    p2 = prog(t, DURS[2] * 0.2, 0.3)
+    if p2 > 0:
+        card(d, (50, 590, 1030, 800), fill=mix(CARD, p2), outline=mix(LINE, p2), r=22)
+        d.text((80, 605), "3 ARGUMENTOS", font=font("ExtraBold", 30), fill=mix(GREEN, p2))
+        for i, a in enumerate(["1. Entró un cliente nuevo", "2. Faltan datos de otra área", "3. Lo demás va en fecha"]):
+            pp = prog(t, DURS[2] * 0.2 + i * 0.2, 0.25)
+            d.text((80, 650 + i * 48), a, font=font("Medium", 36), fill=mix(WHITE, pp))
+    p3 = prog(t, DURS[2] * 0.45, 0.3)
+    if p3 > 0:
+        card(d, (50, 830, 1030, 1420), fill=mix(CARD, p3), outline=mix(AMBER, p3), r=22, width=3)
+        d.text((80, 845), "5 OBJECIONES (CON RESPUESTA)", font=font("ExtraBold", 30), fill=mix(AMBER, p3))
+        for i, o in enumerate(P12_OBJ):
+            pp = prog(t, DURS[2] * 0.45 + i * 0.22, 0.25)
+            if pp <= 0:
+                continue
+            yy = 905 + i * 100
+            d.text((80, yy), o, font=font("Bold", 38), fill=mix(WHITE, pp))
+            d.text((80, yy + 46), "→ respuesta lista", font=font("Medium", 30), fill=mix(GREEN, pp))
+
+
+P12_PROMPT = ("Ahora hacé de mi jefe. Sé duro y decime que no. Haceme las objeciones de a una y esperá mi respuesta. "
+              "Al final, decime qué respuesta mía sonó débil y cómo decirla mejor.")
+
+
 PARTS = {
+    12: [p12s1, chat_scene("Se lo contás a Claude", "Mañana le pido a mi jefe dos semanas más para el proyecto. Entró un cliente nuevo y faltan datos de otra área.", None), p12s3, prompt_scene(P12_PROMPT), s5],
     "sitio": [w1, w2, w3, w4, w5],
     11: [p11s1, chat_scene("Le pasás las fotos", "Armame la rendición de gastos de noviembre con estos tickets.", "23 fotos"), p11s3, prompt_scene(P11_PROMPT), s5],
     10: [p10s1, chat_scene("Le subís el PDF", "Resumime este informe en una carilla para mi jefe, que tiene que decidir si renueva el proveedor.", "Adjunto: informe.pdf"), p10s3, prompt_scene(P10_PROMPT), s5],
