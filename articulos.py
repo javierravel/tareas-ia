@@ -880,4 +880,48 @@ ARTICULOS = [
 ("¿Cada cuánto conviene correrlo?", "Una vez por día alcanza. Más seguido solo te trae los mismos videos."),
 ],
 },
+{
+"slug": "sitio-gratis-en-github-pages-con-ia",
+"num": 21,
+"titulo": "Cómo armar un sitio gratis con IA en GitHub Pages (sin saber programar)",
+"corto": "Un sitio gratis en GitHub Pages",
+"desc": "Este mismo sitio lo armó Claude: 21 tareas, cada una con su prompt y su video, publicado en GitHub Pages sin pagar hosting. El paso a paso y el prompt para hacer el tuyo.",
+"video": None,
+"fecha": "2026-11-28",
+"cuerpo": """
+<p>Este sitio que estás leyendo lo armó Claude. Tiene 21 tareas de IA, cada una con el problema, el prompt para copiar y el video donde la muestro, y el hosting me sale cero dólares: está publicado en GitHub Pages, que es gratis para sitios públicos.</p>
+
+<h2>Qué necesitás</h2>
+<ul>
+<li>Una cuenta gratis de GitHub.</li>
+<li>Claude (o la IA que uses) para que escriba las páginas.</li>
+<li>El contenido: una lista de lo que querés publicar (recetas, servicios, tutoriales, tus videos).</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Pegá el prompt de abajo cambiando [TEMA] por lo tuyo. Pedile que te arme las páginas en HTML simple, sin nada que instalar.</li>
+<li>Creá un repositorio público en GitHub y subí los archivos (se pueden arrastrar desde el navegador con \"Add file → Upload files\").</li>
+<li>En el repositorio, entrá a Settings → Pages, elegí la rama main y guardá. En un par de minutos tenés la dirección usuario.github.io/nombre-del-repo.</li>
+<li>Para sumar una página nueva, pedile a Claude solo esa página y la subís igual. Yo tengo una tarea programada que, cuando sale un video nuevo, le agrega su página; yo reviso y apruebo.</li>
+</ol>
+
+{prompt}
+
+<h2>El truco: una plantilla y una lista</h2>
+<p>Pedile primero una sola página de ejemplo y corregila hasta que te guste. Después pedile que use esa misma plantilla para cada elemento de tu lista. Así todas las páginas quedan iguales y agregar una nueva es un pedido de una línea.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Subir datos privados.</b> En un repositorio público todo se ve: nada de contraseñas, teléfonos ni archivos internos.</li>
+<li><b>Pedir todo de una.</b> Un sitio entero en un solo pedido sale genérico. Mejor una página modelo y después el resto.</li>
+<li><b>Olvidarte de revisar.</b> Leé cada página antes de subirla: la IA puede inventar un dato o un link.</li>
+</ul>
+""",
+"prompt": "Armame un sitio simple para publicar gratis en GitHub Pages con una lista de [TEMA]. Cada página tiene: el problema, un prompt para copiar y un video de YouTube incrustado. Explicame paso a paso cómo subirlo sin saber programar.",
+"faq": [
+("¿De verdad es gratis?", "Sí: GitHub Pages no cobra por publicar un sitio desde un repositorio público. Si querés un dominio propio (.com), eso sí se paga aparte."),
+("¿Necesito saber HTML?", "No. Claude escribe los archivos; vos los subís y le pedís cambios en castellano."),
+],
+},
 ]

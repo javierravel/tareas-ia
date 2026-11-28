@@ -1013,7 +1013,117 @@ P11_PROMPT = ("Te paso las fotos de mis tickets. Armá una planilla con fecha, c
               "Si un ticket no se lee bien, no adivines: marcalo como 'a revisar'.")
 
 
+# ---------- Short suelto: "Claude me armó un sitio con 21 tareas (hosting: 0 dólares)" (28/11) ----------
+W_TASKS = ["Informe → diapositivas", "Plantillas de WhatsApp", "Manual de la tarea", "Mensaje diario n8n", "Formulario → planilla",
+           "Fórmulas de Excel", "Resumir 40 mails", "Cliente enojado", "Acta del pizarrón", "Nota de voz → mail",
+           "Mail en inglés", "Planificar la semana", "Tareas programadas", "Resumir un PDF", "Gastos desde tickets",
+           "Reunión difícil", "Descripción de puesto", "Presupuesto", "Gráfico desde Excel", "Radar de virales", "Un sitio gratis"]
+
+
+def browser(d, y0, y1, url):
+    card(d, (50, y0, 1030, y1), fill=(250, 250, 252), outline=(200, 205, 215), r=26)
+    d.rounded_rectangle((50, y0, 1030, y0 + 90), 26, fill=(228, 232, 240))
+    d.rectangle((50, y0 + 60, 1030, y0 + 90), fill=(228, 232, 240))
+    for i, c in enumerate([(239, 68, 68), (245, 181, 68), (34, 197, 94)]):
+        d.ellipse((85 + i * 45, y0 + 30, 113 + i * 45, y0 + 58), fill=c)
+    d.rounded_rectangle((240, y0 + 20, 1000, y0 + 70), 22, fill=(255, 255, 255))
+    d.text((265, y0 + 27), url, font=font("Medium", 32), fill=(80, 90, 110))
+
+
+def tile(d, x, y, n, txt, a=1.0, new=False):
+    col = (205, 110, 70) if new else (40, 50, 70)
+    d.rounded_rectangle((x, y, x + 280, y + 120), 16, fill=mix((255, 255, 255), a), outline=mix((205, 110, 70) if new else (215, 220, 230), a), width=4 if new else 2)
+    d.text((x + 18, y + 12), f"#{n}", font=font("Black", 36), fill=mix((205, 110, 70), a))
+    for j, ln in enumerate(wrap(d, txt, font("Bold", 26), 245)[:2]):
+        d.text((x + 18, y + 56 + j * 30), ln, font=font("Bold", 26), fill=mix(col, a))
+
+
+def w1(im, d, t):
+    browser(d, 300, 1440, "javierravel.github.io/tareas-ia")
+    d.text((100, 420), "Tareas con IA", font=font("Black", 64), fill=(30, 40, 60))
+    k = int(min(21, 1 + t * 21 / max(1.0, DURS[0] * 0.55)))
+    for i in range(k):
+        col, row = i % 3, i // 3
+        tile(d, 85 + col * 310, 520 + row * 132, i + 1, W_TASKS[i])
+    p = prog(t, DURS[0] * 0.6, 0.35)
+    if p > 0:
+        s = 1 + 0.2 * (1 - p)
+        d.rounded_rectangle((150, 1180, 930, 1400), 40, fill=mix((34, 160, 90), p))
+        ctext(d, 1195, "Hosting", font("Bold", 56), mix(WHITE, p), 150, 930)
+        ctext(d, 1260, "US$ 0", font("Black", int(110 * s)), mix(WHITE, p), 150, 930)
+    stamp(d, t)
+
+
+def w2(im, d, t):
+    browser(d, 300, 1440, "…/tareas-ia/radar-de-videos-virales-con-ia")
+    d.text((100, 420), "Tarea #20", font=font("Bold", 40), fill=(205, 110, 70))
+    d.text((100, 470), "Radar de videos virales", font=font("Black", 56), fill=(30, 40, 60))
+    blocks = [("El problema", (239, 68, 68)), ("El prompt para copiar", (245, 181, 68)), ("El video", (96, 165, 250))]
+    for i, (name, c) in enumerate(blocks):
+        p = prog(t, 0.3 + i * DURS[1] * 0.2, 0.3)
+        y = 580 + i * 270
+        d.rounded_rectangle((100, y, 980, y + 240), 22, fill=(255, 255, 255), outline=mix(c, p) if p > 0 else (220, 225, 232), width=6 if p > 0 else 2)
+        if i == 2:
+            d.rounded_rectangle((130, y + 30, 450, y + 210), 16, fill=(40, 50, 70))
+            d.polygon([(265, y + 85), (265, y + 155), (325, y + 120)], fill=WHITE)
+        else:
+            for j in range(3):
+                d.rounded_rectangle((130, y + 100 + j * 40, 130 + [700, 620, 460][j], y + 118 + j * 40), 9, fill=(225, 228, 235))
+        if p > 0:
+            d.rounded_rectangle((490 if i == 2 else 130, y + 25, (490 if i == 2 else 130) + d.textlength(name, font=font("Black", 44)) + 40, y + 85), 18, fill=mix(c, p))
+            d.text(((490 if i == 2 else 130) + 20, y + 30), name, font=font("Black", 44), fill=mix(BG, p))
+
+
+def w3(im, d, t):
+    ctext(d, 330, "SIN ESCRIBIR CÓDIGO", font("Black", 66), WHITE)
+    card(d, (80, 460, 1000, 1000), fill=(250, 249, 245), outline=(225, 220, 205), r=30)
+    d.text((130, 495), "Claude", font=font("Black", 48), fill=(205, 110, 70))
+    msg = "Armame un sitio con mis tareas de IA y publicalo gratis en GitHub Pages."
+    n = int(len(msg) * min(1.0, max(0.0, t / max(0.8, DURS[2] * 0.45))))
+    f = font("Medium", 44)
+    lines = wrap(d, msg, f, 640)
+    d.rounded_rectangle((240, 600, 960, 660 + 60 * len(lines)), 28, fill=(232, 226, 210))
+    for i, ln in enumerate(wrap(d, msg[:n], f, 640)):
+        d.text((280, 630 + i * 60), ln, font=f, fill=(40, 40, 40))
+    p = prog(t, DURS[2] * 0.55, 0.35)
+    if p > 0:
+        s = 1 + 0.15 * (1 - p)
+        d.rounded_rectangle((120, 1060, 960, 1330), 36, fill=mix((34, 160, 90), p))
+        ctext(d, 1085, "Publicado ✓", font("Black", int(90 * s)), mix(WHITE, p), 120, 960)
+        ctext(d, 1205, "GitHub Pages · gratis", font("Bold", 56), mix(WHITE, p), 120, 960)
+
+
+def w4(im, d, t):
+    worker_card(d, t, 300, "VIRAL DEL DÍA", "21:43", (245, 181, 68))
+    d.text((90, 570), "Video nuevo → página nueva", font=font("Bold", 46), fill=MUTED)
+    for i in range(12):
+        col, row = i % 3, i // 3
+        n = 10 + i
+        if n == 21:
+            p = prog(t, DURS[3] * 0.35, 0.35)
+            if p > 0:
+                tile(d, 85 + col * 310, 650 + row * 132, n, W_TASKS[n - 1], p, new=True)
+            continue
+        tile(d, 85 + col * 310, 650 + row * 132, n, W_TASKS[n - 1])
+    p2 = prog(t, DURS[3] * 0.7, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((180, 1200, 900, 1330), 34, fill=mix(GREEN, p2))
+        ctext(d, 1225, "Yo solo apruebo ✓", font("Black", 62), mix(BG, p2), 180, 900)
+
+
+def w5(im, d, t):
+    ctext(d, 560, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 700, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 950, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1025, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1160 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "sitio": [w1, w2, w3, w4, w5],
     11: [p11s1, chat_scene("Le pasás las fotos", "Armame la rendición de gastos de noviembre con estos tickets.", "23 fotos"), p11s3, prompt_scene(P11_PROMPT), s5],
     10: [p10s1, chat_scene("Le subís el PDF", "Resumime este informe en una carilla para mi jefe, que tiene que decidir si renueva el proveedor.", "Adjunto: informe.pdf"), p10s3, prompt_scene(P10_PROMPT), s5],
     "radar": [r1, r2, r3, r4, r5],
