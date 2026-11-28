@@ -657,7 +657,7 @@ ARTICULOS = [
 "titulo": "Cómo preparar una reunión difícil con tu jefe usando IA",
 "corto": "Reunión difícil con el jefe",
 "desc": "Pedir un aumento, decir que no llegás con un proyecto o plantear un problema: la IA te ayuda a ordenar los argumentos y a ensayar las preguntas incómodas antes de entrar. Prompt para copiar.",
-"video": "W5FF8xPJcc0",
+"video": "O4tIM6bUGi4",
 "fecha": "2026-11-26",
 "cuerpo": """
 <p>Tenés que pedirle a tu jefe algo incómodo: más tiempo para un proyecto, un cambio de tareas, una revisión de sueldo. Lo pensás toda la semana y, cuando entrás, te olvidás de la mitad. La IA no va a la reunión por vos, pero te deja entrar preparado.</p>
@@ -690,7 +690,7 @@ ARTICULOS = [
 <li><b>Cuidá los datos de otros.</b> Si hablás de compañeros, no hace falta poner nombres.</li>
 </ul>
 
-<p>En este video te muestro una tarea parecida: responder a un cliente enojado sin frases de robot. El método es el mismo: contexto, tono y que te lo ordene.</p>
+<p>En este video te muestro esta misma tarea: le contás a Claude qué querés pedir, te arma el pedido, los tres argumentos y las cinco objeciones, y después hace de tu jefe para que ensayes.</p>
 """,
 "prompt": "Tengo una reunión con mi jefe para [lo que quiero pedir o plantear]. Contexto: [situación, fechas, resultados concretos]. Armame: mi pedido en una frase, tres argumentos ordenados con hechos, y las cinco objeciones más probables de mi jefe con una respuesta corta para cada una. Tono: respetuoso y firme, sin sonar a reclamo.",
 "faq": [
