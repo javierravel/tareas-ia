@@ -886,7 +886,7 @@ ARTICULOS = [
 "titulo": "Cómo armar un sitio gratis con IA en GitHub Pages (sin saber programar)",
 "corto": "Un sitio gratis en GitHub Pages",
 "desc": "Este mismo sitio lo armó Claude: 21 tareas, cada una con su prompt y su video, publicado en GitHub Pages sin pagar hosting. El paso a paso y el prompt para hacer el tuyo.",
-"video": None,
+"video": "-kwpGYJM2C0",
 "fecha": "2026-11-28",
 "cuerpo": """
 <p>Este sitio que estás leyendo lo armó Claude. Tiene 21 tareas de IA, cada una con el problema, el prompt para copiar y el video donde la muestro, y el hosting me sale cero dólares: está publicado en GitHub Pages, que es gratis para sitios públicos.</p>
