@@ -736,7 +736,10 @@ ARTICULOS = [
 <li><b>Revisión final de RR. HH.</b> Cada empresa tiene su formato y sus reglas: usá el texto de la IA como borrador.</li>
 </ul>
 
-<p>En este video te muestro una tarea parecida: armar el manual de la tarea que solo vos sabés hacer. También parte de contarle a la IA cómo es el trabajo de verdad.</p>
+<h2>Segundo pedido: que tache lo que sobra</h2>
+<p>Con el aviso armado, pedile: "Revisá los requisitos de este aviso y tachá los que no son imprescindibles para hacer bien las tareas. Explicame por qué sacaste cada uno. No inventes beneficios que no te di." Así no espantás a buenos candidatos por un requisito de más, y lo que ofrece la empresa sale de lo que vos le pasaste, no de su imaginación.</p>
+
+<p>En este video te muestro esta misma tarea: la descripción vieja de seis años, las notas que le pegás a Claude, el aviso con cinco tareas reales y cuatro requisitos, y el truco de pedirle que tache lo que no es imprescindible.</p>
 """,
 "prompt": "Escribí la descripción del puesto de [nombre del puesto] en [tipo de empresa]. Esto es lo que hace en una semana normal: [tareas]. Indispensable: [lo que tiene que saber]. Deseable: [lo que suma]. Incluí: objetivo del puesto en 2 renglones, tareas principales que empiecen con un verbo, requisitos, deseables, una versión corta para publicar y 3 preguntas para la entrevista. No incluyas requisitos de edad, género ni estado civil.",
 "faq": [

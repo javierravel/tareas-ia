@@ -1190,8 +1190,69 @@ def p12s3(im, d, t):
 P12_PROMPT = ("Ahora hacé de mi jefe. Sé duro y decime que no. Haceme las objeciones de a una y esperá mi respuesta. "
               "Al final, decime qué respuesta mía sonó débil y cómo decirla mejor.")
 
+# ---------- Parte 13: descripción de puesto para una búsqueda ----------
+P13_OLD = ["Manejo de fax y télex", "Excel 2010", "Inglés avanzado (excluyente)", "10 años de experiencia",
+           "Disponibilidad full time sábados", "Archivo en papel"]
+
+
+def p13s1(im, d, t):
+    card(d, (80, 320, 1000, 1330), fill=(250, 248, 240), outline=(200, 195, 180), r=18)
+    d.text((120, 350), "DESCRIPCIÓN DEL PUESTO", font=font("ExtraBold", 40), fill=(90, 90, 100))
+    d.text((120, 410), "Asistente administrativo/a", font=font("Black", 52), fill=(40, 50, 70))
+    d.text((120, 480), "Última edición: marzo 2020", font=font("Medium", 38), fill=(140, 120, 90))
+    d.line((120, 545, 960, 545), fill=(210, 205, 190), width=3)
+    for i, txt in enumerate(P13_OLD):
+        yy = 580 + i * 95
+        p = prog(t, 0.1 + i * 0.2, 0.25)
+        if p <= 0:
+            continue
+        d.ellipse((125, yy + 16, 145, yy + 36), fill=mix((150, 150, 160), p))
+        d.text((170, yy), txt, font=font("Medium", 44), fill=mix((90, 90, 100), p))
+    p = prog(t, DURS[0] * 0.45, 0.3)
+    if p > 0:
+        s = 1 + 0.25 * (1 - p)
+        d.rounded_rectangle((200, 1170, 880, 1290), 30, fill=mix(RED, p))
+        ctext(d, 1190, "6 AÑOS SIN TOCAR", font("Black", int(60 * min(s, 1.2))), mix(WHITE, p), 200, 880)
+    if t > DURS[0] * 0.65:
+        d.rounded_rectangle((230, 1350, 850, 1440), 30, fill=AMBER)
+        ctext(d, 1363, "Hay que publicar HOY", font("Black", 50), BG, 230, 850)
+    stamp(d, t)
+
+
+P13_TAREAS = ["1. Cargar facturas en el sistema", "2. Responder mails de proveedores", "3. Armar la agenda del equipo",
+              "4. Pedir y controlar compras", "5. Preparar reportes mensuales"]
+P13_REQ = ["Excel o Google Sheets", "Buena redacción", "Orden con los plazos", "1 año en tareas parecidas"]
+
+
+def p13s3(im, d, t):
+    d.text((90, 320), "Tu aviso", font=font("Black", 60), fill=WHITE)
+    p = prog(t, 0.1, 0.3)
+    card(d, (50, 410, 1030, 760), fill=mix(CARD, p), outline=mix(GREEN, p), r=22, width=3)
+    d.text((80, 425), "5 TAREAS REALES", font=font("ExtraBold", 32), fill=mix(GREEN, p))
+    for i, a in enumerate(P13_TAREAS):
+        pp = prog(t, 0.2 + i * 0.18, 0.25)
+        d.text((80, 478 + i * 54), a, font=font("Medium", 38), fill=mix(WHITE, pp))
+    p2 = prog(t, DURS[2] * 0.4, 0.3)
+    if p2 > 0:
+        card(d, (50, 790, 1030, 1080), fill=mix(CARD, p2), outline=mix(AMBER, p2), r=22, width=3)
+        d.text((80, 805), "4 REQUISITOS", font=font("ExtraBold", 32), fill=mix(AMBER, p2))
+        for i, a in enumerate(P13_REQ):
+            pp = prog(t, DURS[2] * 0.4 + i * 0.18, 0.25)
+            d.text((80, 858 + i * 54), "✓ " + a, font=font("Medium", 38), fill=mix(WHITE, pp))
+    p3 = prog(t, DURS[2] * 0.7, 0.3)
+    if p3 > 0:
+        card(d, (50, 1110, 1030, 1400), fill=mix(CARD, p3), outline=mix((96, 165, 250), p3), r=22, width=3)
+        d.text((80, 1125), "QUÉ OFRECE LA EMPRESA", font=font("ExtraBold", 32), fill=mix((96, 165, 250), p3))
+        for i, a in enumerate(["Lo que vos le pasaste:", "horario, modalidad y beneficios reales"]):
+            d.text((80, 1180 + i * 56), a, font=font("Medium", 38), fill=mix(WHITE if i else MUTED, p3))
+
+
+P13_PROMPT = ("Revisá los requisitos de este aviso y tachá los que no son imprescindibles para hacer bien las 5 tareas. "
+              "Explicame por qué sacaste cada uno. No inventes beneficios que no te di.")
+
 
 PARTS = {
+    13: [p13s1, chat_scene("Se lo pegás a Claude", "Estas son las notas de mi jefe y lo que hace hoy la persona en el puesto. Armame el aviso para publicar la búsqueda.", "notas.txt"), p13s3, prompt_scene(P13_PROMPT), s5],
     12: [p12s1, chat_scene("Se lo contás a Claude", "Mañana le pido a mi jefe dos semanas más para el proyecto. Entró un cliente nuevo y faltan datos de otra área.", None), p12s3, prompt_scene(P12_PROMPT), s5],
     "sitio": [w1, w2, w3, w4, w5],
     11: [p11s1, chat_scene("Le pasás las fotos", "Armame la rendición de gastos de noviembre con estos tickets.", "23 fotos"), p11s3, prompt_scene(P11_PROMPT), s5],
