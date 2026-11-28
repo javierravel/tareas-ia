@@ -704,7 +704,7 @@ ARTICULOS = [
 "titulo": "Cómo escribir una descripción de puesto con IA en 5 minutos",
 "corto": "Descripción de puesto",
 "desc": "Contale a la IA qué hace la persona en el día a día y te escribe la descripción del puesto: tareas, requisitos, lo deseable y el aviso para publicar. Prompt para copiar.",
-"video": "qNwSzF7oj5o",
+"video": "_jGxsG1_zCY",
 "fecha": "2026-11-26",
 "cuerpo": """
 <p>Se va alguien del equipo, o entra presupuesto para una persona nueva, y te piden "pasame la descripción del puesto para Recursos Humanos". Empezar de cero en una hoja en blanco cuesta. Contarle a la IA qué hace esa persona, no.</p>
