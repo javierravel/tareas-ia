@@ -1020,4 +1020,52 @@ ARTICULOS = [
 ("¿Puedo subir un contrato de mi empresa?", "Primero fijate qué permite tu empresa con documentos confidenciales. Si tiene datos personales, tapalos antes de subirlo."),
 ],
 },
+{
+"slug": "responder-licitacion-con-ia",
+"num": 24,
+"titulo": "Cómo armar la respuesta a una licitación con IA (sin que invente precios ni plazos)",
+"corto": "Responder una licitación",
+"desc": "Pasale el pliego a la IA y que te arme la lista de todo lo que piden, con la página de cada requisito y qué papel va en cada uno. Después, un borrador de cada respuesta con los precios y plazos en blanco para que los pongas vos.",
+"video": "WdA4009rdX0",
+"fecha": "2026-11-30",
+"cuerpo": """
+<p>Te llega una licitación de treinta páginas y la respuesta hay que entregarla el viernes. Lo difícil no es escribir: es no olvidarte de ningún requisito, porque una oferta con un papel de menos puede quedar afuera. La IA te sirve para ordenar el pliego y armar los borradores; los números y los compromisos los ponés vos.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>La lista de todo lo que pide el pliego, con la página de cada requisito.</li>
+<li>Qué documento o papel va en cada uno, y cuáles todavía no tenés.</li>
+<li>Un borrador de respuesta para cada requisito, en el orden del pliego, con los precios y plazos en blanco.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Fijate primero si podés subir ese pliego a una herramienta de IA: si es de tu empresa o de un organismo, preguntá qué permite.</li>
+<li>Subí el PDF a Claude con el prompt de abajo.</li>
+<li>Revisá la lista contra el pliego: abrí cada página que te marca y confirmá que el requisito dice eso.</li>
+<li>Empezá ya a conseguir los papeles que te faltan (certificados, seguros, garantías): son los que más tardan.</li>
+<li>Pedile los borradores (el segundo pedido, más abajo) y completá vos precios, plazos y cualquier compromiso.</li>
+</ol>
+
+{prompt}
+
+<h2>Segundo pedido: un borrador de cada respuesta</h2>
+<p>Con la lista armada, pedile: "Ahora escribime un borrador de respuesta para cada requisito, en el orden del pliego. Dejá en blanco los precios y los plazos, y marcame qué dato tengo que completar yo." Así tenés el texto ordenado y sabés exactamente qué falta.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Precios, plazos y compromisos los ponés vos.</b> Si la IA inventa un número, quedás obligado a cumplirlo.</li>
+<li><b>Verificá cada página.</b> Si te dice "pág. 12", abrí la página 12 y leé el requisito entero.</li>
+<li><b>Preguntale qué puede faltar.</b> Pedile que revise si hay requisitos de formato (firmas, sobres, foliado, fecha y hora de entrega) que no estén en la lista.</li>
+<li><b>No es asesoramiento legal.</b> Para una licitación importante, que la revise quien firma por la empresa.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: la licitación de treinta páginas para el viernes, los dieciocho requisitos con su página, los papeles que faltan y el truco de pedirle los borradores con los precios en blanco.</p>
+""",
+"prompt": "Leé este pliego de licitación y haceme la lista de todo lo que piden para presentar la oferta. Para cada requisito: la página, qué documento o papel va y si es obligatorio. Al final, marcame los que suelen tardar más en conseguirse. No inventes datos que no estén en el pliego.",
+"faq": [
+("¿Puede escribir la oferta entera?", "Puede armar el borrador de cada respuesta, pero los precios, los plazos y los compromisos tienen que salir de vos o de tu empresa."),
+("¿Puedo subir el pliego a la IA?", "Si es un pliego público, en general sí; si tiene información confidencial de tu empresa, fijate primero qué permite."),
+],
+},
 ]
