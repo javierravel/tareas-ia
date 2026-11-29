@@ -1251,7 +1251,125 @@ P13_PROMPT = ("Revisá los requisitos de este aviso y tachá los que no son impr
               "Explicame por qué sacaste cada uno. No inventes beneficios que no te di.")
 
 
+
+# ---------- Short suelto: "Anoche Claude armó 3 videos mientras yo dormía" (29/11) ----------
+N_VIDS = [("21:56", "Sitio gratis en GitHub Pages", "00:30"), ("23:53", "Parte 12 · Reunión difícil", "02:30"),
+          ("01:58", "Parte 13 · Aviso de empleo", "04:30")]
+
+
+def moon(d, cx, cy, rr, a=1.0):
+    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=mix(YEL, a))
+    d.ellipse((cx - rr + int(rr * 0.55), cy - rr - int(rr * 0.25), cx + rr + int(rr * 0.55), cy + rr - int(rr * 0.25)), fill=BG)
+
+
+def n1(im, d, t):
+    moon(d, 150, 380, 55)
+    d.text((240, 335), "ANOCHE", font=font("Black", 80), fill=WHITE)
+    for i, (h, name, slot) in enumerate(N_VIDS):
+        p = prog(t, 0.4 + i * DURS[0] * 0.17, 0.3)
+        if p <= 0:
+            continue
+        y = 500 + i * 250
+        card(d, (60, y, 1020, y + 220), fill=mix((255, 255, 255), p), outline=mix((210, 215, 225), p), r=26)
+        d.rounded_rectangle((90, y + 30, 290, y + 110), 20, fill=mix((40, 50, 70), p))
+        ctext(d, y + 40, h, font("Black", 52), mix(WHITE, p), 90, 290)
+        for j, ln in enumerate(wrap(d, name, font("Bold", 42), 650)[:2]):
+            d.text((320, y + 35 + j * 50), ln, font=font("Bold", 42), fill=mix((30, 40, 60), p))
+        pc = prog(t, 0.4 + i * DURS[0] * 0.17 + 0.5, 0.3)
+        if pc > 0:
+            d.rounded_rectangle((90, y + 135, 560, y + 195), 18, fill=mix((34, 160, 90), pc))
+            ctext(d, y + 141, f"→ programado {slot}", font("Black", 38), mix(WHITE, pc), 90, 560)
+            d.text((600, y + 141), "YouTube · TikTok", font=font("Bold", 38), fill=mix((110, 120, 140), pc))
+    stamp(d, t)
+
+
+N2_DOC = ["## 2026-11-28", "Lo que más pegó en mi nicho", "### PARA PRODUCIR HOY", "Gancho · 5 frases · prompt"]
+N2_GUION = ["1. El gancho, con un número", "2. Qué le pedís a la IA", "3. Qué te devuelve", "4. El truco", "5. Comentá GUIA"]
+
+
+def n2(im, d, t):
+    worker_card(d, t, 300, "RADAR", "03:47", (96, 165, 250))
+    card(d, (60, 580, 1020, 900), fill=(255, 255, 255), outline=(210, 215, 225), r=24)
+    d.text((100, 600), "radar-virales.md", font=font("Black", 44), fill=(30, 40, 60))
+    ph = prog(t, DURS[1] * 0.2, 0.3)
+    d.rounded_rectangle((90, 680, 990, 760), 14, fill=mix((255, 243, 150), ph) if ph > 0 else (255, 255, 255))
+    d.text((110, 692), "### PARA PRODUCIR HOY", font=font("Black", 46), fill=(205, 110, 70))
+    d.text((110, 790), "Gancho · 5 frases · prompt", font=font("Medium", 40), fill=(90, 100, 120))
+    pa = prog(t, DURS[1] * 0.4, 0.25)
+    if pa > 0:
+        cx = W // 2
+        d.polygon([(cx - 50, 920), (cx + 50, 920), (cx, 975)], fill=mix(YEL, pa))
+    card(d, (60, 990, 1020, 1440), fill=CARD, outline=AMBER, r=24, width=4)
+    d.text((100, 1010), "Guion · 24 segundos", font=font("ExtraBold", 42), fill=AMBER)
+    for i, ln in enumerate(N2_GUION):
+        p = prog(t, DURS[1] * 0.45 + i * DURS[1] * 0.08, 0.2)
+        if p > 0:
+            d.text((110, 1080 + i * 68), ln, font=font("Medium", 44), fill=mix(WHITE, p))
+
+
+N3_STEPS = [("Guion", "5 frases"), ("Voz", "5 audios"), ("Escenas", "30 cuadros/s"), ("Revisión", "palabra por palabra")]
+
+
+def n3(im, d, t):
+    ctext(d, 330, "LO ARMA SOLO", font("Black", 76), WHITE)
+    for i, (name, sub) in enumerate(N3_STEPS):
+        p = prog(t, 0.2 + i * DURS[2] * 0.15, 0.3)
+        y = 470 + i * 175
+        card(d, (80, y, 1000, y + 150), fill=CARD, outline=mix(GREEN, p) if p > 0 else LINE, r=24, width=4)
+        d.text((130, y + 28), name, font=font("Black", 58), fill=WHITE if p > 0 else MUTED)
+        d.text((130, y + 98), sub, font=font("Medium", 34), fill=MUTED)
+        if p > 0:
+            d.text((900, y + 35), "✓", font=font("Black", 72), fill=mix(GREEN, p))
+    p2 = prog(t, DURS[2] * 0.72, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((140, 1200, 940, 1330), 34, fill=mix(GREEN, p2))
+        ctext(d, 1222, "5 de 5 frases ✓", font("Black", 66), mix(BG, p2), 140, 940)
+
+
+N4_SLOTS = [("00:30", "Sitio gratis"), ("02:30", "Parte 12"), ("04:30", "Parte 13")]
+
+
+def n4(im, d, t):
+    ctext(d, 320, "DOMINGO 29/11", font("Black", 62), WHITE)
+    for i, (h, name) in enumerate(N4_SLOTS):
+        x = 60 + i * 325
+        p = prog(t, 0.2 + i * DURS[3] * 0.1, 0.25)
+        card(d, (x, 420, x + 300, 640), fill=(255, 255, 255), outline=(210, 215, 225), r=22)
+        ctext(d, 440, h, font("Black", 54), (30, 40, 60), x, x + 300)
+        if p > 0:
+            d.rounded_rectangle((x + 20, 520, x + 280, 610), 16, fill=mix((34, 160, 90), p))
+            ctext(d, 540, name, font("Bold", 36), mix(WHITE, p), x + 20, x + 280)
+    browser(d, 700, 1180, "javierravel.github.io/tareas-ia")
+    for i in range(6):
+        col, row = i % 3, i // 3
+        n = 17 + i
+        x, y = 85 + col * 310, 830 + row * 150
+        if n == 22:
+            p = prog(t, DURS[3] * 0.4, 0.35)
+            if p > 0:
+                tile(d, x, y, n, "Videos de noche", p, new=True)
+            continue
+        tile(d, x, y, n, W_TASKS[n - 1])
+    p2 = prog(t, DURS[3] * 0.68, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((140, 1230, 940, 1360), 34, fill=mix(AMBER, p2))
+        ctext(d, 1253, "A la mañana: reviso ✓", font("Black", 60), mix(BG, p2), 140, 940)
+
+
+def n5(im, d, t):
+    moon(d, W // 2 - 20, 420, 70)
+    ctext(d, 560, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 700, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 950, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1025, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1160 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "noche": [n1, n2, n3, n4, n5],
     13: [p13s1, chat_scene("Se lo pegás a Claude", "Estas son las notas de mi jefe y lo que hace hoy la persona en el puesto. Armame el aviso para publicar la búsqueda.", "notas.txt"), p13s3, prompt_scene(P13_PROMPT), s5],
     12: [p12s1, chat_scene("Se lo contás a Claude", "Mañana le pido a mi jefe dos semanas más para el proyecto. Entró un cliente nuevo y faltan datos de otra área.", None), p12s3, prompt_scene(P12_PROMPT), s5],
     "sitio": [w1, w2, w3, w4, w5],
