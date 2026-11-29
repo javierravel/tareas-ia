@@ -965,4 +965,59 @@ ARTICULOS = [
 ("¿Lo publica solo?", "No: lo deja programado para más tarde. Así tengo tiempo de revisarlo a la mañana y cambiarlo si hace falta."),
 ],
 },
+{
+"slug": "revisar-contrato-con-ia",
+"num": 23,
+"titulo": "Cómo revisar un contrato con IA antes de firmarlo (sin reemplazar al abogado)",
+"corto": "Revisar un contrato",
+"desc": "Pasale el contrato a la IA y que te marque las cláusulas para preguntar antes de firmar, con la página de cada una y en palabras simples. Después, que te arme las preguntas para tu abogado.",
+"video": "HOD2k2OEowU",
+"fecha": "2026-11-29",
+"cuerpo": """
+<p>Te pasan un contrato de doce páginas para firmar mañana y no sos abogado. Leerlo entero con lupa no te da el tiempo, y firmarlo sin leer es peor. La IA no te va a decir si firmar o no, pero sí te puede marcar qué cláusulas conviene preguntar, para que llegues a la consulta sabiendo qué mirar.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Una lista de las cláusulas para preguntar, con la página de cada una.</li>
+<li>Qué dice cada una en palabras simples.</li>
+<li>Las preguntas para llevarle a tu abogado (o a quien firma por la empresa), de la más importante a la menos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Fijate primero si podés subir ese contrato a una herramienta de IA: si es de tu empresa, preguntá qué permite. Si tiene datos personales, tapalos.</li>
+<li>Subí el PDF a Claude con el prompt de abajo.</li>
+<li>Abrí el contrato en cada página que te marca y leé esa cláusula vos: la IA te señala dónde mirar, no reemplaza leerla.</li>
+<li>Pedile las preguntas para el abogado (el segundo pedido, más abajo) y llevalas a la consulta.</li>
+</ol>
+
+{prompt}
+
+<h2>Qué suele marcar</h2>
+<ul>
+<li><b>Renovación automática:</b> el contrato se renueva solo si no avisás.</li>
+<li><b>Plazo de aviso:</b> cuántos días antes tenés que avisar para cortarlo.</li>
+<li><b>Aumentos:</b> si el precio puede subir y con qué tope.</li>
+<li><b>Multas:</b> cuánto pagás si cortás antes.</li>
+<li><b>Jurisdicción:</b> dónde se resolvería un conflicto.</li>
+</ul>
+
+<h2>Segundo pedido: las preguntas para tu abogado</h2>
+<p>Con la lista armada, pedile: "Con estas cláusulas, armame las preguntas para llevarle a mi abogado, de la más importante a la menos. No me digas si firmo o no: eso lo decide un abogado." Así la consulta es más corta y no te olvidás de nada.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>No es asesoramiento legal.</b> La IA puede equivocarse o no conocer la ley de tu país. Para firmar algo importante, consultá a un abogado.</li>
+<li><b>Verificá cada página.</b> Si te dice "pág. 7", abrí la página 7 y leé la cláusula entera.</li>
+<li><b>Lo que no está también importa.</b> Preguntale qué cláusulas habituales en este tipo de contrato no encontró.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: el contrato de doce páginas para firmar mañana, las cinco cláusulas que marca con su página y el truco de pedirle las preguntas para tu abogado.</p>
+""",
+"prompt": "Leé este contrato y marcá las cláusulas que debería preguntar antes de firmar: renovación, plazos de aviso, aumentos, multas, responsabilidades y jurisdicción. Para cada una: la página, qué dice en palabras simples y por qué conviene preguntarla. No me des consejo legal ni me digas si firmar.",
+"faq": [
+("¿Reemplaza a un abogado?", "No. Sirve para llegar preparado: saber qué cláusulas mirar y qué preguntar. La decisión de firmar, con un abogado."),
+("¿Puedo subir un contrato de mi empresa?", "Primero fijate qué permite tu empresa con documentos confidenciales. Si tiene datos personales, tapalos antes de subirlo."),
+],
+},
 ]
