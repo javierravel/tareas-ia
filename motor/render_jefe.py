@@ -1425,7 +1425,68 @@ P14_PROMPT = ("Con estas cláusulas, armame las preguntas para llevarle a mi abo
               "No me digas si firmo o no: eso lo decide un abogado.")
 
 
+# ---------- Parte 15: responder una licitación ----------
+
+def p15s1(im, d, t):
+    n = int(min(30, 1 + t * 12))
+    d.rounded_rectangle((150, 330, 930, 440), 40, fill=RED)
+    ctext(d, 348, f"LICITACIÓN · {n} PÁGINAS", font("Black", 50), WHITE, 150, 930)
+    k = min(6, int(t * 3) + 1)
+    for i in range(k):
+        x0, y0 = 250 + i * 14, 500 + i * 14
+        d.rounded_rectangle((x0, y0, x0 + 520, y0 + 600), 16, fill=(255, 255, 255), outline=(200, 205, 215), width=3)
+    x0, y0 = 250 + (k - 1) * 14, 500 + (k - 1) * 14
+    d.text((x0 + 40, y0 + 40), "Pliego de", font=font("Black", 44), fill=(30, 40, 60))
+    d.text((x0 + 40, y0 + 100), "condiciones", font=font("Bold", 36), fill=(110, 120, 140))
+    for j in range(8):
+        w = 440 if j % 3 else 330
+        d.rounded_rectangle((x0 + 40, y0 + 180 + j * 40, x0 + 40 + w, y0 + 196 + j * 40), 8, fill=(225, 230, 238))
+    d.text((x0 + 380, y0 + 545), f"pág. {n}", font=font("Medium", 30), fill=(140, 150, 165))
+    p = prog(t, DURS[0] * 0.5, 0.3)
+    if p > 0:
+        d.rounded_rectangle((240, 1250, 840, 1350), 30, fill=mix(AMBER, p))
+        ctext(d, 1268, "Entrega: VIERNES", font("Black", 50), mix(BG, p), 240, 840)
+    stamp(d, t)
+
+
+P15_REQ = [("Certificado de inscripción", "pág. 4", True), ("Balance del último año", "pág. 6", False),
+           ("Seguro de responsabilidad", "pág. 9", False), ("3 trabajos parecidos", "pág. 12", True),
+           ("Plan de trabajo", "pág. 15", True), ("Equipo y currículums", "pág. 18", True),
+           ("Garantía de la oferta", "pág. 22", False)]
+
+
+def p15s3(im, d, t):
+    d.text((90, 320), "Lo que piden", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((700, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "18 requisitos", font("Black", 38), BG, 700, 990)
+    card(d, (60, 420, 1020, 1330), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    for i, (txt, pg, ok) in enumerate(P15_REQ):
+        p = prog(t, 0.1 + i * DURS[2] * 0.09, 0.3)
+        if p <= 0:
+            continue
+        yy = 450 + i * 122
+        if ok:
+            d.text((95, yy), "✓", font=font("Black", 44), fill=mix((22, 163, 74), p))
+        else:
+            d.text((95, yy), "✗", font=font("Black", 44), fill=mix((220, 38, 38), p))
+        d.text((160, yy + 4), txt, font=font("Bold", 38), fill=mix((30, 40, 60), p))
+        d.rounded_rectangle((830, yy - 2, 990, yy + 50), 20, fill=mix((255, 243, 196), p))
+        ctext(d, yy + 6, pg, font("Bold", 32), mix((120, 90, 0), p), 830, 990)
+        if not ok:
+            d.text((160, yy + 56), "TE FALTA", font=font("ExtraBold", 28), fill=mix((220, 38, 38), p))
+    d.text((780, 1278), "… y 11 más", font=font("Medium", 34), fill=(140, 150, 165))
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1360, 930, 1450), 30, fill=mix(RED, p))
+        ctext(d, 1375, "3 papeles para conseguir", font("Black", 46), mix(WHITE, p), 150, 930)
+
+
+P15_PROMPT = ("Ahora escribime un borrador de respuesta para cada requisito, en el orden del pliego. "
+              "Dejá en blanco los precios y los plazos, y marcame qué dato tengo que completar yo.")
+
+
 PARTS = {
+    15: [p15s1, chat_scene("Se la pasás a Claude", "Haceme la lista de todo lo que pide esta licitación, con la página de cada cosa y qué papel va en cada una.", "pliego.pdf"), p15s3, prompt_scene(P15_PROMPT), s5],
     14: [p14s1, chat_scene("Se lo pasás a Claude", "Marcame las cláusulas que debería preguntar antes de firmar este contrato. Con la página de cada una.", "contrato.pdf"), p14s3, prompt_scene(P14_PROMPT), s5],
     "noche": [n1, n2, n3, n4, n5],
     13: [p13s1, chat_scene("Se lo pegás a Claude", "Estas son las notas de mi jefe y lo que hace hoy la persona en el puesto. Armame el aviso para publicar la búsqueda.", "notas.txt"), p13s3, prompt_scene(P13_PROMPT), s5],
