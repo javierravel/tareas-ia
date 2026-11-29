@@ -927,4 +927,42 @@ ARTICULOS = [
 ("¿Necesito saber HTML?", "No. Claude escribe los archivos; vos los subís y le pedís cambios en castellano."),
 ],
 },
+{
+"slug": "armar-videos-de-noche-con-ia",
+"num": 22,
+"titulo": "Cómo hacer que la IA arme tus videos de noche (y vos solo revisás a la mañana)",
+"corto": "Videos armados de noche",
+"desc": "La noche del 28 al 29 de noviembre Claude armó 3 videos y los dejó programados en YouTube y TikTok mientras yo dormía. Cómo funciona la cadena y el prompt para empezar la tuya.",
+"video": "tUpzMsa51Lw",
+"fecha": "2026-11-29",
+"cuerpo": """
+<p>La noche del 28 al 29 de noviembre, mientras yo dormía, Claude armó tres videos y los dejó programados en YouTube y TikTok: uno a las 00:30, otro a las 02:30 y otro a las 04:30. Cada uno salió con su página en este sitio. A la mañana, yo reviso.</p>
+
+<h2>Cómo es la cadena</h2>
+<ol>
+<li><b>Radar (03:47).</b> Una tarea programada revisa los videos de los creadores que sigo y anota los que hicieron más de 3 veces su promedio, con el gancho, la estructura y por qué pegaron. Al final deja un bloque "Para producir hoy" con la mejor idea.</li>
+<li><b>Guion.</b> A la noche, otra tarea agarra esa idea y escribe un guion de 5 frases (unos 24 segundos), con qué se ve en cada una.</li>
+<li><b>Voz y escenas.</b> Genera la voz, arma las escenas y transcribe el audio para revisar que se entienda cada palabra. Si una frase no se entiende, la vuelve a grabar.</li>
+<li><b>Programar.</b> Lo deja programado (nunca lo publica en el momento), con la etiqueta de contenido hecho con IA, y le suma su página a este sitio.</li>
+<li><b>Revisión.</b> A la mañana miro lo que quedó. Si algo no me gusta, lo cambio antes de que salga.</li>
+</ol>
+
+{prompt}
+
+<h2>Cómo empezar sin armar todo de una</h2>
+<p>No hace falta la cadena completa. Empezá solo con el guion: una tarea programada que todas las noches lea tu lista de ideas y te deje un guion listo. Cuando ese paso te sirva, sumás el siguiente.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Dejar que invente datos.</b> Pedile que use solo lo que vos le diste. Un número inventado en un video se queda ahí.</li>
+<li><b>Publicar sin revisar.</b> Programalo para más tarde y miralo antes. Programado no es publicado: lo podés cambiar.</li>
+<li><b>Copiar videos ajenos.</b> El radar sirve para ver qué formato funciona, no para copiar personajes, nombres ni textos.</li>
+</ul>
+""",
+"prompt": "Todas las noches a las [HORA], leé mi lista de ideas, elegí la mejor y escribime un guion de 25 segundos en 5 frases, con qué se ve en cada una, un título y 5 hashtags. Usá solo datos que yo te haya dado.",
+"faq": [
+("¿Necesito programar?", "No para empezar. Una tarea programada con ese prompt ya te deja el guion todas las noches. Grabar y editar lo podés seguir haciendo vos."),
+("¿Lo publica solo?", "No: lo deja programado para más tarde. Así tengo tiempo de revisarlo a la mañana y cambiarlo si hace falta."),
+],
+},
 ]
