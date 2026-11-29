@@ -1368,7 +1368,65 @@ def n5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Parte 14: revisar un contrato antes de firmar ----------
+def p14s1(im, d, t):
+    n = int(min(12, 1 + t * 5))
+    d.rounded_rectangle((150, 330, 930, 440), 40, fill=RED)
+    ctext(d, 348, f"CONTRATO · {n} PÁGINAS", font("Black", 52), WHITE, 150, 930)
+    k = min(6, int(t * 3) + 1)
+    for i in range(k):
+        x0, y0 = 250 + i * 14, 500 + i * 14
+        d.rounded_rectangle((x0, y0, x0 + 520, y0 + 600), 16, fill=(255, 255, 255), outline=(200, 205, 215), width=3)
+    x0, y0 = 250 + (k - 1) * 14, 500 + (k - 1) * 14
+    d.text((x0 + 40, y0 + 40), "Contrato de", font=font("Black", 44), fill=(30, 40, 60))
+    d.text((x0 + 40, y0 + 100), "servicios", font=font("Bold", 36), fill=(110, 120, 140))
+    for j in range(8):
+        w = 440 if j % 3 else 330
+        d.rounded_rectangle((x0 + 40, y0 + 180 + j * 40, x0 + 40 + w, y0 + 196 + j * 40), 8, fill=(225, 230, 238))
+    d.line((x0 + 60, y0 + 530, x0 + 300, y0 + 530), fill=(150, 160, 175), width=3)
+    d.text((x0 + 60, y0 + 540), "Firma", font=font("Medium", 28), fill=(140, 150, 165))
+    d.text((x0 + 380, y0 + 545), f"pág. {n}", font=font("Medium", 30), fill=(140, 150, 165))
+    p = prog(t, DURS[0] * 0.5, 0.3)
+    if p > 0:
+        d.rounded_rectangle((240, 1250, 840, 1350), 30, fill=mix(AMBER, p))
+        ctext(d, 1268, "Firmar: MAÑANA", font("Black", 50), mix(BG, p), 240, 840)
+    stamp(d, t)
+
+
+P14_CL = [("Renovación automática", "Se renueva solo cada año si no avisás", "pág. 3"),
+          ("Aviso para cortar", "Hay que avisar con 90 días", "pág. 4"),
+          ("Aumentos", "El precio puede subir sin tope", "pág. 5"),
+          ("Multa", "Si cortás antes, pagás 3 meses", "pág. 7"),
+          ("Jurisdicción", "Un juicio iría a otra ciudad", "pág. 11")]
+
+
+def p14s3(im, d, t):
+    d.text((90, 320), "Para preguntar", font=font("Black", 60), fill=WHITE)
+    card(d, (60, 410, 1020, 1330), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    for i, (head, txt, pg) in enumerate(P14_CL):
+        p = prog(t, 0.1 + i * DURS[2] * 0.13, 0.3)
+        if p <= 0:
+            continue
+        yy = 440 + i * 176
+        d.text((100, yy), "⚠", font=font("Black", 40), fill=mix(AMBER, p))
+        d.text((160, yy), head.upper(), font=font("ExtraBold", 34), fill=mix((205, 110, 70), p))
+        d.text((160, yy + 50), txt, font=font("Bold", 38), fill=mix((30, 40, 60), p))
+        d.rounded_rectangle((820, yy - 6, 990, yy + 46), 20, fill=mix((255, 243, 196), p))
+        ctext(d, yy + 2, pg, font("Bold", 32), mix((120, 90, 0), p), 820, 990)
+        if i < len(P14_CL) - 1:
+            d.line((100, yy + 150, 980, yy + 150), fill=mix((230, 233, 240), p), width=2)
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1360, 930, 1450), 30, fill=mix(RED, p))
+        ctext(d, 1375, "No reemplaza a un abogado", font("Black", 46), mix(WHITE, p), 150, 930)
+
+
+P14_PROMPT = ("Con estas cláusulas, armame las preguntas para llevarle a mi abogado, de la más importante a la menos. "
+              "No me digas si firmo o no: eso lo decide un abogado.")
+
+
 PARTS = {
+    14: [p14s1, chat_scene("Se lo pasás a Claude", "Marcame las cláusulas que debería preguntar antes de firmar este contrato. Con la página de cada una.", "contrato.pdf"), p14s3, prompt_scene(P14_PROMPT), s5],
     "noche": [n1, n2, n3, n4, n5],
     13: [p13s1, chat_scene("Se lo pegás a Claude", "Estas son las notas de mi jefe y lo que hace hoy la persona en el puesto. Armame el aviso para publicar la búsqueda.", "notas.txt"), p13s3, prompt_scene(P13_PROMPT), s5],
     12: [p12s1, chat_scene("Se lo contás a Claude", "Mañana le pido a mi jefe dos semanas más para el proyecto. Entró un cliente nuevo y faltan datos de otra área.", None), p12s3, prompt_scene(P12_PROMPT), s5],
