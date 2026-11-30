@@ -1068,4 +1068,49 @@ ARTICULOS = [
 ("¿Puedo subir el pliego a la IA?", "Si es un pliego público, en general sí; si tiene información confidencial de tu empresa, fijate primero qué permite."),
 ],
 },
+{
+"slug": "revisar-audio-de-videos-con-ia",
+"num": 25,
+"titulo": "Cómo hacer que la IA revise el audio de tus videos (y corrija las frases que no se entienden)",
+"corto": "Revisar el audio con IA",
+"desc": "Antes de programar cada video, una IA lo transcribe y lo compara con el guion. En cuatro noches encontró siete frases que no se entendían y las cambió sola. Cómo funciona y el prompt para hacerlo con tus videos.",
+"video": "MYFOpJ_e5-s",
+"fecha": "2026-11-30",
+"cuerpo": """
+<p>Mis videos cortos se arman de noche con una voz generada con IA. El problema: a veces la voz pronuncia una palabra de una forma que no se entiende. Por eso, antes de programar cada video, otra IA lo escucha, lo pasa a texto y lo compara con el guion palabra por palabra. Entre el 26 y el 30 de noviembre, en cuatro noches, encontró siete frases que no se entendían y las cambió sola.</p>
+
+<h2>Cómo funciona</h2>
+<ol>
+<li><b>Transcribir.</b> Se pasa el audio de cada frase por un programa de transcripción automática (yo uso Whisper, que es gratis y corre en la compu).</li>
+<li><b>Comparar.</b> Se pone al lado lo que dice el guion y lo que se oyó. Si una palabra no coincide, esa frase no pasa.</li>
+<li><b>Reescribir.</b> Se cambia la frase por otra que diga lo mismo pero se entienda mejor al escucharla, y se vuelve a grabar.</li>
+<li><b>Volver a probar.</b> Recién cuando las cinco frases se entienden, el video se programa. A la mañana, yo reviso.</li>
+</ol>
+
+<h2>Casos reales de esta semana</h2>
+<ul>
+<li>"Los que triplicaron sus vistas" se oía "te implicaron". Ahora dice "los videos que hicieron el triple de vistas".</li>
+<li>"El pedido para copiar" se oía "el periodo para copiar". Ahora dice "el texto para copiar".</li>
+<li>"Yo solo apruebo" se oía "apluevo". Ahora dice "Yo solo reviso y apruebo".</li>
+<li>"Parte diez" se oía "Parterías". Ahora dice "Parte número diez".</li>
+<li>"La IA", dicho como dos letras, no se entendía. Ahora dice "inteligencia artificial".</li>
+</ul>
+
+{prompt}
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Confiar en que "suena bien".</b> Cuando escribiste el guion, tu cabeza completa lo que falta. La transcripción no: si no se entiende, lo marca.</li>
+<li><b>Cambiar el sentido.</b> Pedile que proponga otra forma de decir lo mismo, no otra idea.</li>
+<li><b>Las palabras en inglés.</b> Son las que más fallan con voces generadas. Escribilas como se pronuncian en el texto para la voz, y bien escritas en los subtítulos.</li>
+</ul>
+
+<p>En este video te muestro esta misma revisión: el guion al lado de lo que se oyó, la frase que no coincidía y las correcciones que hizo sola.</p>
+""",
+"prompt": "Te paso el guion de mi video y la transcripción automática del audio. Marcá cada palabra que no coincide y proponeme otra forma de decir esa frase que se entienda mejor al escucharla. No cambies el sentido.",
+"faq": [
+("¿Necesito programar?", "No. Podés pasar el audio por cualquier transcriptor (muchos editores de video ya traen subtítulos automáticos) y pegarle a la IA el guion y la transcripción con el prompt."),
+("¿Sirve si grabo con mi voz?", "Sí. También detecta palabras que dijiste rápido o tapadas por la música."),
+],
+},
 ]
