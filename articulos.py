@@ -1161,4 +1161,52 @@ ARTICULOS = [
 ("¿Y si las planillas tienen formatos distintos?", "No importa: decile qué hay en cada una (por ejemplo, «ventas por día», «gastos por proveedor») y que te avise si algo no se puede comparar."),
 ],
 },
+{
+"slug": "cronograma-desde-notas-sueltas-con-ia",
+"num": 27,
+"titulo": "Cómo pasar las notas sueltas de un proyecto a un cronograma con fechas usando IA",
+"corto": "Cronograma desde notas sueltas",
+"desc": "Pegale a la IA las notas sueltas del proyecto y que te arme un cronograma con fechas hasta la entrega: tareas en orden, quién hace cada una y qué tiene que terminar antes. El truco: que te marque lo que no tiene fecha ni responsable en vez de inventarlo.",
+"video": "CFXLdaYu8dA",
+"fecha": "2026-12-01",
+"cuerpo": """
+<p>Tu jefe te pide el cronograma del proyecto y lo único que tenés son notas sueltas: un \"llamar a Marta\" en el celular, un \"¿presupuesto?\" en un papel, lo que quedó de la última reunión. Ordenar todo eso a mano lleva una tarde. La IA te arma el borrador en minutos; vos completás lo que falta y lo revisás.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Una lista de tareas en orden, agrupadas por semana, hasta la fecha de entrega.</li>
+<li>Quién hace cada tarea.</li>
+<li>Qué tarea tiene que terminar antes de que empiece otra.</li>
+<li>Una lista aparte con lo que tus notas no dicen (fechas o responsables que faltan), para que lo completes vos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Juntá todas las notas en un solo texto: copiá las del celular, sacale foto a las de papel y pegá lo que tengas de mails o reuniones.</li>
+<li>Escribí arriba la fecha de entrega y quiénes trabajan en el proyecto.</li>
+<li>Pegáselo a Claude con el prompt de abajo.</li>
+<li>Hacé el segundo pedido (más abajo): que te marque lo que falta.</li>
+<li>Completá los huecos, revisá que las fechas sean posibles y recién ahí mandáselo a tu jefe.</li>
+</ol>
+
+{prompt}
+
+<h2>Segundo pedido: que te marque lo que falta</h2>
+<p>Con el cronograma armado, pedile: \"Marcame qué tareas de mis notas no tienen fecha ni responsable, y no las completes vos: preguntame. Avisame también si alguna fecha choca con otra.\" Así la IA no inventa una fecha que nadie prometió, y vos ves en un minuto qué tenés que preguntar.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Las fechas las confirmás vos.</b> La IA no sabe cuánto tarda la imprenta ni quién está de vacaciones.</li>
+<li><b>Nada inventado.</b> Si una tarea aparece en el cronograma y no estaba en tus notas, preguntá de dónde salió.</li>
+<li><b>Datos del proyecto.</b> Si las notas tienen datos de clientes, fijate antes qué permite tu empresa.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: las veinte notas sueltas, el cronograma de seis semanas con quién hace cada cosa y el truco de pedirle que marque lo que falta.</p>
+""",
+"prompt": "Te paso todas mis notas sueltas de un proyecto. La entrega es el [FECHA] y trabajamos [NOMBRES]. Armame un cronograma por semana hasta la entrega: cada tarea con fecha de inicio y fin, quién la hace y qué tiene que estar terminado antes. Usá solo lo que está en mis notas.",
+"faq": [
+("¿Me sirve si las notas están desordenadas o en papel?", "Sí: sacales foto o copialas como estén. La IA las ordena; lo importante es que estén todas."),
+("¿Y si no sé cuánto tarda cada tarea?", "Decíselo y pedile que te pregunte. Mejor una pregunta que una fecha inventada."),
+],
+},
 ]
