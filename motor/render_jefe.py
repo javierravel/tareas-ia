@@ -1485,6 +1485,70 @@ P15_PROMPT = ("Ahora escribime un borrador de respuesta para cada requisito, en 
               "Dejá en blanco los precios y los plazos, y marcame qué dato tengo que completar yo.")
 
 
+# ---------- Parte 16: informe mensual desde 3 planillas ----------
+P16_FILES = [("ventas.xlsx", (22, 163, 74)), ("gastos.xlsx", (220, 38, 38)), ("horas.xlsx", (96, 165, 250))]
+
+
+def mini_sheet(d, x0, y0, name, color, a=1.0):
+    d.rounded_rectangle((x0, y0, x0 + 300, y0 + 380), 18, fill=mix((255, 255, 255), a), outline=mix((200, 205, 215), a), width=3)
+    d.rounded_rectangle((x0, y0, x0 + 300, y0 + 70), 18, fill=mix(color, a))
+    d.rectangle((x0, y0 + 50, x0 + 300, y0 + 70), fill=mix(color, a))
+    ctext(d, y0 + 14, name, font("Bold", 32), mix(WHITE, a), x0, x0 + 300)
+    for i in range(6):
+        yy = y0 + 90 + i * 46
+        for j, w in enumerate((80, 90, 90)):
+            xx = x0 + 15 + sum((80, 90, 90)[:j]) + j * 10
+            d.rectangle((xx, yy, xx + w, yy + 34), fill=mix((235, 240, 247), a), outline=mix((215, 220, 228), a))
+
+
+def p16s1(im, d, t):
+    d.rounded_rectangle((150, 330, 930, 440), 40, fill=RED)
+    ctext(d, 348, "INFORME DEL MES", font("Black", 56), WHITE, 150, 930)
+    for i, (nm, col) in enumerate(P16_FILES):
+        a = prog(t, 0.2 + i * 0.35, 0.3)
+        if a > 0:
+            mini_sheet(d, 30 + i * 345, 520 + (i % 2) * 60, nm, col, a)
+    p = prog(t, DURS[0] * 0.5, 0.3)
+    if p > 0:
+        d.rounded_rectangle((200, 1250, 880, 1350), 30, fill=mix(AMBER, p))
+        ctext(d, 1268, "3 planillas · 1 informe", font("Black", 50), mix(BG, p), 200, 880)
+    stamp(d, t)
+
+
+P16_KPI = [("Ventas", "$ 4,2 M", "+18 %", (22, 163, 74), "ventas.xlsx · fila 31"),
+           ("Gastos", "$ 2,9 M", "+9 %", (220, 38, 38), "gastos.xlsx · fila 58"),
+           ("Horas extra", "142 h", "+35 %", (220, 38, 38), "horas.xlsx · fila 12"),
+           ("Pedidos", "318", "-6 %", (220, 38, 38), "ventas.xlsx · fila 33")]
+
+
+def p16s3(im, d, t):
+    d.text((90, 320), "Informe · 1 página", font=font("Black", 58), fill=WHITE)
+    card(d, (60, 420, 1020, 1330), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    d.text((100, 445), "Lo que más cambió vs. el mes pasado", font=font("ExtraBold", 34), fill=(205, 110, 70))
+    for i, (name, val, var, col, src) in enumerate(P16_KPI):
+        p = prog(t, 0.2 + i * DURS[2] * 0.14, 0.3)
+        if p <= 0:
+            continue
+        yy = 520 + i * 200
+        d.text((100, yy), name.upper(), font=font("ExtraBold", 32), fill=mix((110, 120, 140), p))
+        d.text((100, yy + 44), val, font=font("Black", 60), fill=mix((30, 40, 60), p))
+        good = var.startswith("+") and name == "Ventas"
+        vc = (22, 163, 74) if good else (220, 38, 38)
+        d.rounded_rectangle((560, yy + 40, 760, yy + 112), 30, fill=mix(vc, p))
+        ctext(d, yy + 50, var, font("Black", 46), mix(WHITE, p), 560, 760)
+        d.text((100, yy + 124), src, font=font("Medium", 28), fill=mix((150, 160, 175), p))
+        if i < len(P16_KPI) - 1:
+            d.line((100, yy + 180, 980, yy + 180), fill=mix((230, 233, 240), p), width=2)
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1360, 930, 1450), 30, fill=mix(AMBER, p))
+        ctext(d, 1375, "4 cifras para explicar", font("Black", 46), mix(BG, p), 150, 930)
+
+
+P16_PROMPT = ("Al lado de cada número del informe poné de qué planilla y de qué fila sale. "
+              "Si un número lo calculaste vos, mostrame la cuenta.")
+
+
 # ---------- Short suelto: "Mi IA escucha sus propios videos y se corrigió sola 7 veces" (30/11) ----------
 E_FIXES = [("27/11", "te implicaron", "hicieron el triple"), ("28/11", "apluevo", "reviso y apruebo"),
            ("27/11", "Parterías", "Parte número diez"), ("26/11", "i a", "inteligencia artificial")]
@@ -1602,6 +1666,7 @@ def e5(im, d, t):
 
 
 PARTS = {
+    16: [p16s1, chat_scene("Le pasás las tres", "Armame el informe de noviembre en una página para mi jefe, con estas tres planillas.", "3 planillas"), p16s3, prompt_scene(P16_PROMPT), s5],
     "escucha": [e1, e2, e3, e4, e5],
     15: [p15s1, chat_scene("Se la pasás a Claude", "Haceme la lista de todo lo que pide esta licitación, con la página de cada cosa y qué papel va en cada una.", "pliego.pdf"), p15s3, prompt_scene(P15_PROMPT), s5],
     14: [p14s1, chat_scene("Se lo pasás a Claude", "Marcame las cláusulas que debería preguntar antes de firmar este contrato. Con la página de cada una.", "contrato.pdf"), p14s3, prompt_scene(P14_PROMPT), s5],
