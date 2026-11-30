@@ -1665,7 +1665,78 @@ def e5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Parte 17: notas sueltas -> cronograma con fechas ----------
+P17_NOTES = ["llamar a Marta", "¿presupuesto?", "diseño v2", "pedir fotos", "imprenta 3 días", "revisar textos",
+             "reunión cliente", "web: Lucas", "¿fecha evento?", "permisos", "pruebas", "entrega final"]
+P17_COLS = [(255, 236, 150), (190, 230, 255), (255, 205, 210), (200, 240, 200)]
+
+
+def p17s1(im, d, t):
+    n = int(min(20, 1 + t * 9))
+    d.rounded_rectangle((150, 330, 930, 440), 40, fill=RED)
+    ctext(d, 348, f"{n} NOTAS SUELTAS", font("Black", 56), WHITE, 150, 930)
+    for i in range(min(len(P17_NOTES), int(t * 6) + 1)):
+        x0 = 70 + (i % 3) * 320 + (17 * i) % 40
+        y0 = 490 + (i // 3) * 175 + (29 * i) % 30
+        col = P17_COLS[i % 4]
+        d.rectangle((x0, y0, x0 + 280, y0 + 150), fill=col, outline=(200, 190, 150))
+        d.rectangle((x0 + 110, y0 - 12, x0 + 170, y0 + 10), fill=(230, 225, 210))
+        f = font("Bold", 34)
+        for j, ln in enumerate(wrap(d, P17_NOTES[i], f, 240)):
+            d.text((x0 + 20, y0 + 30 + j * 44), ln, font=f, fill=(60, 50, 40))
+    p = prog(t, DURS[0] * 0.5, 0.3)
+    if p > 0:
+        d.rounded_rectangle((160, 1250, 920, 1350), 30, fill=mix(AMBER, p))
+        ctext(d, 1268, "Jefe: ¿y el cronograma?", font("Black", 50), mix(BG, p), 160, 920)
+    stamp(d, t)
+
+
+P17_TASKS = [("Reunión con el cliente", "Marta", 0, 1, None), ("Presupuesto", "Vos", 0, 2, None),
+             ("Diseño v2", "Sofi", 1, 3, 0), ("Textos", "", 1, 3, 0),
+             ("Web", "Lucas", 2, 5, 2), ("Imprenta", "Vos", 4, 5, 2), ("Pruebas", "Lucas", 4, 6, 4)]
+
+
+def p17s3(im, d, t):
+    d.text((90, 320), "Cronograma", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((640, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "12 tareas · 6 sem.", font("Black", 38), BG, 640, 990)
+    card(d, (40, 420, 1040, 1330), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    gx0, cw = 440, 95
+    for w in range(6):
+        ctext(d, 445, f"S{w + 1}", font("ExtraBold", 32), (110, 120, 140), gx0 + w * cw, gx0 + (w + 1) * cw)
+        d.line((gx0 + w * cw, 490, gx0 + w * cw, 1250), fill=(235, 238, 243), width=2)
+    for i, (name, who, a0, a1, dep) in enumerate(P17_TASKS):
+        p = prog(t, 0.15 + i * DURS[2] * 0.1, 0.3)
+        if p <= 0:
+            continue
+        yy = 505 + i * 105
+        d.text((70, yy), name, font=font("Bold", 34), fill=mix((30, 40, 60), p))
+        if who:
+            d.text((70, yy + 42), who, font=font("Medium", 28), fill=mix((120, 130, 150), p))
+        else:
+            d.text((70, yy + 42), "¿quién?", font=font("ExtraBold", 28), fill=mix((220, 38, 38), p))
+        col = (96, 165, 250) if who else (220, 38, 38)
+        x1 = gx0 + a0 * cw + 6
+        x2 = gx0 + a0 * cw + 6 + (a1 - a0) * cw * min(1.0, p) - 12
+        d.rounded_rectangle((x1, yy + 8, max(x1 + 10, x2), yy + 62), 14, fill=mix(col, p))
+        if dep is not None and p >= 1:
+            py = 505 + dep * 105 + 62
+            px = gx0 + a0 * cw
+            d.line((px, py, px, yy + 8), fill=(245, 158, 11), width=4)
+            d.polygon([(px - 9, yy - 4), (px + 9, yy - 4), (px, yy + 8)], fill=(245, 158, 11))
+    d.text((760, 1265), "… y 5 más", font=font("Medium", 32), fill=(140, 150, 165))
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1360, 930, 1450), 30, fill=mix(GREEN, p))
+        ctext(d, 1375, "Entrega: semana 6", font("Black", 46), mix(BG, p), 150, 930)
+
+
+P17_PROMPT = ("Marcame qué tareas de mis notas no tienen fecha ni responsable, y no las completes vos: "
+              "preguntame. Avisame también si alguna fecha choca con otra.")
+
+
 PARTS = {
+    17: [p17s1, chat_scene("Se las pegás a Claude", "Con estas notas armame el cronograma del proyecto, con fechas, hasta la entrega.", "20 notas"), p17s3, prompt_scene(P17_PROMPT), s5],
     16: [p16s1, chat_scene("Le pasás las tres", "Armame el informe de noviembre en una página para mi jefe, con estas tres planillas.", "3 planillas"), p16s3, prompt_scene(P16_PROMPT), s5],
     "escucha": [e1, e2, e3, e4, e5],
     15: [p15s1, chat_scene("Se la pasás a Claude", "Haceme la lista de todo lo que pide esta licitación, con la página de cada cosa y qué papel va en cada una.", "pliego.pdf"), p15s3, prompt_scene(P15_PROMPT), s5],
