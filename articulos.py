@@ -1113,4 +1113,52 @@ ARTICULOS = [
 ("¿Sirve si grabo con mi voz?", "Sí. También detecta palabras que dijiste rápido o tapadas por la música."),
 ],
 },
+{
+"slug": "informe-mensual-desde-planillas-con-ia",
+"num": 26,
+"titulo": "Cómo armar el informe mensual desde 3 planillas con IA (y saber de dónde sale cada número)",
+"corto": "Informe mensual desde 3 planillas",
+"desc": "Pasale a la IA las planillas de ventas, gastos y horas, y que te arme un informe de una página para tu jefe con las cifras que más cambiaron contra el mes pasado. El truco: que te diga de qué planilla y qué fila sale cada número.",
+"video": "AgR6DKVwy-E",
+"fecha": "2026-12-01",
+"cuerpo": """
+<p>Fin de mes: hay que armar el informe y los números están repartidos en tres planillas distintas (ventas, gastos, horas). Lo que más tiempo lleva no es escribir: es juntar, comparar con el mes anterior y encontrar qué cambió. La IA te arma el borrador en minutos; vos revisás que cada número esté bien.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Un informe de una página, listo para mandarle a tu jefe.</li>
+<li>Los totales del mes de cada planilla, juntos en un solo lugar.</li>
+<li>Las cuatro cifras que más cambiaron contra el mes pasado, para explicar en la reunión.</li>
+<li>Al lado de cada número, de qué planilla y de qué fila sale.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Fijate primero si podés subir esas planillas a una herramienta de IA: si tienen datos de clientes o sueldos, preguntá qué permite tu empresa (o sacá esas columnas).</li>
+<li>Asegurate de que cada planilla tenga también los datos del mes pasado, así puede comparar.</li>
+<li>Subí las tres a Claude con el prompt de abajo.</li>
+<li>Pedile el segundo pedido (más abajo): de dónde sale cada número.</li>
+<li>Abrí las planillas y revisá al menos las cifras que más cambiaron antes de mandar el informe.</li>
+</ol>
+
+{prompt}
+
+<h2>Segundo pedido: de dónde sale cada número</h2>
+<p>Con el informe armado, pedile: "Al lado de cada número del informe poné de qué planilla y de qué fila sale. Si un número lo calculaste vos, mostrame la cuenta." Así podés revisar en un minuto cada cifra, y si tu jefe pregunta, sabés de dónde salió.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá los números antes de mandarlo.</b> La IA puede sumar mal una columna o confundir un mes: por eso le pedís la fila.</li>
+<li><b>Los porcentajes, contra qué.</b> Que diga siempre contra qué mes compara.</li>
+<li><b>Las explicaciones las ponés vos.</b> La IA ve que las horas extra subieron; por qué subieron lo sabés vos.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: las tres planillas, el informe de una página con las cuatro cifras que más cambiaron y el truco de pedirle de qué fila sale cada número.</p>
+""",
+"prompt": "Te paso tres planillas: ventas, gastos y horas, con este mes y el mes pasado. Armame un informe de una página para mi jefe con los totales del mes y las 4 cifras que más cambiaron contra el mes pasado, con el porcentaje. No inventes datos que no estén en las planillas.",
+"faq": [
+("¿Puedo subir planillas de mi empresa?", "Primero fijate qué permite tu empresa. Si tienen datos personales o sueldos, sacá esas columnas antes de subirlas."),
+("¿Y si las planillas tienen formatos distintos?", "No importa: decile qué hay en cada una (por ejemplo, «ventas por día», «gastos por proveedor») y que te avise si algo no se puede comparar."),
+],
+},
 ]
