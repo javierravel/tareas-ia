@@ -1485,7 +1485,124 @@ P15_PROMPT = ("Ahora escribime un borrador de respuesta para cada requisito, en 
               "Dejá en blanco los precios y los plazos, y marcame qué dato tengo que completar yo.")
 
 
+# ---------- Short suelto: "Mi IA escucha sus propios videos y se corrigió sola 7 veces" (30/11) ----------
+E_FIXES = [("27/11", "te implicaron", "hicieron el triple"), ("28/11", "apluevo", "reviso y apruebo"),
+           ("27/11", "Parterías", "Parte número diez"), ("26/11", "i a", "inteligencia artificial")]
+
+
+def wave_bars(d, t, x0, y0, w, h, a=1.0, color=None):
+    color = color or (96, 165, 250)
+    n = 26
+    bw = w / n
+    for i in range(n):
+        v = 0.25 + 0.75 * abs(((t * 3.1 + i * 0.37) % 2) - 1) * (0.5 + 0.5 * abs(((i * 0.61) % 2) - 1))
+        bh = max(8, int(h * v))
+        x = x0 + i * bw
+        d.rounded_rectangle((x + 4, y0 + (h - bh) / 2, x + bw - 4, y0 + (h + bh) / 2), 6, fill=mix(color, a))
+
+
+def e1(im, d, t):
+    ctext(d, 320, "ESCUCHA CADA VIDEO", font("Black", 72), WHITE)
+    # phone with the finished video
+    card(d, (330, 430, 750, 1030), fill=(255, 255, 255), outline=(210, 215, 225), r=40)
+    d.rounded_rectangle((360, 470, 720, 950), 24, fill=(22, 38, 61))
+    d.polygon([(500, 640), (500, 780), (610, 710)], fill=YEL)
+    ctext(d, 965, "video.mp4", font("Bold", 34), (90, 100, 120), 330, 750)
+    p = prog(t, DURS[0] * 0.18, 0.3)
+    if p > 0:
+        card(d, (80, 1080, 1000, 1240), fill=CARD, outline=mix((96, 165, 250), p), r=26, width=4)
+        wave_bars(d, t, 120, 1110, 520, 100, p)
+        d.text((680, 1130), "verificando…", font=font("Bold", 42), fill=mix(WHITE, p))
+    p2 = prog(t, DURS[0] * 0.55, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((110, 1270, 970, 1400), 34, fill=mix(AMBER, p2))
+        ctext(d, 1292, "4 noches · 7 correcciones", font("Black", 60), mix(BG, p2), 110, 970)
+    stamp(d, t)
+
+
+E2_WORDS = [("Pone", "Pone"), ("la voz,", "la voz,"), ("arma", "arma"), ("las escenas", "las escenas"), ("y revisa", "y revisa")]
+
+
+def e2(im, d, t):
+    ctext(d, 320, "COMPARA PALABRA X PALABRA", font("Black", 60), WHITE)
+    card(d, (60, 430, 530, 1390), fill=(255, 255, 255), outline=(210, 215, 225), r=26)
+    card(d, (550, 430, 1020, 1390), fill=(255, 255, 255), outline=(210, 215, 225), r=26)
+    ctext(d, 460, "GUION", font("Black", 50), (205, 110, 70), 60, 530)
+    ctext(d, 460, "LO QUE SE OYÓ", font("Black", 46), (37, 99, 235), 550, 1020)
+    for i, (a_, b_) in enumerate(E2_WORDS):
+        y = 570 + i * 150
+        d.text((100, y), a_, font=font("Bold", 48), fill=(30, 40, 60))
+        p = prog(t, 0.3 + i * DURS[1] * 0.12, 0.25)
+        if p > 0:
+            d.text((590, y), b_, font=font("Bold", 48), fill=mix((30, 40, 60), p))
+            d.text((940, y - 4), "✓", font=font("Black", 56), fill=mix((34, 160, 90), p))
+
+
+def e3(im, d, t):
+    ctext(d, 320, "SI NO COINCIDE…", font("Black", 72), WHITE)
+    card(d, (60, 440, 1020, 700), fill=(255, 255, 255), outline=(210, 215, 225), r=26)
+    d.text((100, 465), "Guion", font=font("Bold", 36), fill=(110, 120, 140))
+    d.text((100, 520), "el pedido para copiar", font=font("Black", 56), fill=(30, 40, 60))
+    p = prog(t, DURS[2] * 0.12, 0.25)
+    card(d, (60, 730, 1020, 990), fill=(255, 255, 255), outline=mix((220, 38, 38), p) if p > 0 else (210, 215, 225), r=26, width=5)
+    d.text((100, 755), "Se oyó", font=font("Bold", 36), fill=(110, 120, 140))
+    if p > 0:
+        d.text((100, 810), "el periodo para copiar", font=font("Black", 56), fill=mix((220, 38, 38), p))
+        d.text((930, 800), "✗", font=font("Black", 72), fill=mix((220, 38, 38), p))
+    pa = prog(t, DURS[2] * 0.4, 0.25)
+    if pa > 0:
+        cx = W // 2
+        d.polygon([(cx - 50, 1010), (cx + 50, 1010), (cx, 1065)], fill=mix(YEL, pa))
+    p2 = prog(t, DURS[2] * 0.5, 0.3)
+    if p2 > 0:
+        card(d, (60, 1085, 1020, 1400), fill=CARD, outline=mix(GREEN, p2), r=26, width=5)
+        d.text((100, 1110), "Frase nueva · vuelve a probar", font=font("Bold", 38), fill=mix(AMBER, p2))
+        d.text((100, 1175), "el texto para copiar", font=font("Black", 60), fill=mix(WHITE, p2))
+        p3 = prog(t, DURS[2] * 0.72, 0.25)
+        if p3 > 0:
+            d.rounded_rectangle((100, 1280, 560, 1365), 20, fill=mix((34, 160, 90), p3))
+            ctext(d, 1293, "se oye bien ✓", font("Black", 46), mix(WHITE, p3), 100, 560)
+
+
+def e4(im, d, t):
+    ctext(d, 310, "LO QUE CORRIGIÓ SOLA", font("Black", 64), WHITE)
+    for i, (day, bad, good) in enumerate(E_FIXES):
+        p = prog(t, 0.2 + i * DURS[3] * 0.1, 0.25)
+        if p <= 0:
+            continue
+        y = 410 + i * 190
+        card(d, (60, y, 1020, y + 170), fill=mix((255, 255, 255), p), outline=mix((210, 215, 225), p), r=22)
+        d.text((95, y + 20), day, font=font("Bold", 32), fill=mix((110, 120, 140), p))
+        d.text((95, y + 70), bad, font=font("Black", 44), fill=mix((220, 38, 38), p))
+        bw = d.textlength(bad, font=font("Black", 44))
+        d.line((95, y + 98, 95 + bw, y + 98), fill=mix((220, 38, 38), p), width=5)
+        d.text((95 + bw + 25, y + 68), "→", font=font("Black", 46), fill=mix((90, 100, 120), p))
+        d.text((95 + bw + 95, y + 70), good, font=font("Black", 44), fill=mix((34, 140, 80), p))
+    p2 = prog(t, DURS[3] * 0.5, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((110, 1185, 970, 1290), 30, fill=mix(GREEN, p2))
+        ctext(d, 1203, "Recién ahí: programado ✓", font("Black", 54), mix(BG, p2), 110, 970)
+    p3 = prog(t, DURS[3] * 0.72, 0.3)
+    if p3 > 0:
+        d.rounded_rectangle((110, 1310, 970, 1415), 30, fill=mix(AMBER, p3))
+        ctext(d, 1328, "A la mañana: reviso", font("Black", 54), mix(BG, p3), 110, 970)
+
+
+def e5(im, d, t):
+    card(d, (300, 330, 780, 480), fill=CARD, outline=(96, 165, 250), r=26, width=4)
+    wave_bars(d, t, 330, 355, 420, 100)
+    ctext(d, 560, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 700, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 950, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1025, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1160 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "escucha": [e1, e2, e3, e4, e5],
     15: [p15s1, chat_scene("Se la pasás a Claude", "Haceme la lista de todo lo que pide esta licitación, con la página de cada cosa y qué papel va en cada una.", "pliego.pdf"), p15s3, prompt_scene(P15_PROMPT), s5],
     14: [p14s1, chat_scene("Se lo pasás a Claude", "Marcame las cláusulas que debería preguntar antes de firmar este contrato. Con la página de cada una.", "contrato.pdf"), p14s3, prompt_scene(P14_PROMPT), s5],
     "noche": [n1, n2, n3, n4, n5],
