@@ -1209,4 +1209,44 @@ ARTICULOS = [
 ("¿Y si no sé cuánto tarda cada tarea?", "Decíselo y pedile que te pregunte. Mejor una pregunta que una fecha inventada."),
 ],
 },
+{
+"slug": "cinco-noches-quince-videos-con-ia",
+"num": 28,
+"titulo": "5 noches, 15 videos: lo que hizo mi IA mientras yo dormía (y cómo llevar la cuenta)",
+"corto": "5 noches, 15 videos",
+"desc": "Del 26 al 30 de noviembre, una tarea programada con Claude armó y programó 15 videos, 3 por noche, cada uno con su página en este sitio. Cómo es la rutina y el prompt para llevar la cuenta de la tuya.",
+"video": "9fYq5JzjRtY",
+"fecha": "2026-12-01",
+"cuerpo": """
+<p>Del 26 al 30 de noviembre, mientras yo dormía, una tarea programada con Claude armó quince videos: tres por noche, durante cinco noches. Cada uno quedó programado en YouTube y TikTok y con su página en este sitio (de la Tarea #13 a la #27). Una noche sola parece poco. Cinco noches seguidas ya son quince videos y quince páginas.</p>
+
+<h2>Qué hace cada noche</h2>
+<ol>
+<li><b>Agarra una idea.</b> La mejor que encontró el radar de la madrugada, o la próxima de una lista.</li>
+<li><b>Escribe el guion.</b> Cinco frases, unos 25 segundos, con un número concreto en la primera.</li>
+<li><b>Pone la voz y arma el video.</b> Y lo escucha: si una palabra no se entiende, cambia la frase y vuelve a probar.</li>
+<li><b>Lo programa y suma su página.</b> Nunca lo publica en el momento: lo deja programado, con la etiqueta de contenido hecho con IA.</li>
+<li><b>Anota lo que hizo.</b> Fecha, título y dónde quedó. Así a la mañana reviso en un minuto, y al final de la semana sé cuántos salieron.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué llevar la cuenta</h2>
+<p>Lo que no se anota parece que no pasó. Con una planilla simple (fecha, título, ¿quedó listo?) ves si la rutina se está cumpliendo o si se cortó, y el domingo tenés el número real de la semana, sin adivinar.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá antes de que salga.</b> Programado no es publicado: tenés tiempo para cambiarlo.</li>
+<li><b>Solo datos tuyos.</b> Pedile que no invente números ni casos. En este video todo lo que se cuenta pasó de verdad.</li>
+<li><b>Empezá chico.</b> Una idea y un guion por noche ya es una rutina. Grabar y editar lo podés seguir haciendo vos.</li>
+</ul>
+
+<p>En este video te muestro las cinco noches: qué hace la IA cada noche y la grilla con los quince videos que quedaron.</p>
+""",
+"prompt": "Cada noche a las [HORA], tomá la próxima idea de mi lista, escribí un guion de 25 segundos en 5 frases y anotá en esta planilla la fecha, el título y si quedó listo. El domingo, decime cuántos hiciste en la semana.",
+"faq": [
+("¿Necesito programar para esto?", "No. Una tarea programada con ese prompt ya te deja el guion y la planilla al día. La voz y el video los podés hacer vos."),
+("¿Lo publica solo?", "No: lo deja programado para más tarde, así lo reviso a la mañana y lo cambio si hace falta."),
+],
+},
 ]
