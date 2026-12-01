@@ -1736,6 +1736,82 @@ P17_PROMPT = ("Marcame qué tareas de mis notas no tienen fecha ni responsable, 
               "preguntame. Avisame también si alguna fecha choca con otra.")
 
 
+# ---------- Parte 18: grabación de la reunión -> pendientes de cada persona ----------
+P18_LINES = [("Marta", "…lo del proveedor lo veo yo…"), ("Leo", "…la web para el 10, creo…"),
+             ("Vos", "…¿y quién llama al cliente?…"), ("Sofi", "…el presupuesto lo mando…")]
+P18_COLS = [(96, 165, 250), (52, 211, 153), (245, 158, 11), (244, 114, 182)]
+
+
+def p18s1(im, d, t):
+    card(d, (60, 330, 1020, 560), fill=CARD, outline=LINE, r=26)
+    d.ellipse((100, 380, 150, 430), fill=RED)
+    d.text((175, 372), "Reunión.mp4", font=font("Bold", 46), fill=WHITE)
+    mm = int(min(45, t * 30))
+    d.text((800, 372), f"{mm:02d}:00", font=font("Black", 50), fill=AMBER)
+    wave_bars(d, t, 100, 450, 880, 80)
+    for i, (who, txt) in enumerate(P18_LINES):
+        p = prog(t, 0.2 + i * 0.35, 0.25)
+        if p <= 0:
+            continue
+        yy = 610 + i * 150
+        x0 = 80 if i % 2 == 0 else 200
+        col = P18_COLS[i]
+        d.rounded_rectangle((x0, yy, x0 + 800, yy + 120), 30, fill=mix((40, 48, 64), p))
+        d.ellipse((x0 + 20, yy + 25, x0 + 90, yy + 95), fill=mix(col, p))
+        ctext(d, yy + 38, who[0], font("Black", 40), mix(BG, p), x0 + 20, x0 + 90)
+        d.text((x0 + 115, yy + 10), who, font=font("Bold", 32), fill=mix(col, p))
+        d.text((x0 + 115, yy + 55), txt, font=font("Medium", 38), fill=mix(WHITE, p))
+    p = prog(t, DURS[0] * 0.65, 0.25)
+    if p > 0:
+        d.rounded_rectangle((200, 1250, 880, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "¿Quién hacía qué?", font("Black", 54), mix(WHITE, p), 200, 880)
+    stamp(d, t)
+
+
+P18_TASKS = [("Marta", 0, [("Pedir 3 presupuestos al proveedor", "vie 4/12")]),
+             ("Leo", 1, [("Web nueva en prueba", "jue 10/12"), ("Pasar los textos a Sofi", "lun 7/12")]),
+             ("Sofi", 3, [("Mandar el presupuesto", "mar 8/12"), ("Fotos del producto", "vie 11/12")]),
+             ("Vos", 2, [("Llamar al cliente", "jue 3/12"), ("Mail con lo acordado", "hoy")])]
+
+
+def p18s3(im, d, t):
+    d.text((90, 320), "Pendientes", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((640, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "9 · con dueño", font("Black", 40), BG, 640, 990)
+    card(d, (40, 420, 1040, 1330), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    yy, k = 450, 0
+    for who, ci, items in P18_TASKS:
+        p = prog(t, 0.15 + k * DURS[2] * 0.06, 0.25)
+        if p <= 0:
+            break
+        col = P18_COLS[ci]
+        d.ellipse((70, yy + 4, 120, yy + 54), fill=mix(col, p))
+        d.text((140, yy + 4), who, font=font("Black", 42), fill=mix((30, 40, 60), p))
+        yy += 70
+        for txt, when in items:
+            k += 1
+            q = prog(t, 0.15 + k * DURS[2] * 0.06, 0.25)
+            if q <= 0:
+                continue
+            d.rounded_rectangle((100, yy + 14, 120, yy + 34), 5, outline=mix((120, 130, 150), q), width=3)
+            d.text((140, yy), txt, font=font("Medium", 36), fill=mix((40, 50, 70), q))
+            w = d.textlength(when, font=font("Bold", 32))
+            d.rounded_rectangle((1000 - w - 30, yy - 4, 1010, yy + 46), 20, fill=mix((235, 240, 250), q))
+            d.text((1000 - w - 15, yy + 2), when, font=font("Bold", 32), fill=mix((60, 90, 160), q))
+            yy += 62
+        yy += 12
+        k += 1
+    d.text((700, 1275), "… y 2 más", font=font("Medium", 32), fill=(140, 150, 165))
+    p = prog(t, DURS[2] * 0.8, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1360, 930, 1450), 30, fill=mix(GREEN, p))
+        ctext(d, 1375, "45 minutos → 1 lista", font("Black", 46), mix(BG, p), 150, 930)
+
+
+P18_PROMPT = ("Ahora escribí un mensaje corto para cada persona, solo con sus pendientes y sus fechas, "
+              "listo para mandar por WhatsApp. Si un pendiente no tiene dueño, no lo asignes: preguntame.")
+
+
 # ---------- Short suelto: "5 noches, 15 videos: lo que hizo mi IA mientras dormía" (1/12) ----------
 C_NIGHTS = [("26/11", ["Sueldos", "Parte 8", "Parte 9"]), ("27/11", ["Radar", "Parte 10", "Parte 11"]),
             ("28/11", ["Sitio", "Parte 12", "Parte 13"]), ("29/11", ["Noche", "Parte 14", "Parte 15"]),
@@ -1841,6 +1917,7 @@ def c5(im, d, t):
 
 
 PARTS = {
+    18: [p18s1, chat_scene("Le pasás la transcripción", "Sacame los pendientes de cada persona de esta reunión, con la fecha que se dijo.", "reunión.txt"), p18s3, prompt_scene(P18_PROMPT), s5],
     "cinconoches": [c1, c2, c3, c4, c5],
     17: [p17s1, chat_scene("Se las pegás a Claude", "Con estas notas armame el cronograma del proyecto, con fechas, hasta la entrega.", "20 notas"), p17s3, prompt_scene(P17_PROMPT), s5],
     16: [p16s1, chat_scene("Le pasás las tres", "Armame el informe de noviembre en una página para mi jefe, con estas tres planillas.", "3 planillas"), p16s3, prompt_scene(P16_PROMPT), s5],
