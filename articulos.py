@@ -1297,4 +1297,52 @@ ARTICULOS = [
 ("¿Sirve para reuniones largas?", "Sí. Si la transcripción es muy larga, pasásela en partes y pedile la lista al final."),
 ],
 },
+{
+"slug": "limpiar-lista-de-contactos-con-ia",
+"num": 30,
+"titulo": "Cómo limpiar un Excel de contactos y sacar los repetidos usando IA",
+"corto": "Contactos sin repetidos",
+"desc": "Pasale a la IA tu planilla de contactos desordenada y que junte los repetidos y deje todos los teléfonos en el mismo formato. El truco: que no borre nada y te marque los dudosos para que decidas vos.",
+"video": "der1L5MHe08",
+"fecha": "2026-12-02",
+"cuerpo": """
+<p>Ochocientos contactos juntados de varias planillas, de formularios y de lo que alguien copió a mano: el mismo cliente aparece tres veces (\"juan perez\", \"PEREZ, Juan\", \"Juan Pérez\") y cada teléfono está escrito distinto. Limpiar eso a mano lleva una tarde. Con la IA, unos minutos más el rato de revisar.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Una lista con una fila por persona, sin repetidos.</li>
+<li>Los nombres escritos igual (Nombre Apellido, con mayúsculas y tildes).</li>
+<li>Todos los teléfonos en el mismo formato.</li>
+<li>Una columna \"Revisar\" con los casos dudosos (por ejemplo, mismo teléfono y otro nombre), para que decidas vos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Guardá una copia del archivo original antes de empezar.</li>
+<li>Subile la planilla a Claude (Excel o CSV) con el prompt de abajo, y decile qué formato de teléfono usás.</li>
+<li>Pedile la lista limpia como archivo para descargar, y un resumen: cuántos había, cuántos quedaron y cuántos juntó.</li>
+<li>Mirá solo las filas marcadas \"Revisar\" y decidí cada una.</li>
+<li>Recién ahí reemplazá tu lista vieja.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que no borre nada</h2>
+<p>Dos personas distintas pueden compartir un teléfono (una oficina, una familia) y dos filas con el mismo nombre pueden ser dos personas. Si la IA decide sola, podés perder un contacto real. Por eso el pedido es juntar solo lo que es seguro y marcar el resto: vos revisás siete filas en vez de ochocientas.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Datos personales.</b> Una lista de contactos tiene datos de otras personas: fijate antes qué permite tu empresa subir a una herramienta de IA.</li>
+<li><b>Guardá el original.</b> Siempre trabajá sobre una copia.</li>
+<li><b>Controlá los números.</b> Compará el total de antes y de después con el resumen que te da.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: el Excel de ochocientos contactos, la lista limpia que queda y el truco de los dudosos.</p>
+""",
+"prompt": "Te paso mi planilla de contactos. Juntá los contactos repetidos y poné todos los teléfonos en el mismo formato: [FORMATO, por ejemplo +54 9 11 1234-5678]. Escribí los nombres como Nombre Apellido. No borres nada: si no estás seguro de que dos filas sean la misma persona, marcalas en una columna 'Revisar' y decido yo. Al final, decime cuántos contactos había, cuántos quedaron y cuántos juntaste.",
+"faq": [
+("¿Y si la planilla es muy grande?", "Pasásela en partes, o pedile que te arme una fórmula o un paso a paso para hacerlo en Excel con la lista completa."),
+("¿Sirve para mails y direcciones?", "Sí: pedile lo mismo con la columna de mail (en minúsculas y sin espacios) o la de dirección."),
+],
+},
 ]
