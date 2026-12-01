@@ -1249,4 +1249,52 @@ ARTICULOS = [
 ("¿Lo publica solo?", "No: lo deja programado para más tarde, así lo reviso a la mañana y lo cambio si hace falta."),
 ],
 },
+{
+"slug": "pendientes-de-reunion-con-ia",
+"num": 29,
+"titulo": "Cómo sacar los pendientes de cada persona de una reunión grabada usando IA",
+"corto": "Pendientes de una reunión",
+"desc": "Pasale a la IA la transcripción de la reunión y que te saque los pendientes de cada persona, con su fecha. El truco: que te escriba un mensaje para cada uno, solo con lo suyo, listo para mandar.",
+"video": "F8gdCl5SSXg",
+"fecha": "2026-12-02",
+"cuerpo": """
+<p>Reunión de cuarenta y cinco minutos, todos hablaron, se acordaron cosas, y al final nadie anotó quién tenía que hacer qué. Dos días después, cada uno se acuerda de otra cosa. Si la reunión quedó grabada (Zoom, Meet y Teams pueden sacar la transcripción), la IA te arma la lista de pendientes en un minuto.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Los pendientes agrupados por persona.</li>
+<li>La fecha que se dijo para cada uno (o \"sin fecha\" si nadie la dijo).</li>
+<li>Una lista aparte con lo que quedó sin dueño.</li>
+<li>Un mensaje corto para cada persona, solo con lo suyo, listo para mandar.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Bajá la transcripción de la reunión (en Zoom, Meet o Teams, si la grabación la tiene activada) o pasá el audio a texto.</li>
+<li>Escribí arriba quiénes estuvieron y la fecha de hoy, para que las fechas como \"el jueves\" queden bien.</li>
+<li>Pegásela a Claude con el prompt de abajo.</li>
+<li>Hacé el segundo pedido (más abajo): un mensaje para cada persona.</li>
+<li>Revisá la lista contra lo que vos recordás y recién ahí mandala.</li>
+</ol>
+
+{prompt}
+
+<h2>Segundo pedido: un mensaje para cada persona</h2>
+<p>Con la lista armada, pedile: \"Ahora escribí un mensaje corto para cada persona, solo con sus pendientes y sus fechas, listo para mandar por WhatsApp. Si un pendiente no tiene dueño, no lo asignes: preguntame.\" Cada uno recibe solo lo suyo, y nadie tiene que leer el acta entera para saber qué le toca.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Avisá que grabás.</b> Antes de grabar una reunión, todos tienen que saberlo.</li>
+<li><b>Revisá los nombres.</b> La transcripción a veces confunde quién habló; si un pendiente quedó a nombre de otro, corregilo.</li>
+<li><b>Datos de la empresa.</b> Si la reunión tiene datos de clientes o internos, fijate antes qué permite tu empresa.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: la reunión de cuarenta y cinco minutos, los nueve pendientes con su responsable y su fecha, y el truco del mensaje para cada persona.</p>
+""",
+"prompt": "Te paso la transcripción de una reunión de hoy, [FECHA]. Estuvimos [NOMBRES]. Sacame todos los pendientes agrupados por persona: qué tiene que hacer y para cuándo, con la fecha que se dijo. Si un pendiente no tiene responsable o fecha, ponelo aparte. Usá solo lo que se dijo en la reunión.",
+"faq": [
+("¿Y si la reunión no estaba grabada?", "Pegale tus notas o lo que te acuerdes: sale igual, pero revisá más con los demás."),
+("¿Sirve para reuniones largas?", "Sí. Si la transcripción es muy larga, pasásela en partes y pedile la lista al final."),
+],
+},
 ]
