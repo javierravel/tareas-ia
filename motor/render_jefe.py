@@ -1916,7 +1916,85 @@ def c5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Parte 19: Excel de 800 contactos desordenado → lista limpia sin repetidos ----------
+P19_MESSY = [("juan perez", "11 4567-8901", True), ("Ana Gómez", "+54 9 11 2233 4455", False),
+             ("PEREZ, Juan", "1145678901", True), ("Luis Ríos", "011-15-3344-5566", False),
+             ("ana gomez", "(011) 2233-4455", True), ("Carla Sosa", "11.6677.8899", False),
+             ("Juan Pérez", "+54 11 4567 8901", True), ("Martín Díaz", "15 5544 3322", False)]
+
+
+def p19s1(im, d, t):
+    n = int(min(800, 40 + t * 520))
+    d.rounded_rectangle((200, 330, 880, 440), 40, fill=RED)
+    ctext(d, 345, f"{n} CONTACTOS", font("Black", 60), WHITE, 200, 880)
+    card(d, (40, 480, 1040, 1300), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    d.rectangle((40, 480, 1040, 560), fill=(225, 230, 238))
+    ctext(d, 500, "Nombre", font("ExtraBold", 34), (90, 100, 120), 60, 520)
+    ctext(d, 500, "Teléfono", font("ExtraBold", 34), (90, 100, 120), 520, 1020)
+    show = prog(t, DURS[0] * 0.5, 0.3)
+    for i, (nm, tel, dup) in enumerate(P19_MESSY):
+        p = prog(t, 0.1 + i * 0.18, 0.2)
+        if p <= 0:
+            continue
+        yy = 575 + i * 88
+        if dup and show > 0:
+            d.rectangle((50, yy - 6, 1030, yy + 70), fill=mix((254, 215, 215), show))
+        c = mix((40, 50, 70), p)
+        d.text((80, yy + 12), nm, font=font("Bold", 36), fill=c)
+        d.text((560, yy + 12), tel, font=font("Medium", 36), fill=c)
+        d.line((60, yy + 76, 1020, yy + 76), fill=mix((225, 228, 235), p), width=2)
+    if show > 0:
+        d.rounded_rectangle((170, 1330, 910, 1440), 30, fill=mix(AMBER, show))
+        ctext(d, 1348, "¿Cuántos son repetidos?", font("Black", 50), mix(BG, show), 170, 910)
+    stamp(d, t)
+
+
+P19_CLEAN = [("Ana Gómez", "+54 9 11 2233-4455", False), ("Carla Sosa", "+54 9 11 6677-8899", False),
+             ("Juan Pérez", "+54 9 11 4567-8901", False), ("Luis Ríos", "+54 9 11 3344-5566", False),
+             ("Martín Díaz", "+54 9 11 5544-3322", True), ("Marta Díaz", "+54 9 11 5544-3322", True)]
+
+
+def p19s3(im, d, t):
+    d.text((90, 320), "Lista limpia", font=font("Black", 60), fill=WHITE)
+    a = int(800 - (800 - 612) * min(1.0, max(0.0, (t - 0.3) / max(0.5, DURS[2] * 0.5))))
+    d.rounded_rectangle((620, 322, 1000, 392), 30, fill=AMBER)
+    ctext(d, 332, f"800 → {a}", font("Black", 42), BG, 620, 1000)
+    card(d, (40, 420, 1040, 1100), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    ctext(d, 440, "Nombre", font("ExtraBold", 32), (90, 100, 120), 60, 460)
+    ctext(d, 440, "Teléfono", font("ExtraBold", 32), (90, 100, 120), 460, 860)
+    ctext(d, 440, "Revisar", font("ExtraBold", 32), (90, 100, 120), 860, 1030)
+    d.line((60, 495, 1020, 495), fill=(210, 215, 225), width=3)
+    marks = prog(t, DURS[2] * 0.6, 0.3)
+    for i, (nm, tel, rev) in enumerate(P19_CLEAN):
+        p = prog(t, 0.15 + i * DURS[2] * 0.07, 0.25)
+        if p <= 0:
+            continue
+        yy = 515 + i * 92
+        if rev and marks > 0:
+            d.rectangle((50, yy - 8, 1030, yy + 70), fill=mix((255, 243, 196), marks))
+        c = mix((40, 50, 70), p)
+        d.text((80, yy + 10), nm, font=font("Bold", 34), fill=c)
+        d.text((470, yy + 10), tel, font=font("Medium", 34), fill=c)
+        if rev and marks > 0:
+            ctext(d, yy + 8, "¿?", font("Black", 40), mix((200, 120, 0), marks), 860, 1030)
+        elif not rev:
+            ctext(d, yy + 8, "✓", font("Black", 40), mix((34, 160, 80), p), 860, 1030)
+    pt = prog(t, DURS[2] * 0.45, 0.3)
+    if pt > 0:
+        d.rounded_rectangle((120, 1130, 960, 1230), 26, fill=mix(GREEN, pt))
+        ctext(d, 1150, "188 repetidos juntados", font("Black", 48), mix(BG, pt), 120, 960)
+    if marks > 0:
+        card(d, (40, 1260, 1040, 1440), fill=mix(CARD, marks), outline=mix(AMBER, marks), r=22, width=3)
+        d.text((80, 1280), "7 dudosos: decidís vos", font=font("ExtraBold", 42), fill=mix(AMBER, marks))
+        d.text((80, 1345), "Mismo teléfono, otro nombre", font=font("Medium", 36), fill=mix(WHITE, marks))
+
+
+P19_PROMPT = ("Juntá los contactos repetidos de esta planilla y poné todos los teléfonos en el mismo formato. "
+              "No borres nada: si no estás seguro de que sean la misma persona, marcalos en una columna 'Revisar' y decido yo.")
+
+
 PARTS = {
+    19: [p19s1, chat_scene("Le pasás el Excel", "Limpiame esta lista de contactos: sacá los repetidos y ordená los teléfonos.", "contactos.xlsx"), p19s3, prompt_scene(P19_PROMPT), s5],
     18: [p18s1, chat_scene("Le pasás la transcripción", "Sacame los pendientes de cada persona de esta reunión, con la fecha que se dijo.", "reunión.txt"), p18s3, prompt_scene(P18_PROMPT), s5],
     "cinconoches": [c1, c2, c3, c4, c5],
     17: [p17s1, chat_scene("Se las pegás a Claude", "Con estas notas armame el cronograma del proyecto, con fechas, hasta la entrega.", "20 notas"), p17s3, prompt_scene(P17_PROMPT), s5],
