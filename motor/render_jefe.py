@@ -1807,10 +1807,9 @@ def c3(im, d, t):
 
 def c4(im, d, t):
     total = DURS[3]
-    k = int(min(15, max(0, (t - total * 0.25) * 15 / max(0.8, total * 0.5)))) if t > total * 0.25 else 0
-    if t < total * 0.25:
-        k = 3
-    ctext(d, 315, "1 NOCHE = 3 VIDEOS" if t < total * 0.25 else "5 NOCHES", font("Black", 72), WHITE)
+    first = t < total * 0.33
+    k = 3 if first else int(min(15, 3 + (t - total * 0.33) * 12 / max(0.8, total * 0.4)))
+    ctext(d, 315, "1 NOCHE = 3 VIDEOS" if first else "5 NOCHES", font("Black", 72), WHITE)
     for r_, (day, names) in enumerate(C_NIGHTS):
         y = 420 + r_ * 168
         d.text((70, y + 45), day, font=font("Black", 40), fill=MUTED)
