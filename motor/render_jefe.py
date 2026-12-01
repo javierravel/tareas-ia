@@ -1017,7 +1017,8 @@ P11_PROMPT = ("Te paso las fotos de mis tickets. Armá una planilla con fecha, c
 W_TASKS = ["Informe → diapositivas", "Plantillas de WhatsApp", "Manual de la tarea", "Mensaje diario n8n", "Formulario → planilla",
            "Fórmulas de Excel", "Resumir 40 mails", "Cliente enojado", "Acta del pizarrón", "Nota de voz → mail",
            "Mail en inglés", "Planificar la semana", "Tareas programadas", "Resumir un PDF", "Gastos desde tickets",
-           "Reunión difícil", "Descripción de puesto", "Presupuesto", "Gráfico desde Excel", "Radar de virales", "Un sitio gratis"]
+           "Reunión difícil", "Descripción de puesto", "Presupuesto", "Gráfico desde Excel", "Radar de virales", "Un sitio gratis",
+           "Videos de noche", "Revisar un contrato", "Licitación", "Revisar el audio", "Informe del mes", "Cronograma"]
 
 
 def browser(d, y0, y1, url):
@@ -1735,7 +1736,113 @@ P17_PROMPT = ("Marcame qué tareas de mis notas no tienen fecha ni responsable, 
               "preguntame. Avisame también si alguna fecha choca con otra.")
 
 
+# ---------- Short suelto: "5 noches, 15 videos: lo que hizo mi IA mientras dormía" (1/12) ----------
+C_NIGHTS = [("26/11", ["Sueldos", "Parte 8", "Parte 9"]), ("27/11", ["Radar", "Parte 10", "Parte 11"]),
+            ("28/11", ["Sitio", "Parte 12", "Parte 13"]), ("29/11", ["Noche", "Parte 14", "Parte 15"]),
+            ("30/11", ["Escucha", "Parte 16", "Parte 17"])]
+
+
+def c1(im, d, t):
+    moon(d, 150, 370, 55)
+    d.text((240, 320), "5 NOCHES", font=font("Black", 80), fill=WHITE)
+    n = int(min(5, 1 + t * 5 / max(1.0, DURS[0] * 0.6)))
+    for i in range(5):
+        x = 95 + i * 185
+        on = i < n
+        d.rounded_rectangle((x, 470, x + 160, 640), 26, fill=AMBER if on else CARD, outline=AMBER, width=4)
+        ctext(d, 485, "NOCHE", font("Bold", 30), BG if on else MUTED, x, x + 160)
+        ctext(d, 520, str(i + 1), font("Black", 90), BG if on else MUTED, x, x + 160)
+    v = int(min(15, t * 15 / max(1.0, DURS[0] * 0.75)))
+    card(d, (120, 720, 960, 1100), fill=CARD, outline=(96, 165, 250), r=36, width=5)
+    ctext(d, 745, str(v), font("Black", 230), YEL, 120, 960)
+    ctext(d, 1010, "videos programados", font("Bold", 56), WHITE, 120, 960)
+    p = prog(t, DURS[0] * 0.78, 0.3)
+    if p > 0:
+        d.rounded_rectangle((180, 1160, 900, 1280), 34, fill=mix(GREEN, p))
+        ctext(d, 1180, "Yo: durmiendo", font("Black", 60), mix(BG, p), 180, 900)
+    stamp(d, t)
+
+
+C2_STEPS = [("Idea", "la mejor del radar"), ("Guion", "5 frases"), ("Voz", "5 audios"), ("Video", "escenas + revisión")]
+
+
+def c2(im, d, t):
+    ctext(d, 320, "CADA NOCHE", font("Black", 80), WHITE)
+    for i, (name, sub) in enumerate(C2_STEPS):
+        p = prog(t, 0.2 + i * DURS[1] * 0.18, 0.3)
+        y = 460 + i * 205
+        card(d, (80, y, 1000, y + 175), fill=CARD, outline=mix(GREEN, p) if p > 0 else LINE, r=26, width=4)
+        d.rounded_rectangle((110, y + 35, 215, y + 140), 24, fill=AMBER if p > 0 else LINE)
+        ctext(d, y + 45, str(i + 1), font("Black", 72), BG, 110, 215)
+        d.text((250, y + 30), name, font=font("Black", 64), fill=WHITE if p > 0 else MUTED)
+        d.text((250, y + 112), sub, font=font("Medium", 36), fill=MUTED)
+        if p > 0:
+            d.text((890, y + 45), "✓", font=font("Black", 76), fill=mix(GREEN, p))
+
+
+def c3(im, d, t):
+    ctext(d, 315, "PROGRAMADO", font("Black", 72), WHITE)
+    slots = [("00:30", "video 1"), ("02:30", "video 2"), ("04:30", "video 3")]
+    for i, (h, name) in enumerate(slots):
+        x = 60 + i * 325
+        p = prog(t, 0.2 + i * DURS[2] * 0.12, 0.25)
+        card(d, (x, 410, x + 300, 630), fill=(255, 255, 255), outline=(210, 215, 225), r=22)
+        ctext(d, 430, h, font("Black", 54), (30, 40, 60), x, x + 300)
+        if p > 0:
+            d.rounded_rectangle((x + 20, 510, x + 280, 600), 16, fill=mix((34, 160, 90), p))
+            ctext(d, 530, name + " ✓", font("Bold", 36), mix(WHITE, p), x + 20, x + 280)
+    browser(d, 690, 1400, "javierravel.github.io/tareas-ia")
+    d.text((100, 805), "Tareas con IA", font=font("Black", 52), fill=(30, 40, 60))
+    for i in range(9):
+        col, row = i % 3, i // 3
+        n = 19 + i
+        x, y = 85 + col * 310, 890 + row * 150
+        if n == 27:
+            p = prog(t, DURS[2] * 0.5, 0.35)
+            if p > 0:
+                tile(d, x, y, n, W_TASKS[n - 1], p, new=True)
+            continue
+        tile(d, x, y, n, W_TASKS[n - 1])
+
+
+def c4(im, d, t):
+    total = DURS[3]
+    k = int(min(15, max(0, (t - total * 0.25) * 15 / max(0.8, total * 0.5)))) if t > total * 0.25 else 0
+    if t < total * 0.25:
+        k = 3
+    ctext(d, 315, "1 NOCHE = 3 VIDEOS" if t < total * 0.25 else "5 NOCHES", font("Black", 72), WHITE)
+    for r_, (day, names) in enumerate(C_NIGHTS):
+        y = 420 + r_ * 168
+        d.text((70, y + 45), day, font=font("Black", 40), fill=MUTED)
+        for c_, name in enumerate(names):
+            i = r_ * 3 + c_
+            x = 220 + c_ * 270
+            on = i < k
+            d.rounded_rectangle((x, y, x + 250, y + 148), 18, fill=(255, 255, 255) if on else CARD, outline=AMBER if on else LINE, width=3)
+            if on:
+                d.rounded_rectangle((x + 14, y + 14, x + 70, y + 60), 10, fill=(40, 50, 70))
+                d.polygon([(x + 34, y + 24), (x + 34, y + 50), (x + 56, y + 37)], fill=YEL)
+                d.text((x + 16, y + 80), name, font=font("Bold", 38), fill=(30, 40, 60))
+    p = prog(t, total * 0.78, 0.25)
+    if p > 0:
+        d.rounded_rectangle((60, 1290, 1020, 1420), 34, fill=mix(GREEN, p))
+        ctext(d, 1312, "15 videos · 15 páginas", font("Black", 66), mix(BG, p), 60, 1020)
+
+
+def c5(im, d, t):
+    moon(d, W // 2 - 20, 420, 70)
+    ctext(d, 560, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 700, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 950, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1025, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1160 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "cinconoches": [c1, c2, c3, c4, c5],
     17: [p17s1, chat_scene("Se las pegás a Claude", "Con estas notas armame el cronograma del proyecto, con fechas, hasta la entrega.", "20 notas"), p17s3, prompt_scene(P17_PROMPT), s5],
     16: [p16s1, chat_scene("Le pasás las tres", "Armame el informe de noviembre en una página para mi jefe, con estas tres planillas.", "3 planillas"), p16s3, prompt_scene(P16_PROMPT), s5],
     "escucha": [e1, e2, e3, e4, e5],
