@@ -10,7 +10,7 @@ ARTICULOS = [
 "titulo": "Cómo convertir un informe en diapositivas con IA (en 5 minutos)",
 "corto": "Informe → diapositivas",
 "desc": "Subí tu informe a Claude con este prompt y obtené 8 diapositivas con título, 3 puntos, sugerencia de imagen y notas del orador. Prompt listo para copiar.",
-"video": "hBXKjzYjOWA",
+"video": "eLruXOrt_3I",
 "fecha": "2026-11-26",
 "cuerpo": """
 <p>Tenés el informe escrito, doce páginas, y te piden la presentación para el jueves. Pasar todo a diapositivas a mano lleva una tarde. Con IA lleva cinco minutos, y lo que te queda es revisar, no escribir.</p>
@@ -42,6 +42,11 @@ ARTICULOS = [
 <li><strong>El público.</strong> No es lo mismo presentar a la dirección que al equipo. Cambiá [PÚBLICO] y el tono cambia solo.</li>
 <li><strong>Datos sensibles.</strong> Si el informe tiene información confidencial de tu empresa, fijate qué permite tu organización antes de subirlo a cualquier IA.</li>
 </ul>
+<h2>¿Te dieron menos tiempo? Pedí solo 5</h2>
+<p>Si la presentación es corta, pedile 5 diapositivas en vez de 8 y sumá una frase al final: <em>"Al final, decime qué dejaste afuera."</em> Así ves qué partes del informe no entraron y decidís vos si alguna tiene que volver.</p>
+<p>Prompt corto: <em>"Convertí este informe en una presentación de 5 diapositivas. Cada una: un título de hasta 6 palabras y 3 puntos cortos. Todo lo que no entra en la pantalla, ponelo en las notas del orador de esa diapositiva. Al final, decime qué dejaste afuera."</em></p>
+
+<p>En este video te lo muestro en 25 segundos: el informe de 12 páginas, las 5 diapositivas con título corto y 3 puntos, y el truco de mandar lo que no entra a las notas del orador.</p>
 """,
 "prompt": "Convertí este documento en una presentación de 8 diapositivas para [PÚBLICO]. Cada diapositiva: un título de máximo 6 palabras, 3 puntos cortos y una sugerencia de imagen o gráfico. La última: \"Próximos pasos\". Agregá notas del orador.",
 "faq": [
