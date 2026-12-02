@@ -2101,7 +2101,74 @@ def t5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Parte 20: mensajes de clientes por tipo ----------
+P20_MSGS = [("Laura", "¿Cuánto sale el envío a Córdoba?", 1), ("Diego", "¿Precio del modelo grande?", 0),
+            ("Sofía", "¿Abren el sábado?", 2), ("Pablo", "Hola, ¿cuánto cuesta?", 0),
+            ("Vero", "¿Cuándo me llega el pedido?", 1), ("Nico", "Quiero cambiar el talle", 3),
+            ("Ana", "¿Precio por mayor?", 0)]
+P20_TYPES = [("Precio", 14, (37, 99, 235)), ("Envío", 11, (22, 163, 74)), ("Horario", 6, (217, 119, 6)), ("Cambios", 4, (190, 70, 160))]
+
+
+def p20s1(im, d, t):
+    n = int(min(38, 3 + t * 26))
+    d.rounded_rectangle((180, 330, 900, 440), 40, fill=RED)
+    ctext(d, 345, f"{n} SIN CONTESTAR", font("Black", 60), WHITE, 180, 900)
+    card(d, (40, 480, 1040, 1300), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    show = prog(t, DURS[0] * 0.5, 0.3)
+    for i, (nm, msg, ty) in enumerate(P20_MSGS):
+        p = prog(t, 0.1 + i * 0.18, 0.2)
+        if p <= 0:
+            continue
+        yy = 500 + i * 112
+        col = P20_TYPES[ty][2]
+        if show > 0:
+            d.rounded_rectangle((52, yy + 6, 64, yy + 96), 6, fill=mix(col, show))
+        d.ellipse((80, yy + 18, 150, yy + 88), fill=mix((200, 205, 215), p))
+        ctext(d, yy + 30, nm[0], font("Black", 38), mix(WHITE, p), 80, 150)
+        d.text((175, yy + 10), nm, font=font("Bold", 36), fill=mix((40, 50, 70), p))
+        d.text((175, yy + 55), msg, font=font("Medium", 36), fill=mix((90, 100, 120), p))
+        d.line((70, yy + 108, 1010, yy + 108), fill=mix((230, 232, 238), p), width=2)
+    if show > 0:
+        d.rounded_rectangle((150, 1330, 930, 1440), 30, fill=mix(AMBER, show))
+        ctext(d, 1348, "¿Otra vez lo mismo?", font("Black", 52), mix(BG, show), 150, 930)
+    stamp(d, t)
+
+
+def p20s3(im, d, t):
+    d.text((90, 320), "4 tipos", font=font("Black", 64), fill=WHITE)
+    d.rounded_rectangle((560, 322, 1000, 392), 30, fill=AMBER)
+    ctext(d, 332, "38 mensajes", font("Black", 42), BG, 560, 1000)
+    for i, (name, cnt, col) in enumerate(P20_TYPES):
+        p = prog(t, 0.15 + i * DURS[2] * 0.1, 0.25)
+        if p <= 0:
+            continue
+        y = 430 + i * 150
+        card(d, (40, y, 1040, y + 130), fill=mix((255, 255, 255), p), outline=mix((210, 215, 225), p), r=22)
+        d.rounded_rectangle((70, y + 30, 330, y + 100), 20, fill=mix(col, p))
+        ctext(d, y + 40, name, font("Black", 42), mix(WHITE, p), 70, 330)
+        bw = int(420 * cnt / 14 * p)
+        d.rounded_rectangle((360, y + 45, 360 + bw, y + 85), 14, fill=mix((210, 220, 235), p))
+        d.text((370 + bw, y + 35), str(cnt), font=font("Black", 48), fill=mix((30, 40, 60), p))
+        pm = prog(t, DURS[2] * 0.55, 0.3)
+        if pm > 0:
+            d.text((930, y + 28), "✓", font=font("Black", 64), fill=mix((34, 160, 80), pm))
+    pr = prog(t, DURS[2] * 0.55, 0.3)
+    if pr > 0:
+        card(d, (40, 1050, 1040, 1440), fill=mix(CARD, pr), outline=mix(AMBER, pr), r=22, width=3)
+        d.text((80, 1075), "Respuesta modelo · Precio", font=font("ExtraBold", 42), fill=mix(AMBER, pr))
+        f = font("Medium", 40)
+        msg = "¡Hola, [NOMBRE]! [PRODUCTO] sale [PRECIO]. ¿Te paso el link para comprarlo?"
+        for j, ln in enumerate(wrap(d, msg, f, 900)):
+            d.text((80, 1150 + j * 58), ln, font=f, fill=mix(WHITE, pr))
+
+
+P20_PROMPT = ("Separá estos mensajes de clientes por tipo de consulta, decime cuántos hay de cada tipo y escribí una "
+              "respuesta modelo para cada tipo, con [corchetes] donde van los datos. Los que no encajan en ningún tipo, "
+              "ponelos aparte: esos los contesto yo.")
+
+
 PARTS = {
+    20: [p20s1, chat_scene("Le pasás los mensajes", "Separame estos mensajes de clientes por tipo y armame una respuesta para cada tipo.", "38 mensajes"), p20s3, prompt_scene(P20_PROMPT), s5],
     "transcribe": [t1, t2, t3, t4, t5],
     19: [p19s1, chat_scene("Le pasás el Excel", "Limpiame esta lista de contactos: sacá los repetidos y ordená los teléfonos.", "contactos.xlsx"), p19s3, prompt_scene(P19_PROMPT), s5],
     18: [p18s1, chat_scene("Le pasás la transcripción", "Sacame los pendientes de cada persona de esta reunión, con la fecha que se dijo.", "reunión.txt"), p18s3, prompt_scene(P18_PROMPT), s5],
