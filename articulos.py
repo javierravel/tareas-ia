@@ -1392,4 +1392,54 @@ ARTICULOS = [
 ("¿Necesito una computadora potente?", "No para videos cortos: el modelo \"small\" anda bien en una notebook común. Los modelos más grandes son más precisos pero más lentos."),
 ],
 },
+{
+"slug": "clasificar-consultas-de-clientes-con-ia",
+"num": 32,
+"titulo": "Cómo separar los mensajes de clientes por tipo y tener una respuesta modelo para cada uno, con IA",
+"corto": "Consultas de clientes por tipo",
+"desc": "Pasale a la IA los mensajes de clientes sin contestar: te los separa por tipo (precio, envío, horario, cambios), te dice cuántos hay de cada uno y te escribe una respuesta modelo por tipo. El truco: que aparte los que no encajan, para contestarlos vos.",
+"video": "bgf1THSyGqs",
+"fecha": "2026-12-03",
+"cuerpo": """
+<p>Treinta y ocho mensajes de clientes sin contestar, y la mitad pregunta lo mismo: cuánto sale, cuándo llega, si abren el sábado. Contestarlos de a uno lleva la mañana. Con la IA, primero los separás por tipo y después contestás cada tipo con la misma base.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Los mensajes separados por tipo de consulta (por ejemplo: precio, envío, horario y cambios).</li>
+<li>Cuántos hay de cada tipo, para saber qué te preguntan más.</li>
+<li>Una respuesta modelo por tipo, con [corchetes] donde van los datos de cada cliente.</li>
+<li>Aparte, los mensajes que no encajan en ningún tipo: esos los contestás vos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Copiá los mensajes sin contestar (del mail, del chat o de la planilla donde los juntás). Sacá teléfonos y datos que no hagan falta.</li>
+<li>Pegáselos a Claude con el prompt de abajo.</li>
+<li>Revisá los tipos que armó: si dos se parecen, pedile que los junte; si uno es muy grande, que lo divida.</li>
+<li>Completá los [corchetes] de cada respuesta modelo con tus datos reales (precios, plazos, horarios).</li>
+<li>Contestá cada tipo con su modelo, cambiando el nombre y lo puntual de cada cliente. Los que quedaron aparte, contestalos vos.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que aparte los que no encajan</h2>
+<p>Si le pedís que meta todo en algún tipo, la IA va a forzar un mensaje raro dentro de \"precio\" o \"envío\" y ese cliente va a recibir una respuesta que no tiene nada que ver. Los que no encajan suelen ser los importantes: un reclamo, un pedido grande, alguien que ya escribió dos veces. Por eso van aparte y los mirás vos.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Los datos los ponés vos.</b> La IA no sabe tus precios ni tus plazos: que deje [corchetes] y no invente.</li>
+<li><b>Datos personales.</b> Antes de pegar mensajes de clientes, fijate qué permite tu empresa.</li>
+<li><b>Que no suene a robot.</b> Usá el modelo como base y sumale el nombre y una línea propia para cada cliente.</li>
+</ul>
+
+<p>Si después querés guardar esas respuestas como respuestas rápidas de WhatsApp, mirá también <a href="plantillas-whatsapp-con-ia.html">las 6 plantillas de WhatsApp para tu negocio</a>.</p>
+
+<p>En este video te muestro esta misma tarea: los 38 mensajes, los cuatro tipos con su respuesta modelo y el truco de los que no encajan.</p>
+""",
+"prompt": "Te paso los mensajes de clientes que tengo sin contestar. Separalos por tipo de consulta, decime cuántos hay de cada tipo y escribí una respuesta modelo para cada tipo, corta y amable, con [corchetes] donde van los datos (precio, plazo, horario). No inventes datos. Los mensajes que no encajan en ningún tipo, ponelos aparte: esos los contesto yo.",
+"faq": [
+("¿Cuántos mensajes le puedo pasar?", "Decenas sin problema. Si son cientos, pasáselos en partes y pedile que use los mismos tipos en todas."),
+("¿Y si ya tengo plantillas?", "Pasáselas también y pedile que use tus plantillas para cada tipo, en vez de escribir nuevas."),
+],
+},
 ]
