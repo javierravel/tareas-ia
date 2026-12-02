@@ -2167,7 +2167,71 @@ P20_PROMPT = ("Separá estos mensajes de clientes por tipo de consulta, decime c
               "ponelos aparte: esos los contesto yo.")
 
 
+# ---------- Parte 21: informe → 5 diapositivas ----------
+P21_SLIDES = ["Resumen", "Qué pasó", "Números clave", "Problemas", "Próximos pasos"]
+
+
+def p21s1(im, d, t):
+    n = int(min(12, 1 + t * 9))
+    d.rounded_rectangle((200, 330, 880, 440), 40, fill=RED)
+    ctext(d, 345, f"INFORME · {n} PÁGINAS", font("Black", 56), WHITE, 200, 880)
+    for i in range(min(n, 12)):
+        p = prog(t, i * 0.09, 0.15)
+        if p <= 0:
+            continue
+        x = 150 + i * 22
+        y = 500 + i * 18
+        card(d, (x, y, x + 520, y + 640), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=14)
+        if i == min(n, 12) - 1:
+            d.text((x + 40, y + 40), "Informe anual", font=font("Black", 44), fill=(30, 40, 60))
+            for j in range(9):
+                ww = 430 - (j % 3) * 70
+                d.rounded_rectangle((x + 40, y + 130 + j * 52, x + 40 + ww, y + 150 + j * 52), 8, fill=(215, 220, 230))
+            d.text((x + 400, y + 580), f"{n}/12", font=font("Bold", 32), fill=(120, 130, 150))
+    pc = prog(t, DURS[0] * 0.5, 0.3)
+    if pc > 0:
+        card(d, (560, 1170, 1010, 1440), fill=mix((255, 255, 255), pc), outline=mix(RED, pc), r=22, width=4)
+        d.rounded_rectangle((560, 1170, 1010, 1240), 20, fill=mix(RED, pc))
+        ctext(d, 1180, "MAÑANA 9:00", font("Black", 44), mix(WHITE, pc), 560, 1010)
+        ctext(d, 1270, "Presentación", font("Bold", 44), mix((30, 40, 60), pc), 560, 1010)
+        ctext(d, 1340, "5 diapositivas", font("Black", 50), mix(RED, pc), 560, 1010)
+    stamp(d, t)
+
+
+def slide_card(d, x, y, w, h, num, title, a=1.0, big=False):
+    card(d, (x, y, x + w, y + h), fill=mix((255, 255, 255), a), outline=mix((200, 205, 215), a), r=16)
+    d.rectangle((x + 2, y + 2, x + w - 2, y + (70 if big else 46)), fill=mix((37, 99, 235), a))
+    f = font("Black", 40 if big else 28)
+    d.text((x + 20, y + (12 if big else 8)), f"{num}. {title}", font=f, fill=mix(WHITE, a))
+    for j in range(3):
+        yy = y + (110 if big else 72) + j * (60 if big else 40)
+        d.ellipse((x + 22, yy + 4, x + (40 if big else 34), yy + (22 if big else 16)), fill=mix((37, 99, 235), a))
+        ww = (w - 120) - j * 60
+        d.rounded_rectangle((x + 55, yy, x + 55 + ww, yy + (24 if big else 18)), 8, fill=mix((215, 220, 230), a))
+
+
+def p21s3(im, d, t):
+    d.text((90, 320), "5 diapositivas", font=font("Black", 64), fill=WHITE)
+    pos = [(40, 430), (550, 430), (40, 690), (550, 690), (295, 950)]
+    for i, (title, (x, y)) in enumerate(zip(P21_SLIDES, pos)):
+        p = prog(t, 0.15 + i * DURS[2] * 0.09, 0.25)
+        if p <= 0:
+            continue
+        slide_card(d, x, y, 490, 230, i + 1, title, p)
+    pm = prog(t, DURS[2] * 0.62, 0.3)
+    if pm > 0:
+        d.rounded_rectangle((90, 1230, 990, 1440), 30, fill=mix(CARD, pm), outline=mix(AMBER, pm), width=3)
+        ctext(d, 1255, "1 título corto", font("Black", 56), mix(AMBER, pm), 90, 990)
+        ctext(d, 1340, "+ 3 puntos", font("Black", 56), mix(WHITE, pm), 90, 990)
+
+
+P21_PROMPT = ("Convertí este informe en una presentación de 5 diapositivas. Cada una: un título de hasta 6 palabras "
+              "y 3 puntos cortos. Todo lo que no entra en la pantalla, ponelo en las notas del orador de esa "
+              "diapositiva. Al final, decime qué dejaste afuera.")
+
+
 PARTS = {
+    21: [p21s1, chat_scene("Le pasás el informe", "Armame la presentación de mañana con este informe: cinco diapositivas.", "informe.pdf"), p21s3, prompt_scene(P21_PROMPT), s5],
     20: [p20s1, chat_scene("Le pasás los mensajes", "Separame estos mensajes de clientes por tipo y armame una respuesta para cada tipo.", "38 mensajes"), p20s3, prompt_scene(P20_PROMPT), s5],
     "transcribe": [t1, t2, t3, t4, t5],
     19: [p19s1, chat_scene("Le pasás el Excel", "Limpiame esta lista de contactos: sacá los repetidos y ordená los teléfonos.", "contactos.xlsx"), p19s3, prompt_scene(P19_PROMPT), s5],
