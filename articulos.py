@@ -1345,4 +1345,51 @@ ARTICULOS = [
 ("¿Sirve para mails y direcciones?", "Sí: pedile lo mismo con la columna de mail (en minúsculas y sin espacios) o la de dirección."),
 ],
 },
+{
+"slug": "transcribir-videos-gratis-con-ia",
+"num": 31,
+"titulo": "Cómo transcribir videos gratis en tu computadora con IA (Whisper)",
+"corto": "Videos a texto, gratis",
+"desc": "Pasá videos y audios a texto en tu propia computadora con Whisper, un programa gratis: sin pagar suscripción y sin subir el archivo a ningún servicio. Y con ese texto, que la IA te saque el gancho y la estructura.",
+"video": "NIlMIB0ABSQ",
+"fecha": "2026-12-02",
+"cuerpo": """
+<p>Cada madrugada, una tarea programada de mi IA revisa videos que funcionaron en mi nicho, los baja y los pasa a texto en mi propia computadora. Hoy fueron dos videos de 55 segundos, palabra por palabra. No pago nada por eso: usa Whisper, un programa gratis que convierte audio en texto.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Whisper instalado en tu computadora (Mac o Windows).</li>
+<li>Un comando que pasa un video o un audio en español a un archivo de texto.</li>
+<li>El archivo nunca sale de tu compu: no lo subís a ningún servicio.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Pedile a Claude el paso a paso con el prompt de abajo, diciéndole si usás Mac o Windows.</li>
+<li>Seguí las instrucciones de instalación. La primera vez se baja el modelo (eso sí necesita internet, una sola vez).</li>
+<li>Corré el comando con tu video. Yo uso el modelo \"small\": es rápido y entiende bien el español.</li>
+<li>Abrí el archivo de texto y revisalo: los nombres propios y las palabras en inglés son lo que más se equivoca.</li>
+<li>Pegale ese texto a Claude y pedile lo que necesites: un resumen, la primera frase, la estructura del video o por qué funcionó.</li>
+</ol>
+
+{prompt}
+
+<h2>Para qué lo uso yo</h2>
+<p>Con el texto de un video que pegó, la IA me arma tres cosas: el gancho (la primera frase, literal), la estructura paso a paso y por qué cree que funcionó. Con eso decido qué video hacer, con mis propios datos. También lo uso al revés: transcribo mis videos antes de publicarlos para ver si la voz se entiende.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá el texto.</b> Whisper se equivoca con nombres, marcas y palabras raras.</li>
+<li><b>Videos ajenos.</b> Transcribir un video para estudiarlo está bien; copiar el texto y publicarlo como tuyo, no.</li>
+<li><b>La primera vez tarda más.</b> Tiene que bajar el modelo; después anda sin conexión.</li>
+</ul>
+
+<p>En este video te muestro cómo lo hace mi IA cada madrugada: los dos videos de hoy pasados a texto y lo que saca de ahí.</p>
+""",
+"prompt": "Explicame paso a paso, sin que tenga que saber programar, cómo instalar faster-whisper en mi computadora [Mac/Windows] y dame el comando para pasar un video en español a un archivo de texto.",
+"faq": [
+("¿Es realmente gratis?", "Sí: Whisper es de código abierto y corre en tu computadora. No hay suscripción ni pago por minuto."),
+("¿Necesito una computadora potente?", "No para videos cortos: el modelo \"small\" anda bien en una notebook común. Los modelos más grandes son más precisos pero más lentos."),
+],
+},
 ]
