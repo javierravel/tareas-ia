@@ -1993,7 +1993,116 @@ P19_PROMPT = ("Juntá los contactos repetidos de esta planilla y poné todos los
               "No borres nada: si no estás seguro de que sean la misma persona, marcalos en una columna 'Revisar' y decido yo.")
 
 
+# ---------- Short suelto: "Transcribo videos gratis en mi compu" (2/12) ----------
+T_LINES = [("0:00", 640), ("0:04", 560), ("0:09", 700), ("0:13", 480)]
+
+
+def laptop(d, x0, y0, w, h, a=1.0):
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 22, fill=mix((210, 215, 225), a))
+    d.rounded_rectangle((x0 + 18, y0 + 18, x0 + w - 18, y0 + h - 18), 14, fill=mix((22, 38, 61), a))
+    d.polygon([(x0 - 50, y0 + h), (x0 + w + 50, y0 + h), (x0 + w + 20, y0 + h + 40), (x0 - 20, y0 + h + 40)], fill=mix((170, 178, 190), a))
+
+
+def t1(im, d, t):
+    ctext(d, 320, "CADA MADRUGADA", font("Black", 72), WHITE)
+    laptop(d, 190, 440, 700, 440)
+    ctext(d, 490, "03:50", font("Black", 150), YEL, 190, 890)
+    p = prog(t, DURS[0] * 0.15, 0.3)
+    if p > 0:
+        wave_bars(d, t, 260, 690, 300, 120, p)
+        for i in range(3):
+            d.rounded_rectangle((600, 700 + i * 40, 600 + int((220 - i * 50) * p), 722 + i * 40), 8, fill=mix(WHITE, p))
+    ctext(d, 960, "video  →  texto", font("Black", 66), WHITE)
+    p2 = prog(t, DURS[0] * 0.6, 0.3)
+    if p2 > 0:
+        s = 1 + 0.25 * (1 - p2)
+        d.rounded_rectangle((150, 1100, 930, 1400), 40, fill=mix(GREEN, p2))
+        ctext(d, 1115, "Costo", font("Black", 60), mix(BG, p2), 150, 930)
+        ctext(d, 1180, "US$ 0", font("Black", int(160 * s)), mix(BG, p2), 150, 930)
+    stamp(d, t)
+
+
+def t2(im, d, t):
+    ctext(d, 320, "WHISPER · GRATIS", font("Black", 72), WHITE)
+    card(d, (60, 440, 1020, 640), fill=CARD, outline=(96, 165, 250), r=26, width=4)
+    wave_bars(d, t, 100, 480, 880, 120)
+    cx = W // 2
+    pa = prog(t, DURS[1] * 0.15, 0.25)
+    if pa > 0:
+        d.polygon([(cx - 50, 665), (cx + 50, 665), (cx, 720)], fill=mix(YEL, pa))
+    card(d, (60, 745, 1020, 1150), fill=(255, 255, 255), outline=(210, 215, 225), r=26)
+    for i, (ts, ww) in enumerate(T_LINES):
+        p = prog(t, DURS[1] * (0.22 + i * 0.1), 0.25)
+        if p > 0:
+            d.text((100, 782 + i * 90), ts, font=font("Bold", 40), fill=mix((37, 99, 235), p))
+            d.rounded_rectangle((230, 795 + i * 90, 230 + int(ww * p), 825 + i * 90), 12, fill=mix((60, 70, 90), p))
+    p2 = prog(t, DURS[1] * 0.62, 0.3)
+    if p2 > 0:
+        d.rounded_rectangle((110, 1200, 970, 1350), 34, fill=mix(AMBER, p2))
+        # candado
+        d.rounded_rectangle((160, 1255, 230, 1320), 10, fill=mix(BG, p2))
+        d.arc((170, 1220, 220, 1275), 180, 360, fill=mix(BG, p2), width=9)
+        ctext(d, 1240, "queda en tu compu", font("Black", 60), mix(BG, p2), 230, 970)
+
+
+T_VIDS = [("Video A", "55 s"), ("Video B", "55 s")]
+
+
+def t3(im, d, t):
+    ctext(d, 320, "HOY: 2 VIDEOS", font("Black", 72), WHITE)
+    for i, (name, dur) in enumerate(T_VIDS):
+        p = prog(t, 0.2 + i * DURS[2] * 0.18, 0.25)
+        if p <= 0:
+            continue
+        y = 450 + i * 460
+        card(d, (60, y, 1020, y + 420), fill=mix((255, 255, 255), p), outline=mix((210, 215, 225), p), r=26)
+        d.rounded_rectangle((100, y + 40, 300, y + 160), 18, fill=mix((40, 50, 70), p))
+        d.polygon([(175, y + 70), (175, y + 130), (230, y + 100)], fill=mix(WHITE, p))
+        d.text((340, y + 50), name, font=font("Black", 60), fill=mix((30, 40, 60), p))
+        d.text((340, y + 120), dur, font=font("Bold", 44), fill=mix((110, 120, 140), p))
+        pr = prog(t, 0.4 + i * DURS[2] * 0.18, DURS[2] * 0.4)
+        d.rounded_rectangle((100, y + 210, 980, y + 260), 22, fill=mix((225, 228, 235), p))
+        if pr > 0:
+            d.rounded_rectangle((100, y + 210, 100 + int(880 * pr), y + 260), 22, fill=(37, 99, 235))
+        d.text((100, y + 290), "palabra por palabra", font=font("Bold", 46), fill=mix((60, 70, 90), p))
+        if pr >= 1:
+            d.text((900, y + 270), "✓", font=font("Black", 80), fill=(34, 160, 90))
+
+
+T_HEADS = [("Gancho", "la primera frase, literal"), ("Estructura", "los pasos del video"), ("Por qué pegó", "lo que lo hizo funcionar")]
+
+
+def t4(im, d, t):
+    ctext(d, 320, "CON ESE TEXTO…", font("Black", 72), WHITE)
+    card(d, (60, 440, 1020, 1400), fill=(255, 255, 255), outline=(210, 215, 225), r=30)
+    d.text((110, 480), "radar-virales.md", font=font("Black", 50), fill=(30, 40, 60))
+    d.text((110, 550), "02/12 · 03:50", font=font("Medium", 40), fill=(110, 120, 140))
+    d.line((110, 615, 970, 615), fill=(225, 228, 235), width=3)
+    for i, (head, rest) in enumerate(T_HEADS):
+        p = prog(t, 0.3 + i * DURS[3] * 0.18, 0.25)
+        if p <= 0:
+            continue
+        y = 660 + i * 235
+        d.rounded_rectangle((95, y - 10, 985, y + 190), 20, fill=mix((255, 244, 200), p))
+        d.text((125, y + 10), "## " + head, font=font("Black", 56), fill=mix((205, 110, 70), p))
+        d.text((150, y + 95), rest, font=font("Medium", 44), fill=mix((60, 70, 90), p))
+
+
+def t5(im, d, t):
+    card(d, (300, 330, 780, 480), fill=CARD, outline=(96, 165, 250), r=26, width=4)
+    wave_bars(d, t, 330, 355, 420, 100)
+    ctext(d, 560, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 700, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 950, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1025, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1160 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "transcribe": [t1, t2, t3, t4, t5],
     19: [p19s1, chat_scene("Le pasás el Excel", "Limpiame esta lista de contactos: sacá los repetidos y ordená los teléfonos.", "contactos.xlsx"), p19s3, prompt_scene(P19_PROMPT), s5],
     18: [p18s1, chat_scene("Le pasás la transcripción", "Sacame los pendientes de cada persona de esta reunión, con la fecha que se dijo.", "reunión.txt"), p18s3, prompt_scene(P18_PROMPT), s5],
     "cinconoches": [c1, c2, c3, c4, c5],
