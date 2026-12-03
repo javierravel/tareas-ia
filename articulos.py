@@ -1491,4 +1491,52 @@ ARTICULOS = [
 ("¿Tengo que saber programar?", "No. Los conectores se activan desde la configuración de la app; lo que sí conviene es empezar con uno y probarlo con vos mirando."),
 ],
 },
+{
+"slug": "comparar-presupuestos-con-ia",
+"num": 34,
+"titulo": "Cómo comparar 3 presupuestos de proveedores en una sola tabla, con IA",
+"corto": "Comparar 3 presupuestos",
+"desc": "Pasale a la IA los presupuestos de tus proveedores, aunque cada uno venga en otro formato: te los pone en una tabla con precio total, plazo de entrega, garantía y forma de pago. El truco: que marque lo que cada uno no dice, para preguntarlo antes de elegir.",
+"video": "7fuH0zAtEM0",
+"fecha": "2026-12-04",
+"cuerpo": """
+<p>Te llegaron tres presupuestos: uno en PDF, otro como foto de una hoja y el tercero escrito en el cuerpo de un mail. Cada uno ordena las cosas a su manera y tu jefe quiere saber hoy con cuál se va. Antes de comparar, hay que ponerlos en el mismo formato, y eso es justo lo que la IA hace rápido.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Una tabla con los tres proveedores en columnas, uno al lado del otro.</li>
+<li>En las filas: precio total, plazo de entrega, garantía y forma de pago (y lo que vos sumes).</li>
+<li>Marcado \"no lo dice\" en cada dato que un presupuesto no trae.</li>
+<li>La lista de preguntas para mandarle a cada proveedor antes de decidir.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Juntá los tres presupuestos: el PDF, la foto (que se lea bien) y el texto del mail.</li>
+<li>Pasáselos a Claude juntos, con el prompt de abajo.</li>
+<li>Si hay algo que a vos te importa y no está en la tabla (por ejemplo, el costo del envío o la instalación), pedile que sume esa fila.</li>
+<li>Mandale a cada proveedor sus preguntas y, cuando contesten, pedile a la IA que complete la tabla.</li>
+<li>Recién ahí, elegí. Si querés, pedile que te diga qué cambia si priorizás precio o si priorizás plazo.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que marque lo que falta</h2>
+<p>El presupuesto más barato muchas veces es el que no dice cuánto cuesta el envío o que no tiene garantía. Si la IA rellena ese hueco con lo que \"suele\" ser, la comparación queda mal y elegís por un dato que nadie te dio. Con \"no lo dice\" a la vista, sabés exactamente qué preguntar y comparás con datos reales.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá los números.</b> Compará cada precio de la tabla con el presupuesto original antes de decidir.</li>
+<li><b>Mismo producto.</b> Fijate que los tres coticen lo mismo (cantidades, modelo, impuestos incluidos o no).</li>
+<li><b>La decisión es tuya.</b> La tabla te ordena la información; el proveedor lo elegís vos (o tu jefe).</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: los tres presupuestos en formatos distintos, la tabla con los cuatro datos y el truco de marcar lo que no dicen.</p>
+""",
+"prompt": "Comparame estos 3 presupuestos en una tabla: precio total, plazo de entrega, garantía y forma de pago, uno al lado del otro. Si un presupuesto no dice algo, no lo inventes: marcalo \"no lo dice\" y armame las preguntas para mandarle a cada proveedor antes de elegir.",
+"faq": [
+("¿Y si los presupuestos son de más de 3 proveedores?", "Funciona igual con 4 o 5. Si son muchos, pedile primero que descarte los que no cumplen lo mínimo (por ejemplo, el plazo) y compará el resto."),
+("¿Puede leer una foto de un presupuesto en papel?", "Sí, si la foto se lee bien. Igual revisá los números de esa columna con el papel, porque una cifra borrosa se puede leer mal."),
+],
+},
 ]
