@@ -1447,4 +1447,48 @@ ARTICULOS = [
 ("¿Y si ya tengo plantillas?", "Pasáselas también y pedile que use tus plantillas para cada tipo, en vez de escribir nuevas."),
 ],
 },
+{
+"slug": "conectores-de-ia-cada-madrugada",
+"num": 33,
+"titulo": "Los 3 conectores que usa mi IA cada madrugada (y cómo elegir los tuyos)",
+"corto": "3 conectores de madrugada",
+"desc": "Un conector le da a la IA acceso a una herramienta: tu computadora, el navegador o una carpeta de documentos. Así uso tres en una tarea programada que corre a las 3:47, y un prompt para que la IA te diga qué podés hacer con los conectores que ya tenés.",
+"video": "tGtxifwhS18",
+"fecha": "2026-12-03",
+"cuerpo": """
+<p>Cada madrugada, a las 3:47, corre una tarea programada de mi IA mientras duermo. Para hacer su trabajo usa tres conectores: mi Mac, Chrome y mi proyecto. Un conector es eso: una puerta que le das a la IA hacia una herramienta concreta, con permisos que elegís vos.</p>
+
+<h2>Los tres que uso de verdad</h2>
+<ul>
+<li><b>Mi Mac.</b> Corre comandos en mi computadora: el script que revisa los videos nuevos de mi nicho, los baja y los pasa a texto con Whisper (gratis, en la propia compu).</li>
+<li><b>Chrome.</b> Lee los reels que más se comparten en mi nicho, solo para leer: no da like, no comenta, no publica nada.</li>
+<li><b>Mi proyecto.</b> Es la carpeta de documentos que comparto con la IA. Ahí me deja el análisis de lo que funcionó y la idea del video de la noche.</li>
+</ul>
+
+<h2>Cómo elegir los tuyos</h2>
+<ol>
+<li>Preguntale a tu IA qué conectores tenés disponibles, con el prompt de abajo.</li>
+<li>Elegí uno solo para empezar: el que toque una tarea que hacés todos los días.</li>
+<li>Dale el permiso mínimo: si solo tiene que leer, que solo lea.</li>
+<li>Probá la tarea una vez con vos mirando. Recién cuando sale bien, dejala programada.</li>
+<li>Pedile que deje el resultado siempre en el mismo lugar (un documento, una planilla) para revisarlo a la mañana.</li>
+</ol>
+
+{prompt}
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Permisos.</b> Cada conector le abre una puerta a la IA. No conectes lo que no vas a usar.</li>
+<li><b>Nada de contraseñas.</b> Si una cuenta pide volver a entrar, que la tarea avise y pare: el login lo hacés vos.</li>
+<li><b>Revisá a la mañana.</b> La IA trabaja de noche, pero las decisiones las tomás vos.</li>
+</ul>
+
+<p>En este video te muestro los tres conectores de esta madrugada: la Mac pasando videos a texto, Chrome leyendo los reels más compartidos y el documento con la idea del día.</p>
+""",
+"prompt": "¿Qué conectores tenés disponibles ahora? Para cada uno, decime en una línea qué podés hacer con él y proponeme una tarea diaria que lo use y que yo pueda dejar programada.",
+"faq": [
+("¿Qué es un conector?", "Una conexión que le das a la IA con una herramienta concreta (tu computadora, el navegador, tu mail, una carpeta) para que pueda leer o hacer cosas ahí, con los permisos que vos elijas."),
+("¿Tengo que saber programar?", "No. Los conectores se activan desde la configuración de la app; lo que sí conviene es empezar con uno y probarlo con vos mirando."),
+],
+},
 ]
