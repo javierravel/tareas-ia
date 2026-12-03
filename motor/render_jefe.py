@@ -2230,6 +2230,77 @@ P21_PROMPT = ("Convertí este informe en una presentación de 5 diapositivas. Ca
               "diapositiva. Al final, decime qué dejaste afuera.")
 
 
+# ---------- Parte 22: comparar 3 presupuestos ----------
+P22_PROV = [("Proveedor A", "presupuesto.pdf", (37, 99, 235)), ("Proveedor B", "foto.jpg", (22, 163, 74)), ("Proveedor C", "mail", (217, 119, 6))]
+P22_ROWS = ["Precio total", "Entrega", "Garantía", "Pago"]
+P22_CELLS = [["US$ 4.800", "US$ 4.350", "US$ 5.100"], ["15 días", "30 días", "10 días"],
+             ["12 meses", None, "6 meses"], ["50 % antes", "contado", None]]
+
+
+def p22s1(im, d, t):
+    d.rounded_rectangle((170, 330, 910, 440), 40, fill=RED)
+    ctext(d, 345, "3 PRESUPUESTOS", font("Black", 60), WHITE, 170, 910)
+    for i, (name, kind, col) in enumerate(P22_PROV):
+        p = prog(t, 0.1 + i * 0.35, 0.25)
+        if p <= 0:
+            continue
+        x, y = 60 + i * 330, 500 + (i % 2) * 60
+        ang_box = (x, y, x + 300, y + 520)
+        card(d, ang_box, fill=mix((255, 255, 255) if i != 1 else (245, 238, 220), p), outline=mix((200, 205, 215), p), r=16)
+        d.rectangle((x + 2, y + 2, x + 298, y + 60), fill=mix(col, p))
+        ctext(d, y + 12, kind, font("Black", 32), mix(WHITE, p), x, x + 300)
+        d.text((x + 24, y + 85), name, font=font("Bold", 32), fill=mix((30, 40, 60), p))
+        for j in range(6 + i * 2 % 5):
+            ww = 240 - ((j + i) % 3) * 55
+            hh = 16 if i != 2 else 12
+            d.rounded_rectangle((x + 24, y + 150 + j * 44, x + 24 + ww, y + 150 + j * 44 + hh), 6, fill=mix((215, 220, 230), p))
+    pc = prog(t, DURS[0] * 0.5, 0.3)
+    if pc > 0:
+        card(d, (150, 1160, 930, 1440), fill=mix((255, 255, 255), pc), outline=mix(RED, pc), r=22, width=4)
+        d.rounded_rectangle((150, 1160, 930, 1235), 20, fill=mix(RED, pc))
+        ctext(d, 1172, "JEFE", font("Black", 46), mix(WHITE, pc), 150, 930)
+        ctext(d, 1265, "¿Con cuál vamos?", font("Black", 56), mix((30, 40, 60), pc), 150, 930)
+        ctext(d, 1350, "Lo necesito HOY", font("Bold", 46), mix(RED, pc), 150, 930)
+    stamp(d, t)
+
+
+def p22s3(im, d, t):
+    d.text((90, 320), "1 sola tabla", font=font("Black", 64), fill=WHITE)
+    x0, cw, lw, y0, rh = 40, 250, 250, 440, 150
+    card(d, (x0, y0, x0 + lw + 3 * cw, y0 + 100 + 4 * rh), fill=(255, 255, 255), outline=(200, 205, 215), r=20)
+    for c, (name, _, col) in enumerate(P22_PROV):
+        x = x0 + lw + c * cw
+        d.rounded_rectangle((x + 10, y0 + 18, x + cw - 10, y0 + 82), 16, fill=col)
+        ctext(d, y0 + 30, name.replace("Proveedor ", "Prov. "), font("Black", 36), WHITE, x, x + cw)
+    miss = prog(t, DURS[2] * 0.6, 0.3)
+    for r_, row in enumerate(P22_ROWS):
+        p = prog(t, 0.15 + r_ * DURS[2] * 0.11, 0.25)
+        if p <= 0:
+            continue
+        y = y0 + 100 + r_ * rh
+        d.line((x0 + 10, y, x0 + lw + 3 * cw - 10, y), fill=mix((230, 232, 238), p), width=2)
+        d.text((x0 + 25, y + 50), row, font=font("ExtraBold", 38), fill=mix((30, 40, 60), p))
+        for c in range(3):
+            x = x0 + lw + c * cw
+            val = P22_CELLS[r_][c]
+            if val:
+                ctext(d, y + 50, val, font("Bold", 40), mix((40, 50, 70), p), x, x + cw)
+            else:
+                ctext(d, y + 50, "—", font("Bold", 40), mix((150, 155, 170), p), x, x + cw)
+                if miss > 0:
+                    d.rounded_rectangle((x + 15, y + 30, x + cw - 15, y + 115), 18, outline=mix(AMBER, miss), width=6)
+                    ctext(d, y + 118, "no lo dice", font("Bold", 28), mix(AMBER, miss), x, x + cw)
+    if miss > 0:
+        d.rounded_rectangle((90, 1270, 990, 1440), 30, fill=mix(CARD, miss), outline=mix(AMBER, miss), width=3)
+        ctext(d, 1290, "Uno al lado del otro", font("Black", 54), mix(WHITE, miss), 90, 990)
+        ctext(d, 1365, "y lo que falta, marcado", font("Bold", 44), mix(AMBER, miss), 90, 990)
+
+
+P22_PROMPT = ("Comparame estos 3 presupuestos en una tabla: precio total, plazo de entrega, garantía y forma de pago, "
+              "uno al lado del otro. Si un presupuesto no dice algo, no lo inventes: marcalo \"no lo dice\" y armame "
+              "las preguntas para mandarle a cada proveedor antes de elegir.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2346,6 +2417,7 @@ def k5(im, d, t):
 
 
 PARTS = {
+    22: [p22s1, chat_scene("Le pasás los tres", "Comparame estos tres presupuestos y decime cuál conviene.", "3 presupuestos"), p22s3, prompt_scene(P22_PROMPT), s5],
     "conectores": [k1, k2, k3, k4, k5],
     21: [p21s1, chat_scene("Le pasás el informe", "Armame la presentación de mañana con este informe: cinco diapositivas.", "informe.pdf"), p21s3, prompt_scene(P21_PROMPT), s5],
     20: [p20s1, chat_scene("Le pasás los mensajes", "Separame estos mensajes de clientes por tipo y armame una respuesta para cada tipo.", "38 mensajes"), p20s3, prompt_scene(P20_PROMPT), s5],
