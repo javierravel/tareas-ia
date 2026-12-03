@@ -2301,6 +2301,78 @@ P22_PROMPT = ("Comparame estos 3 presupuestos en una tabla: precio total, plazo 
               "las preguntas para mandarle a cada proveedor antes de elegir.")
 
 
+# ---------- Parte 23: orden del día desde el hilo de mails ----------
+P23_MAILS = [("Laura", "Re: reunión del martes", "¿Podemos ver la fecha de entrega?"),
+             ("Martín", "Re: Re: reunión del martes", "Sumo el presupuesto 2027"),
+             ("Sofía", "Re: Re: Re: reunión…", "¿Y lo de las vacaciones?"),
+             ("Diego", "Re: Re: Re: Re: reunión…", "Traigo lo del proveedor nuevo"),
+             ("Ana", "Re: Re: Re: Re: Re: reun…", "¿Alguien vio la web nueva?")]
+P23_COLS = [(37, 99, 235), (22, 163, 74), (217, 119, 6), (147, 51, 234), (219, 39, 119)]
+P23_AGENDA = [("Fecha de entrega", "Laura", 10), ("Presupuesto 2027", "Martín", 10),
+              ("Proveedor nuevo", "Diego", 10), ("Cambios en la web", "Ana", 10),
+              ("Vacaciones de enero", "Sofía", 5)]
+
+
+def p23s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(27, 1 + t * 14))
+    d.text((100, 350), "Bandeja · hilo", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((760, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, f"{n} mails", font("Black", 44), WHITE, 760, 990)
+    for i, (who, subj, txt) in enumerate(P23_MAILS):
+        p = prog(t, 0.15 + i * 0.3, 0.25)
+        if p <= 0:
+            continue
+        yy = 460 + i * 145
+        x0 = 60 + i * 12
+        card(d, (x0, yy, x0 + 940, yy + 130), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=18)
+        col = P23_COLS[i]
+        d.ellipse((x0 + 20, yy + 30, x0 + 90, yy + 100), fill=mix(col, p))
+        ctext(d, yy + 42, who[0], font("Black", 40), mix(WHITE, p), x0 + 20, x0 + 90)
+        d.text((x0 + 115, yy + 14), subj, font=font("Bold", 32), fill=mix((90, 100, 120), p))
+        d.text((x0 + 115, yy + 62), txt, font=font("Medium", 38), fill=mix((30, 40, 60), p))
+    p = prog(t, DURS[0] * 0.6, 0.25)
+    if p > 0:
+        d.rounded_rectangle((150, 1230, 930, 1340), 30, fill=mix(RED, p))
+        ctext(d, 1248, "¿De qué hablamos?", font("Black", 56), mix(WHITE, p), 150, 930)
+    stamp(d, t)
+
+
+def p23s3(im, d, t):
+    d.text((90, 320), "Orden del día", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((690, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "martes", font("Black", 40), BG, 690, 990)
+    card(d, (40, 420, 1040, 1230), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    tot = 0
+    for i, (tema, who, mins) in enumerate(P23_AGENDA):
+        p = prog(t, 0.15 + i * DURS[2] * 0.12, 0.25)
+        if p <= 0:
+            continue
+        tot += mins
+        yy = 450 + i * 152
+        if i:
+            d.line((70, yy - 12, 1010, yy - 12), fill=mix((230, 232, 238), p), width=2)
+        d.ellipse((70, yy + 20, 140, yy + 90), fill=mix((37, 99, 235), p))
+        ctext(d, yy + 32, str(i + 1), font("Black", 42), mix(WHITE, p), 70, 140)
+        d.text((165, yy + 8), tema, font=font("ExtraBold", 44), fill=mix((30, 40, 60), p))
+        col = P23_COLS[[m[0] for m in P23_MAILS].index(who)]
+        d.ellipse((165, yy + 76, 195, yy + 106), fill=mix(col, p))
+        d.text((210, yy + 70), f"lo trajo {who}", font=font("Medium", 34), fill=mix((90, 100, 120), p))
+        lab = f"{mins} min"
+        w = d.textlength(lab, font=font("Black", 40))
+        d.rounded_rectangle((1000 - w - 40, yy + 28, 1010, yy + 92), 24, fill=mix((235, 240, 250), p))
+        d.text((1000 - w - 20, yy + 36), lab, font=font("Black", 40), fill=mix((60, 90, 160), p))
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1290, 930, 1400), 30, fill=mix(GREEN, p))
+        ctext(d, 1308, "27 mails → 5 temas · 45 min", font("Black", 46), mix(BG, p), 150, 930)
+
+
+P23_PROMPT = ("Con este hilo de mails armame el orden del día de la reunión: cada tema con quién lo propuso y cuántos "
+              "minutos le damos, sin pasarnos de 45. Aparte, listame las preguntas que se pueden contestar por mail, "
+              "sin reunión. No inventes temas que no estén en el hilo.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2417,6 +2489,7 @@ def k5(im, d, t):
 
 
 PARTS = {
+    23: [p23s1, chat_scene("Le pasás el hilo", "Armame el orden del día de la reunión del martes con este hilo de mails.", "27 mails"), p23s3, prompt_scene(P23_PROMPT), s5],
     22: [p22s1, chat_scene("Le pasás los tres", "Comparame estos tres presupuestos y decime cuál conviene.", "3 presupuestos"), p22s3, prompt_scene(P22_PROMPT), s5],
     "conectores": [k1, k2, k3, k4, k5],
     21: [p21s1, chat_scene("Le pasás el informe", "Armame la presentación de mañana con este informe: cinco diapositivas.", "informe.pdf"), p21s3, prompt_scene(P21_PROMPT), s5],
