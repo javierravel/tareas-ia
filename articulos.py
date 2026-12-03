@@ -1539,4 +1539,52 @@ ARTICULOS = [
 ("¿Puede leer una foto de un presupuesto en papel?", "Sí, si la foto se lee bien. Igual revisá los números de esa columna con el papel, porque una cifra borrosa se puede leer mal."),
 ],
 },
+{
+"slug": "orden-del-dia-desde-mails-con-ia",
+"num": 35,
+"titulo": "Cómo armar el orden del día de una reunión desde el hilo de mails, con IA",
+"corto": "Orden del día desde los mails",
+"desc": "Pasale a la IA el hilo de mails de la reunión: te arma el orden del día con cada tema, quién lo trajo y cuántos minutos le toca. El truco: que aparte las preguntas que se pueden contestar por mail, sin reunión.",
+"video": "GU0iaeCIclk",
+"fecha": "2026-12-04",
+"cuerpo": """
+<p>La reunión es el martes y el hilo ya tiene 27 mails: uno quiere hablar de la fecha de entrega, otro suma el presupuesto, alguien pregunta por las vacaciones en el mail número 19 y nadie sabe qué se va a tratar. Ordenar eso a mano lleva un buen rato. La IA lo lee entero y te devuelve el orden del día en segundos.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>El orden del día: cada tema en una línea, en el orden en que conviene tratarlos.</li>
+<li>Al lado de cada tema, quién lo propuso en el hilo.</li>
+<li>Los minutos para cada tema, sin pasarte del tiempo de la reunión.</li>
+<li>Aparte, las preguntas que se pueden contestar por mail y no necesitan reunión.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Abrí el hilo y copiá todos los mails (o reenviátelo y pegá el texto completo). Si tu programa de correo permite exportarlo, mejor.</li>
+<li>Pegáselo a Claude con el prompt de abajo. Cambiá los 45 minutos por lo que dure tu reunión.</li>
+<li>Revisá que no falte ningún tema y que el orden tenga sentido (lo urgente o lo que necesita decisión, primero).</li>
+<li>Contestá por mail las preguntas que quedaron aparte, antes de la reunión.</li>
+<li>Mandá el orden del día a todos los del hilo, así cada uno llega sabiendo de qué se habla.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué apartar las preguntas que se contestan por mail</h2>
+<p>En un hilo largo hay muchas cosas que no son temas de reunión: \"¿a qué hora es?\", \"¿me pasás el archivo?\", \"¿lo de las vacaciones ya está?\". Si entran al orden del día, se comen los minutos de lo importante. Con esas preguntas en una lista aparte, las resolvés antes con una respuesta corta y la reunión queda para lo que de verdad hay que decidir juntos.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Que no invente temas.</b> Por eso el prompt dice \"no inventes temas que no estén en el hilo\". Si ves uno que nadie pidió, borralo.</li>
+<li><b>Revisá los nombres.</b> Fijate que cada tema esté asignado a la persona que de verdad lo propuso.</li>
+<li><b>Datos privados.</b> Si el hilo tiene información confidencial, usá la IA que tu empresa permite.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: el hilo de 27 mails, el orden del día con 5 temas y sus minutos, y el truco de apartar lo que se contesta por mail.</p>
+""",
+"prompt": "Con este hilo de mails armame el orden del día de la reunión: cada tema con quién lo propuso y cuántos minutos le damos, sin pasarnos de 45. Aparte, listame las preguntas que se pueden contestar por mail, sin reunión. No inventes temas que no estén en el hilo.",
+"faq": [
+("¿Y si el hilo es muy largo?", "Pegalo entero igual: Claude lee hilos largos sin problema. Si son varios hilos, pegalos juntos y decile que son de la misma reunión."),
+("¿Sirve para una reunión que ya tiene orden del día?", "Sí: pasale el orden del día y el hilo, y pedile que te diga qué temas del hilo faltan y cuáles se pueden sacar."),
+],
+},
 ]
