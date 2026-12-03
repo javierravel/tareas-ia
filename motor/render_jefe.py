@@ -2230,7 +2230,123 @@ P21_PROMPT = ("Convertí este informe en una presentación de 5 diapositivas. Ca
               "diapositiva. Al final, decime qué dejaste afuera.")
 
 
+# ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
+K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
+
+
+def plug(d, cx, cy, name, color, on):
+    c = color if on else (70, 80, 100)
+    if on:
+        d.ellipse((cx - 120, cy - 120, cx + 120, cy + 120), fill=mix(color, 0.25))
+    d.rounded_rectangle((cx - 85, cy - 85, cx + 85, cy + 85), 30, fill=(30, 40, 60), outline=c, width=6)
+    d.rounded_rectangle((cx - 42, cy - 30, cx - 22, cy + 22), 8, fill=c)
+    d.rounded_rectangle((cx + 22, cy - 30, cx + 42, cy + 22), 8, fill=c)
+    ctext(d, cy + 110, name, font("Black", 50), c if on else MUTED, cx - 170, cx + 170)
+
+
+def plugs_row(d, y, n_on):
+    for i, (name, col) in enumerate(K_PLUGS):
+        plug(d, 200 + i * 340, y, name, col, i < n_on)
+
+
+def k1(im, d, t):
+    moon(d, 175, 390, 55)
+    ctext(d, 330, "CADA MADRUGADA", font("Black", 66), WHITE, 230, W)
+    card(d, (240, 470, 840, 700), fill=CARD, outline=LINE, r=30)
+    ctext(d, 480, "03:47", font("Black", 190), YEL, 240, 840)
+    ctext(d, 760, "3 CONECTORES", font("Black", 86), WHITE)
+    n_on = sum(1 for i in range(3) if t > DURS[0] * (0.3 + i * 0.15))
+    plugs_row(d, 1060, n_on)
+    stamp(d, t)
+
+
+K_TERM = ["$ python3 radar.py", "4 videos nuevos", "bajando 4 de 4…  ✓", "whisper → texto  ✓"]
+
+
+def k2(im, d, t):
+    ctext(d, 320, "1 · MI MAC", font("Black", 80), (96, 165, 250))
+    card(d, (60, 450, 1020, 900), fill=(15, 23, 42), outline=(96, 165, 250), r=26, width=4)
+    for i, ln in enumerate(K_TERM):
+        p = prog(t, DURS[1] * (0.05 + i * 0.13), 0.2)
+        if p > 0:
+            d.text((110, 490 + i * 95), ln, font=font("Bold", 50), fill=mix((134, 239, 172) if "✓" in ln else WHITE, p))
+    pw = prog(t, DURS[1] * 0.45, 0.3)
+    if pw > 0:
+        card(d, (60, 950, 1020, 1120), fill=mix(CARD, pw), outline=mix(LINE, pw), r=26)
+        wave_bars(d, t, 100, 975, 360, 120, pw)
+        ctext(d, 990, "→", font("Black", 90), mix(YEL, pw), 460, 600)
+        for j in range(3):
+            d.rounded_rectangle((620, 985 + j * 40, 620 + int((340 - j * 70) * pw), 1007 + j * 40), 8, fill=mix(WHITE, pw))
+    pc = prog(t, DURS[1] * 0.7, 0.3)
+    if pc > 0:
+        d.rounded_rectangle((150, 1170, 930, 1290), 34, fill=mix((96, 165, 250), pc))
+        ctext(d, 1188, "video → texto", font("Black", 66), mix(BG, pc), 150, 930)
+
+
+K_REELS = [("Reel A", "28,8 K envíos"), ("Reel B", "24,3 K envíos"), ("Reel C", "11,9 K envíos")]
+
+
+def k3(im, d, t):
+    ctext(d, 320, "2 · CHROME", font("Black", 80), (34, 197, 94))
+    browser(d, 440, 1150, "reels · los más compartidos")
+    for i, (name, n) in enumerate(K_REELS):
+        p = prog(t, DURS[2] * (0.08 + i * 0.14), 0.25)
+        if p <= 0:
+            continue
+        y = 570 + i * 185
+        card(d, (100, y, 980, y + 160), fill=mix((255, 255, 255), p), outline=mix((210, 215, 225), p), r=20)
+        d.rounded_rectangle((125, y + 22, 225, y + 138), 14, fill=mix((40, 50, 70), p))
+        d.polygon([(160, y + 55), (160, y + 105), (200, y + 80)], fill=mix(WHITE, p))
+        d.text((260, y + 25), name, font=font("Black", 52), fill=mix((30, 40, 60), p))
+        d.text((260, y + 90), n, font=font("Bold", 44), fill=mix((22, 140, 70), p))
+    pl = prog(t, DURS[2] * 0.6, 0.3)
+    if pl > 0:
+        d.rounded_rectangle((150, 1200, 930, 1340), 34, fill=mix(AMBER, pl))
+        d.rounded_rectangle((200, 1255, 270, 1320), 10, fill=mix(BG, pl))
+        d.arc((210, 1220, 260, 1275), 180, 360, fill=mix(BG, pl), width=9)
+        ctext(d, 1235, "solo lectura", font("Black", 66), mix(BG, pl), 270, 930)
+
+
+K_DOC = [("## 2026-12-03", (110, 120, 140), False), ("Gancho · Estructura · Por qué pegó", (60, 70, 90), False),
+         ("### PARA PRODUCIR HOY", (205, 110, 70), True), ("La idea del video de la noche", (60, 70, 90), True)]
+
+
+def k4(im, d, t):
+    ctext(d, 320, "3 · MI PROYECTO", font("Black", 80), (205, 110, 70))
+    card(d, (60, 450, 1020, 1300), fill=(255, 255, 255), outline=(210, 215, 225), r=30)
+    d.text((110, 490), "radar-virales.md", font=font("Black", 56), fill=(30, 40, 60))
+    d.text((110, 565), "03/12 · 03:47", font=font("Medium", 40), fill=(110, 120, 140))
+    d.line((110, 630, 970, 630), fill=(225, 228, 235), width=3)
+    for i, (ln, col, hl) in enumerate(K_DOC):
+        p = prog(t, DURS[3] * (0.08 + i * 0.12), 0.25)
+        if p <= 0:
+            continue
+        y = 680 + i * 140
+        if hl:
+            ph = prog(t, DURS[3] * 0.55, 0.3)
+            if ph > 0:
+                d.rounded_rectangle((95, y - 15, 985, y + 95), 18, fill=mix((255, 236, 150), ph * p))
+        d.text((125, y + 10), ln, font=font("Black" if hl else "Bold", 50 if hl else 42), fill=mix(col, p))
+    pc = prog(t, DURS[3] * 0.7, 0.3)
+    if pc > 0:
+        d.rounded_rectangle((150, 1340, 930, 1450), 34, fill=mix(GREEN, pc))
+        ctext(d, 1356, "listo para la noche", font("Black", 58), mix(BG, pc), 150, 930)
+
+
+def k5(im, d, t):
+    plugs_row(d, 420, 3)
+    ctext(d, 640, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 780, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 1030, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 1105, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1220 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "conectores": [k1, k2, k3, k4, k5],
     21: [p21s1, chat_scene("Le pasás el informe", "Armame la presentación de mañana con este informe: cinco diapositivas.", "informe.pdf"), p21s3, prompt_scene(P21_PROMPT), s5],
     20: [p20s1, chat_scene("Le pasás los mensajes", "Separame estos mensajes de clientes por tipo y armame una respuesta para cada tipo.", "38 mensajes"), p20s3, prompt_scene(P20_PROMPT), s5],
     "transcribe": [t1, t2, t3, t4, t5],
