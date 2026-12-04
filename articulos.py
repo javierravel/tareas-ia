@@ -1587,4 +1587,49 @@ ARTICULOS = [
 ("¿Sirve para una reunión que ya tiene orden del día?", "Sí: pasale el orden del día y el hilo, y pedile que te diga qué temas del hilo faltan y cuáles se pueden sacar."),
 ],
 },
+{
+"slug": "ia-que-trabaja-cuatro-turnos",
+"num": 36,
+"titulo": "Pago 200 dólares de IA por mes y trabaja 4 turnos: mis tareas programadas",
+"corto": "La IA en 4 turnos",
+"desc": "Una tarea programada es un pedido que la IA hace sola, todos los días a la misma hora. Estos son los 4 turnos que tengo andando (3:47, 7:41, 21:43 y 23:13), qué deja listo cada uno y un prompt para armar los tuyos.",
+"video": "6kTqCDEoh6E",
+"fecha": "2026-12-04",
+"cuerpo": """
+<p>Pago 200 dólares por mes de IA. Lo que más me rinde no es el chat: son las <b>tareas programadas</b>, pedidos que la IA hace sola, todos los días a la misma hora, mientras yo hago otra cosa. Hoy tengo cuatro turnos andando.</p>
+
+<h2>Mis 4 turnos</h2>
+<ol>
+<li><b>03:47 · Radar de virales.</b> Revisa los videos que están explotando en mi nicho, los pasa a texto y me deja en un documento qué funcionó y la idea del día.</li>
+<li><b>07:41 · Novedad del día.</b> Busca la noticia de tecnología del día, escribe el guion y deja el video programado para las 18:00.</li>
+<li><b>21:43 · El video de la noche.</b> Toma la idea del radar, arma el video (como este), lo revisa escuchándolo y lo deja programado.</li>
+<li><b>23:13 · Comentarios.</b> Contesta los comentarios del canal y fija el comentario con la guía gratis.</li>
+</ol>
+
+<h2>Cómo armar los tuyos</h2>
+<ol>
+<li>Anotá qué hacés todos los días a la misma hora: revisar algo, juntar datos, contestar mensajes.</li>
+<li>Elegí una sola tarea para empezar, la más repetitiva.</li>
+<li>Escribí el pedido completo: qué mira, qué hace y dónde deja el resultado.</li>
+<li>Probala una vez con vos mirando. Cuando sale bien, programala a una hora fija.</li>
+<li>Pedile que deje todo en el mismo lugar para revisarlo en dos minutos.</li>
+</ol>
+
+{prompt}
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá lo que deja.</b> La IA trabaja sola, pero lo que sale con tu nombre lo aprobás vos.</li>
+<li><b>Permisos mínimos.</b> Si una tarea solo tiene que leer, que solo lea.</li>
+<li><b>Nada de contraseñas.</b> Si algo pide volver a entrar, que avise y pare.</li>
+</ul>
+
+<p>En este video te muestro los cuatro turnos en un reloj de 24 horas: 3:47, 7:41, 21:43 y 23:13.</p>
+""",
+"prompt": "Mirá lo que hago todos los días en mi trabajo y proponeme 4 tareas que una IA pueda hacer sola en horarios fijos. Para cada una: a qué hora, qué hace y qué me deja listo para revisar.",
+"faq": [
+("¿Qué es una tarea programada?", "Un pedido que dejás escrito una vez y que la IA hace sola todos los días (o cada semana) a la hora que elegís."),
+("¿Necesito pagar 200 dólares?", "No. Ese es mi plan; para empezar con una o dos tareas alcanza con un plan más chico. Fijate qué incluye el tuyo."),
+],
+},
 ]
