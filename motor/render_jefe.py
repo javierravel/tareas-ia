@@ -2488,7 +2488,136 @@ def k5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Short suelto: "Pago 200 dólares de IA y trabaja 4 turnos" (4/12) ----------
+U_TURNS = [("03:47", "radar de virales", (96, 165, 250)), ("07:41", "novedad del día", (245, 158, 11)),
+           ("21:43", "arma este video", (205, 110, 70)), ("23:13", "contesta comentarios", (34, 197, 94))]
+
+
+def u_bar(d, y, val):
+    """Barra de progreso NN / 04 (val puede ser fraccionario para animar)."""
+    card(d, (60, y, 1020, y + 100), fill=CARD, outline=LINE, r=26)
+    if val > 0:
+        d.rounded_rectangle((66, y + 6, 66 + int(948 * min(1.0, val / 4)), y + 94), 22, fill=(34, 120, 70))
+    ctext(d, y + 18, f"TURNOS   {int(val + 0.001):02d} / 04", font("Black", 56), WHITE)
+
+
+def u_rows(d, t, done, active=None, pa=1.0, x1=600):
+    for i, (hh, lab, col) in enumerate(U_TURNS):
+        y = 450 + i * 245
+        is_done = i < done
+        is_act = i == active
+        oc = GREEN if is_done else (YEL if is_act else LINE)
+        card(d, (60, y, x1, y + 220), fill=CARD, outline=oc, r=26, width=5 if (is_done or is_act) else 2)
+        if is_done:
+            d.ellipse((90, y + 72, 166, y + 148), fill=GREEN)
+            d.line((108, y + 110, 124, y + 128), fill=BG, width=9)
+            d.line((124, y + 128, 150, y + 92), fill=BG, width=9)
+        else:
+            d.ellipse((90, y + 72, 166, y + 148), outline=(90, 100, 120), width=5)
+        d.text((190, y + 22), f"TURNO {i + 1}", font=font("Black", 36), fill=MUTED)
+        hc = col if (is_done or is_act) else (90, 100, 120)
+        d.text((190, y + 62), hh, font=font("Black", 72), fill=hc)
+        lc = WHITE if (is_done or is_act) else (90, 100, 120)
+        d.text((190, y + 152), lab, font=font("Bold", 34), fill=lc)
+
+
+def u_clock(d, cx, cy, rr, hh, mm, col=YEL):
+    import math
+    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=CARD, outline=LINE, width=6)
+    for h in range(24):
+        a = math.radians(h / 24 * 360 - 90)
+        r0 = rr - (30 if h % 6 == 0 else 16)
+        d.line((cx + r0 * math.cos(a), cy + r0 * math.sin(a), cx + (rr - 6) * math.cos(a), cy + (rr - 6) * math.sin(a)),
+               fill=WHITE if h % 6 == 0 else MUTED, width=5 if h % 6 == 0 else 3)
+    for h, (dx, dy) in [(0, (0, -1)), (6, (1, 0)), (12, (0, 1)), (18, (-1, 0))]:
+        f = font("Black", 34)
+        s = str(h)
+        w = d.textlength(s, font=f)
+        px, py = cx + dx * (rr - 62), cy + dy * (rr - 62)
+        d.text((px - w / 2, py - 20), s, font=f, fill=MUTED)
+    a = math.radians((hh + mm / 60) / 24 * 360 - 90)
+    d.line((cx, cy, cx + (rr - 45) * math.cos(a), cy + (rr - 45) * math.sin(a)), fill=col, width=12)
+    d.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=col)
+
+
+def u_side(d, t, hh, mm, col, line1, line2, pc):
+    u_clock(d, 815, 640, 180, hh, mm, col)
+    card(d, (635, 850, 1000, 970), fill=CARD, outline=col, r=24, width=4)
+    ctext(d, 862, f"{int(hh):02d}:{int(mm):02d}", font("Black", 80), col, 635, 1000)
+    if pc > 0:
+        card(d, (635, 1010, 1000, 1400), fill=mix((255, 255, 255), pc), outline=mix((210, 215, 225), pc), r=24)
+        f = font("Black", 44)
+        yy = 1050
+        for ln in wrap(d, line1, f, 320):
+            ctext(d, yy, ln, f, mix((30, 40, 60), pc), 635, 1000)
+            yy += 56
+        yy += 20
+        for ln in wrap(d, line2, font("Bold", 36), 320):
+            ctext(d, yy, ln, font("Bold", 36), mix((22, 140, 70), pc), 635, 1000)
+            yy += 46
+
+
+def u1(im, d, t):
+    v = int(200 * prog(t, 0.2, DURS[0] * 0.35))
+    card(d, (60, 300, 1020, 520), fill=CARD, outline=AMBER, r=30, width=4)
+    ctext(d, 325, f"US$ {v} / mes", font("Black", 116), AMBER)
+    pr = prog(t, DURS[0] * 0.45, 0.3)
+    if pr > 0:
+        ctext(d, 560, "4 TURNOS POR DÍA", font("Black", 80), mix(WHITE, pr))
+        for i, (hh, lab, col) in enumerate(U_TURNS):
+            p = prog(t, DURS[0] * (0.5 + i * 0.08), 0.25)
+            if p <= 0:
+                continue
+            y = 690 + i * 170
+            card(d, (60, y, 1020, y + 145), fill=mix(CARD, p), outline=mix(LINE, p), r=24)
+            d.ellipse((95, y + 42, 155, y + 102), outline=mix((90, 100, 120), p), width=5)
+            d.text((190, y + 35), f"TURNO {i + 1}", font=font("Black", 60), fill=mix(WHITE, p))
+            d.text((560, y + 45), "?", font=font("Black", 60), fill=mix(MUTED, p))
+    stamp(d, t)
+
+
+def u2(im, d, t):
+    u_bar(d, 300, prog(t, DURS[1] * 0.4, 0.4))
+    u_rows(d, t, 1 if t > DURS[1] * 0.55 else 0, 0)
+    u_side(d, t, 3, 47, (96, 165, 250), "busca videos que explotan", "deja la idea del día", prog(t, DURS[1] * 0.45, 0.3))
+
+
+def u3(im, d, t):
+    u_bar(d, 300, 1 + prog(t, DURS[2] * 0.4, 0.4))
+    u_rows(d, t, 2 if t > DURS[2] * 0.55 else 1, 1)
+    u_side(d, t, 7, 41, (245, 158, 11), "prepara la novedad", "programada 18:00", prog(t, DURS[2] * 0.45, 0.3))
+
+
+def u4(im, d, t):
+    k = prog(t, DURS[3] * 0.45, 0.25)
+    mins = 21 * 60 + 43 + (23 * 60 + 13 - 21 * 60 - 43) * k
+    hh, mm = divmod(int(mins), 60)
+    val = 2 + prog(t, DURS[3] * 0.2, 0.3) + prog(t, DURS[3] * 0.7, 0.3)
+    done = 2 + (1 if t > DURS[3] * 0.35 else 0) + (1 if t > DURS[3] * 0.8 else 0)
+    act = 2 if k < 1 else 3
+    u_bar(d, 300, val)
+    u_rows(d, t, done, act)
+    col = U_TURNS[act][2]
+    if k < 1:
+        u_side(d, t, hh, mm, col, "arma este video", "programado 00:30", prog(t, DURS[3] * 0.1, 0.3))
+    else:
+        u_side(d, t, hh, mm, col, "contesta comentarios", "y fija el de la guía", 1.0)
+
+
+def u5(im, d, t):
+    u_bar(d, 300, 4)
+    ctext(d, 520, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 660, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 910, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 985, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1110 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "turnos": [u1, u2, u3, u4, u5],
     23: [p23s1, chat_scene("Le pasás el hilo", "Armame el orden del día de la reunión del martes con este hilo de mails.", "27 mails"), p23s3, prompt_scene(P23_PROMPT), s5],
     22: [p22s1, chat_scene("Le pasás los tres", "Comparame estos tres presupuestos y decime cuál conviene.", "3 presupuestos"), p22s3, prompt_scene(P22_PROMPT), s5],
     "conectores": [k1, k2, k3, k4, k5],
