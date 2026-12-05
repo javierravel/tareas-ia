@@ -2504,6 +2504,74 @@ P25_PROMPT = ("Agrupá estas respuestas de la encuesta en 5 temas como máximo. 
               "Las respuestas que no encajen en ningún tema, listalas aparte.")
 
 
+# ---------- Parte 26: dos versiones de un documento -> los 7 cambios ----------
+P26_CAMBIOS = [(3, "Plazo de pago", "30 días", "60 días", "FECHA"),
+               (5, "Precio por hora", "$40", "$46", "PLATA"),
+               (7, "Día de entrega", "viernes", "lunes", "FECHA"),
+               (9, "Persona de contacto", "Laura", "Diego", None),
+               (12, "Informes", "mensuales", "trimestrales", None),
+               (15, "Firma", "en papel", "digital", None),
+               (18, "Horario de soporte", "9 a 18", "9 a 17", None)]
+
+
+def p26s1(im, d, t):
+    for i, (lab, col) in enumerate([("v1", (100, 116, 139)), ("v2 · NUEVA", (37, 99, 235))]):
+        p = prog(t, 0.1 + i * 0.45, 0.25)
+        if p <= 0:
+            continue
+        x, y = 70 + i * 480, 360 + i * 40
+        card(d, (x, y, x + 450, y + 700), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=18)
+        d.rectangle((x + 2, y + 2, x + 448, y + 72), fill=mix(col, p))
+        ctext(d, y + 14, lab, font("Black", 40), mix(WHITE, p), x, x + 450)
+        d.text((x + 30, y + 100), "Acuerdo con", font=font("Bold", 34), fill=mix((30, 40, 60), p))
+        d.text((x + 30, y + 145), "proveedor", font=font("Bold", 34), fill=mix((30, 40, 60), p))
+        for j in range(9):
+            ww = 380 - ((j + i) % 3) * 70
+            d.rounded_rectangle((x + 30, y + 220 + j * 48, x + 30 + ww, y + 236 + j * 48), 6, fill=mix((215, 220, 230), p))
+        ctext(d, y + 640, "20 páginas", font("Bold", 32), mix((120, 130, 150), p), x, x + 450)
+    pc = prog(t, DURS[0] * 0.55, 0.3)
+    if pc > 0:
+        d.rounded_rectangle((150, 1160, 930, 1400), 30, fill=mix(CARD, pc), outline=mix(RED, pc), width=4)
+        ctext(d, 1185, "¿Qué cambió?", font("Black", 72), mix(WHITE, pc), 150, 930)
+        ctext(d, 1290, "No lo dice en ningún lado", font("Bold", 46), mix(RED, pc), 150, 930)
+    stamp(d, t)
+
+
+def p26s3(im, d, t):
+    d.text((90, 320), "7 cambios", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((640, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "con su página", font("Black", 40), BG, 640, 990)
+    card(d, (40, 420, 1040, 1270), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    flag = prog(t, DURS[2] * 0.62, 0.3)
+    for i, (pg, tema, antes, ahora, tag) in enumerate(P26_CAMBIOS):
+        p = prog(t, 0.15 + i * DURS[2] * 0.075, 0.25)
+        if p <= 0:
+            continue
+        yy = 440 + i * 118
+        if i:
+            d.line((70, yy - 8, 1010, yy - 8), fill=mix((230, 232, 238), p), width=2)
+        if tag and flag > 0:
+            d.rounded_rectangle((52, yy - 4, 1028, yy + 104), 16, fill=(255, 255, 255), outline=mix(RED, flag), width=4)
+        d.rounded_rectangle((70, yy + 8, 200, yy + 56), 18, fill=mix((37, 99, 235), p))
+        ctext(d, yy + 12, f"pág. {pg}", font("Black", 30), mix(WHITE, p), 70, 200)
+        d.text((220, yy + 6), tema, font=font("ExtraBold", 40), fill=mix((30, 40, 60), p))
+        d.text((220, yy + 58), antes, font=font("Medium", 34), fill=mix((150, 155, 170), p))
+        wa = d.textlength(antes, font=font("Medium", 34))
+        d.line((220, yy + 78, 220 + wa, yy + 78), fill=mix((150, 155, 170), p), width=3)
+        d.text((235 + wa, yy + 56), "→ " + ahora, font=font("Bold", 34), fill=mix((22, 163, 74), p))
+        if tag and flag > 0:
+            d.rounded_rectangle((850, yy + 30, 1010, yy + 80), 22, fill=mix(RED, flag))
+            ctext(d, yy + 36, tag, font("Black", 32), mix(WHITE, flag), 850, 1010)
+    if flag > 0:
+        d.rounded_rectangle((120, 1300, 960, 1410), 30, fill=mix(GREEN, flag))
+        ctext(d, 1318, "Antes → ahora, sin releer", font("Black", 46), mix(BG, flag), 120, 960)
+
+
+P26_PROMPT = ("Compará estas dos versiones del documento y listame todos los cambios: para cada uno, la página, "
+              "lo que decía antes y lo que dice ahora. Poné arriba los que cambian plata o fechas. "
+              "Si no estás seguro de un cambio, marcalo \"revisar\", no lo inventes.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2748,6 +2816,7 @@ def u5(im, d, t):
 
 
 PARTS = {
+    26: [p26s1, chat_scene("Le pasás las dos", "Decime qué cambió entre estas dos versiones del acuerdo.", "v1.pdf + v2.pdf"), p26s3, prompt_scene(P26_PROMPT), s5],
     25: [p25s1, chat_scene("Le pasás las respuestas", "Agrupame estas 60 respuestas de la encuesta por tema y decime qué es lo que más se repite.", "encuesta.xlsx"), p25s3, prompt_scene(P25_PROMPT), s5],
     24: [p24s1, chat_scene("Le pasás tus notas", "Me voy dos semanas de vacaciones. Con estas notas armame la nota de traspaso para quien me cubre.", "notas.txt"), p24s3, prompt_scene(P24_PROMPT), s5],
     "turnos": [u1, u2, u3, u4, u5],
