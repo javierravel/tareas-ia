@@ -2373,6 +2373,76 @@ P23_PROMPT = ("Con este hilo de mails armame el orden del día de la reunión: c
               "sin reunión. No inventes temas que no estén en el hilo.")
 
 
+# ---------- Parte 24: nota de traspaso antes de las vacaciones ----------
+P24_TEMAS = ["Pedido de la sucursal norte", "Renovación del seguro", "Alta del proveedor nuevo",
+             "Informe trimestral", "Reclamo del cliente Ríos", "Capacitación de enero", "Licencias de software"]
+P24_NOTA = [("Renovación del seguro", "cotización pedida", "firmar la póliza", "Carla · seguros", True),
+            ("Pedido sucursal norte", "aprobado, sin enviar", "confirmar la entrega", "Pablo · depósito", True),
+            ("Alta proveedor nuevo", "faltan 2 papeles", "pedir el CUIT y el CBU", "Lucía · compras", False),
+            ("Reclamo cliente Ríos", "respondido el lunes", "esperar su respuesta", "Martín · ventas", False),
+            ("Informe trimestral", "borrador al 80 %", "revisar los números", "Sofía · finanzas", False)]
+
+
+def p24s1(im, d, t):
+    card(d, (60, 330, 1020, 560), fill=CARD, outline=LINE, r=26)
+    d.text((100, 352), "Vacaciones", font=font("Bold", 44), fill=MUTED)
+    for k in range(14):
+        p = prog(t, 0.1 + k * 0.05, 0.15)
+        x = 100 + (k % 7) * 128
+        y = 420 + (k // 7) * 64
+        d.rounded_rectangle((x, y, x + 112, y + 52), 12, fill=mix(AMBER, p) if p > 0 else LINE)
+    d.text((620, 352), "2 semanas", font=font("Black", 44), fill=AMBER)
+    card(d, (60, 600, 1020, 1380), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    n = int(min(14, 1 + max(0.0, t - 0.4) * 9))
+    d.text((100, 625), "Temas abiertos", font=font("Black", 48), fill=(40, 50, 70))
+    d.rounded_rectangle((800, 622, 990, 692), 30, fill=RED)
+    ctext(d, 630, str(n), font("Black", 46), WHITE, 800, 990)
+    for i, tema in enumerate(P24_TEMAS):
+        p = prog(t, 0.3 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 712 + i * 84
+        d.ellipse((100, yy + 16, 124, yy + 40), fill=mix(RED, p))
+        d.text((150, yy), tema, font=font("Medium", 42), fill=mix((40, 50, 70), p))
+    p = prog(t, 0.3 + 7 * 0.22, 0.25)
+    if p > 0:
+        d.text((150, 712 + 7 * 84), "… y 7 más", font=font("Bold", 40), fill=mix((120, 130, 150), p))
+    stamp(d, t)
+
+
+def p24s3(im, d, t):
+    d.text((90, 320), "Nota de traspaso", font=font("Black", 58), fill=WHITE)
+    card(d, (40, 420, 1040, 1250), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    for i, (tema, estado, sigue, quien, vence) in enumerate(P24_NOTA):
+        p = prog(t, 0.15 + i * DURS[2] * 0.12, 0.25)
+        if p <= 0:
+            continue
+        yy = 445 + i * 160
+        if i:
+            d.line((70, yy - 12, 1010, yy - 12), fill=mix((230, 232, 238), p), width=2)
+        d.text((80, yy), tema, font=font("ExtraBold", 42), fill=mix((30, 40, 60), p))
+        if vence:
+            tw = d.textlength(tema, font=font("ExtraBold", 42))
+            d.rounded_rectangle((80 + tw + 18, yy + 4, 80 + tw + 150, yy + 50), 20, fill=mix(RED, p))
+            d.text((80 + tw + 36, yy + 9), "vence", font=font("Bold", 30), fill=mix(WHITE, p))
+        d.text((80, yy + 56), "Está: " + estado, font=font("Medium", 32), fill=mix((90, 100, 120), p))
+        d.text((80, yy + 98), "Sigue: " + sigue, font=font("Medium", 32), fill=mix((22, 120, 60), p))
+        lab = quien
+        w = d.textlength(lab, font=font("Bold", 30))
+        d.rounded_rectangle((1010 - w - 40, yy + 4, 1010, yy + 54), 22, fill=mix((235, 240, 250), p))
+        d.text((1010 - w - 20, yy + 10), lab, font=font("Bold", 30), fill=mix((60, 90, 160), p))
+        d.text((1010 - w - 20, yy + 64), "a quién llamar", font=font("Medium", 28), fill=mix((120, 130, 150), p))
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1290, 930, 1400), 30, fill=mix(GREEN, p))
+        ctext(d, 1308, "14 temas → 1 nota · 3 datos c/u", font("Black", 44), mix(BG, p), 150, 930)
+
+
+P24_PROMPT = ("Con estas notas armame la nota de traspaso para quien me cubre en las vacaciones: cada tema con cómo está, "
+              "qué sigue y a quién llamar. Marcame arriba los que vencen mientras no estoy, con su fecha. "
+              "Si de un tema no sé algo, poné \"preguntar\", no lo inventes.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2617,6 +2687,7 @@ def u5(im, d, t):
 
 
 PARTS = {
+    24: [p24s1, chat_scene("Le pasás tus notas", "Me voy dos semanas de vacaciones. Con estas notas armame la nota de traspaso para quien me cubre.", "notas.txt"), p24s3, prompt_scene(P24_PROMPT), s5],
     "turnos": [u1, u2, u3, u4, u5],
     23: [p23s1, chat_scene("Le pasás el hilo", "Armame el orden del día de la reunión del martes con este hilo de mails.", "27 mails"), p23s3, prompt_scene(P23_PROMPT), s5],
     22: [p22s1, chat_scene("Le pasás los tres", "Comparame estos tres presupuestos y decime cuál conviene.", "3 presupuestos"), p22s3, prompt_scene(P22_PROMPT), s5],
