@@ -2443,6 +2443,67 @@ P24_PROMPT = ("Con estas notas armame la nota de traspaso para quien me cubre en
               "Si de un tema no sé algo, poné \"preguntar\", no lo inventes.")
 
 
+# ---------- Parte 25: encuesta de 60 respuestas abiertas -> 5 temas ----------
+P25_RESP = ["Me entero de los cambios por pasillo.", "Los turnos se avisan muy tarde.", "La compu tarda 10 minutos en prender.",
+            "Nadie me explicó el sistema nuevo.", "Me gustaría saber el horario con tiempo.", "Faltan sillas en la sala."]
+P25_TEMAS = [("Horarios y turnos", 18, "\u201cLos turnos se avisan muy tarde.\u201d", (37, 99, 235)),
+             ("Comunicación", 14, "\u201cMe entero de los cambios por pasillo.\u201d", (22, 163, 74)),
+             ("Herramientas", 11, "\u201cLa compu tarda 10 minutos en prender.\u201d", (217, 119, 6)),
+             ("Capacitación", 9, "\u201cNadie me explicó el sistema nuevo.\u201d", (147, 51, 234)),
+             ("Espacio de trabajo", 5, "\u201cFaltan sillas en la sala.\u201d", (219, 39, 119))]
+
+
+def p25s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(60, 1 + t * 26))
+    d.text((100, 350), "Encuesta · respuestas", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((800, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, str(n), font("Black", 46), WHITE, 800, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    d.text((100, 485), "¿Qué cambiarías en tu trabajo?", font=font("ExtraBold", 42), fill=(40, 50, 70))
+    for i, txt in enumerate(P25_RESP):
+        p = prog(t, 0.15 + i * 0.3, 0.25)
+        if p <= 0:
+            continue
+        yy = 565 + i * 105
+        d.rounded_rectangle((100, yy, 980, yy + 88), 18, fill=mix((243, 245, 249), p))
+        d.text((125, yy + 22), f"#{i * 9 + 3}", font=font("Bold", 34), fill=mix((140, 150, 170), p))
+        d.text((225, yy + 20), txt, font=font("Medium", 38), fill=mix((30, 40, 60), p))
+    p = prog(t, DURS[0] * 0.65, 0.25)
+    if p > 0:
+        d.rounded_rectangle((150, 1250, 930, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "Resumen para hoy", font("Black", 56), mix(WHITE, p), 150, 930)
+    stamp(d, t)
+
+
+def p25s3(im, d, t):
+    d.text((90, 320), "5 temas", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((640, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "60 respuestas", font("Black", 40), BG, 640, 990)
+    card(d, (40, 420, 1040, 1250), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    for i, (tema, n, frase, col) in enumerate(P25_TEMAS):
+        p = prog(t, 0.15 + i * DURS[2] * 0.12, 0.25)
+        if p <= 0:
+            continue
+        yy = 445 + i * 160
+        if i:
+            d.line((70, yy - 12, 1010, yy - 12), fill=mix((230, 232, 238), p), width=2)
+        d.text((80, yy), tema, font=font("ExtraBold", 42), fill=mix((30, 40, 60), p))
+        bw = int(560 * n / 18 * p)
+        d.rounded_rectangle((80, yy + 62, 80 + max(bw, 24), yy + 92), 14, fill=mix(col, p))
+        d.text((80 + max(bw, 24) + 16, yy + 54), f"{n} personas", font=font("Black", 36), fill=mix(col, p))
+        d.text((80, yy + 104), frase, font=font("Medium", 32), fill=mix((100, 110, 130), p))
+    p = prog(t, DURS[2] * 0.75, 0.3)
+    if p > 0:
+        d.rounded_rectangle((150, 1290, 930, 1400), 30, fill=mix(GREEN, p))
+        ctext(d, 1308, "60 respuestas → 5 temas", font("Black", 46), mix(BG, p), 150, 930)
+
+
+P25_PROMPT = ("Agrupá estas respuestas de la encuesta en 5 temas como máximo. Para cada tema: cuántas personas lo "
+              "mencionan (contalas, no estimes) y una frase de ejemplo copiada tal cual, sin cambiarle nada. "
+              "Las respuestas que no encajen en ningún tema, listalas aparte.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2687,6 +2748,7 @@ def u5(im, d, t):
 
 
 PARTS = {
+    25: [p25s1, chat_scene("Le pasás las respuestas", "Agrupame estas 60 respuestas de la encuesta por tema y decime qué es lo que más se repite.", "encuesta.xlsx"), p25s3, prompt_scene(P25_PROMPT), s5],
     24: [p24s1, chat_scene("Le pasás tus notas", "Me voy dos semanas de vacaciones. Con estas notas armame la nota de traspaso para quien me cubre.", "notas.txt"), p24s3, prompt_scene(P24_PROMPT), s5],
     "turnos": [u1, u2, u3, u4, u5],
     23: [p23s1, chat_scene("Le pasás el hilo", "Armame el orden del día de la reunión del martes con este hilo de mails.", "27 mails"), p23s3, prompt_scene(P23_PROMPT), s5],
