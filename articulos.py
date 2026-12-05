@@ -1680,4 +1680,52 @@ ARTICULOS = [
 ("¿Y si me cubren dos personas?", "Decíselo en el prompt y pedile que separe la nota en dos, una para cada persona, con sus temas."),
 ],
 },
+{
+"slug": "resumir-encuesta-con-ia",
+"num": 38,
+"titulo": "Cómo resumir las respuestas abiertas de una encuesta con IA",
+"corto": "Encuesta → 5 temas",
+"desc": "Tenés 60 respuestas abiertas y te piden el resumen hoy: pasáselas a la IA y te las agrupa en 5 temas, con cuántas personas dijeron cada cosa y una frase de ejemplo. El truco: que copie las frases tal cual, sin inventar.",
+"video": "1ssMAbHfF9g",
+"fecha": "2026-12-06",
+"cuerpo": """
+<p>Hiciste una encuesta con una pregunta abierta y volvieron 60 respuestas, cada una escrita a su manera. Tu jefe quiere saber hoy qué dijo la gente. Leerlas todas, anotar lo que se repite y contar a mano lleva horas. Con la IA tenés un primer resumen en minutos, y tu trabajo pasa a ser revisarlo.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Las respuestas agrupadas en 5 temas como máximo.</li>
+<li>Para cada tema, cuántas personas lo mencionaron.</li>
+<li>Una frase de ejemplo de cada tema, copiada tal cual la escribió alguien.</li>
+<li>Aparte, las respuestas que no encajan en ningún tema.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá las respuestas a una planilla o copialas en un texto, una por renglón. Si podés, sacá antes los nombres y los mails.</li>
+<li>Pasáselas a Claude con el prompt de abajo.</li>
+<li>Mirá los números: la suma de todos los temas más las que quedaron aparte tiene que dar el total de respuestas (si una respuesta toca dos temas, pedile que te diga cuántas son).</li>
+<li>Buscá dos o tres frases de ejemplo en tu planilla, para confirmar que existen y que están copiadas igual.</li>
+<li>Leé las que quedaron aparte: a veces ahí está lo más interesante.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que copie las frases tal cual</h2>
+<p>Cuando la IA resume, tiende a escribir con sus palabras. En una encuesta eso es un problema: una frase de ejemplo que nadie escribió puede terminar en la presentación de tu jefe. Si le pedís la frase copiada tal cual, la podés buscar en la planilla y comprobarla en segundos. Lo mismo con los números: pedile que cuente, no que estime.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá los números.</b> Si algo no suma, pedile que te muestre qué respuestas puso en cada tema.</li>
+<li><b>Los temas los podés cambiar.</b> Si dos temas son casi lo mismo, pedile que los una; si uno es muy grande, que lo separe.</li>
+<li><b>Datos privados.</b> Sacá nombres y datos personales antes de pegar las respuestas, y usá la IA que tu empresa permite.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: las 60 respuestas abiertas, los 5 temas con cuántas personas dijeron cada cosa y una frase de ejemplo, y el truco de que copie las frases tal cual.</p>
+""",
+"prompt": "Agrupá estas respuestas de la encuesta en 5 temas como máximo. Para cada tema: cuántas personas lo mencionan (contalas, no estimes) y una frase de ejemplo copiada tal cual, sin cambiarle nada. Las respuestas que no encajen en ningún tema, listalas aparte.",
+"faq": [
+("¿Sirve con encuestas de 300 o 500 respuestas?", "Sí. Si son muchas, pasáselas en un archivo (planilla o texto) en vez de pegarlas, y pedile que te diga el total que leyó para confirmar que no se salteó ninguna."),
+("¿Puedo pedirle los temas que yo quiero?", "Sí: escribí en el prompt los temas que te interesan y pedile que ponga cada respuesta en uno de esos, y las demás aparte."),
+],
+},
 ]
