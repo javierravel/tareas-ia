@@ -1632,4 +1632,52 @@ ARTICULOS = [
 ("¿Necesito pagar 200 dólares?", "No. Ese es mi plan; para empezar con una o dos tareas alcanza con un plan más chico. Fijate qué incluye el tuyo."),
 ],
 },
+{
+"slug": "nota-de-traspaso-antes-de-vacaciones-con-ia",
+"num": 37,
+"titulo": "Cómo dejar la nota de traspaso antes de irte de vacaciones, con IA",
+"corto": "Nota de traspaso para las vacaciones",
+"desc": "Te vas dos semanas y tenés 14 temas abiertos: pasale tus notas a la IA y te arma la nota de traspaso, con cómo está cada tema, qué sigue y a quién llamar. El truco: que marque arriba lo que vence mientras no estás.",
+"video": "13RjT17sSQQ",
+"fecha": "2026-12-05",
+"cuerpo": """
+<p>Te vas dos semanas de vacaciones y tenés 14 temas abiertos: un pedido que falta enviar, un seguro que hay que renovar, un proveedor al que le faltan papeles. Quien te cubre no sabe nada de eso, y si no se lo dejás claro, te van a llamar a la playa. Escribir la nota de traspaso a mano lleva una tarde. Con la IA, la tenés en minutos a partir de las notas que ya tenés.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Una nota con cada tema abierto, uno por renglón.</li>
+<li>Para cada tema: cómo está hoy, qué es lo próximo que hay que hacer y a quién llamar.</li>
+<li>Arriba de todo, los temas que vencen mientras no estás, con su fecha.</li>
+<li>Marcado con \"preguntar\" lo que no está claro en tus notas, para que lo completes vos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Juntá lo que tengas: tus notas, la lista de pendientes, los mails importantes de la última semana. No hace falta ordenarlo.</li>
+<li>Pegáselo a Claude con el prompt de abajo.</li>
+<li>Revisá la lista de lo que vence: que estén todas las fechas y que sean las correctas.</li>
+<li>Completá a mano lo que quedó como \"preguntar\" y sumá los teléfonos o mails de cada contacto.</li>
+<li>Mandásela a quien te cubre un par de días antes de irte, así te pregunta lo que no entienda mientras todavía estás.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué marcar arriba lo que vence</h2>
+<p>En una nota de 14 temas, lo que más importa son los dos o tres que no pueden esperar a que vuelvas: una póliza que vence, una entrega comprometida. Si quedan en el medio de la lista, se pierden. Arriba y con la fecha, quien te cubre sabe por dónde empezar el primer día.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Que no invente.</b> Por eso el prompt pide \"preguntar\" cuando falta un dato. Si ves un estado o una fecha que no está en tus notas, corregila.</li>
+<li><b>Revisá los contactos.</b> Fijate que cada tema tenga a la persona correcta para llamar.</li>
+<li><b>Datos privados.</b> Si tus notas tienen información confidencial, usá la IA que tu empresa permite.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: los 14 temas abiertos, la nota de traspaso con cómo está cada uno, qué sigue y a quién llamar, y el truco de marcar lo que vence.</p>
+""",
+"prompt": "Con estas notas armame la nota de traspaso para quien me cubre en las vacaciones: cada tema con cómo está, qué sigue y a quién llamar. Marcame arriba los que vencen mientras no estoy, con su fecha. Si de un tema no sé algo, poné \"preguntar\", no lo inventes.",
+"faq": [
+("¿Sirve si me voy solo unos días?", "Sí: pedile solo los temas que se mueven esos días y que deje afuera el resto."),
+("¿Y si me cubren dos personas?", "Decíselo en el prompt y pedile que separe la nota en dos, una para cada persona, con sus temas."),
+],
+},
 ]
