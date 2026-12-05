@@ -1728,4 +1728,53 @@ ARTICULOS = [
 ("¿Puedo pedirle los temas que yo quiero?", "Sí: escribí en el prompt los temas que te interesan y pedile que ponga cada respuesta en uno de esos, y las demás aparte."),
 ],
 },
+{
+"slug": "comparar-versiones-de-documento-con-ia",
+"num": 39,
+"titulo": "Cómo encontrar qué cambió entre dos versiones de un documento con IA",
+"corto": "2 versiones → 7 cambios",
+"desc": "Te mandaron la versión nueva de un documento de 20 páginas y no dice qué cambió: pasale las dos a la IA y te lista cada cambio con su página, lo que decía antes y lo que dice ahora. El truco: que ponga arriba los que cambian plata o fechas.",
+"video": "yT58IdotUjA",
+"fecha": "2026-12-06",
+"cuerpo": """
+<p>Te llega la versión nueva de un acuerdo, una política o un procedimiento: 20 páginas, y nadie te dice qué cambió. Si no tiene control de cambios, la única forma es leer las dos versiones lado a lado, renglón por renglón. Con la IA tenés la lista de cambios en minutos, y tu trabajo pasa a ser revisar los que importan.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>La lista de todos los cambios entre las dos versiones.</li>
+<li>Para cada cambio, la página donde está.</li>
+<li>Lo que decía antes y lo que dice ahora, uno al lado del otro.</li>
+<li>Arriba de todo, los cambios que tocan plata o fechas.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Juntá las dos versiones en PDF o Word y llamalas de forma que se note cuál es cuál (por ejemplo, <i>v1</i> y <i>v2</i>).</li>
+<li>Pasáselas a Claude con el prompt de abajo, aclarando cuál es la vieja y cuál la nueva.</li>
+<li>Empezá por los de arriba: los que cambian plata o fechas. Abrí la página que te dice y confirmá el cambio en el documento.</li>
+<li>Mirá los que marcó "revisar": ahí la IA no estaba segura.</li>
+<li>Si querés un resumen para mandar, pedile que lo arme en 3 renglones con los cambios importantes.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que ponga arriba plata y fechas</h2>
+<p>En una lista de 7 cambios, no todos pesan igual: que cambie la persona de contacto no es lo mismo que pasar de pagar a 30 días a pagar a 60. Si le pedís que ordene por lo que te afecta, lo importante no queda escondido en el medio de la lista y sabés qué revisar primero.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá cada cambio importante en el documento.</b> Con la página es rápido, y es la forma de estar seguro.</li>
+<li><b>Los cambios de formato pueden confundir.</b> Si un párrafo se movió de lugar, puede aparecer como borrado y agregado. Pedile que te diga si es un cambio de texto o solo de lugar.</li>
+<li><b>No reemplaza una revisión legal.</b> Si es un contrato, usá la lista para saber qué preguntar, no para decidir solo.</li>
+<li><b>Datos privados.</b> Usá la IA que tu empresa permite para documentos internos.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: las dos versiones de 20 páginas, los 7 cambios con su página y lo que decía antes y ahora, y el truco de poner arriba los que cambian plata o fechas.</p>
+""",
+"prompt": "Compará estas dos versiones del documento y listame todos los cambios: para cada uno, la página, lo que decía antes y lo que dice ahora. Poné arriba los que cambian plata o fechas. Si no estás seguro de un cambio, marcalo \"revisar\", no lo inventes.",
+"faq": [
+("¿Y si el documento tiene 100 páginas?", "Sirve igual. Pasale los dos archivos y pedile al final que te diga cuántas páginas leyó de cada uno, para confirmar que no se salteó nada."),
+("¿Sirve con planillas?", "Sí: pasale las dos planillas y pedile los cambios por hoja, fila y columna, con el valor de antes y el de ahora."),
+],
+},
 ]
