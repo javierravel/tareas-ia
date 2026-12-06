@@ -1838,4 +1838,58 @@ ARTICULOS = [
 ("¿Puede mandarlos solo?", "Se puede conectar con el correo, pero para cobranzas conviene que revises y mandes vos cada mail: un monto equivocado le cae mal a cualquier cliente."),
 ],
 },
+{
+"slug": "pedido-de-reposicion-de-stock-con-ia",
+"num": 42,
+"titulo": "Cómo saber qué reponer de tu stock con IA (200 productos → 12 para el pedido)",
+"corto": "200 productos → 12 para reponer",
+"desc": "Tenés 200 productos en la planilla de stock y el viernes hay que hacer el pedido: pasale la planilla a la IA y te marca los que hay que reponer, cada uno con cuántos días de stock le quedan según lo que vendés. El truco: que arme el pedido para cada proveedor.",
+"video": "37Qjhv6co4w",
+"fecha": "2026-12-07",
+"cuerpo": """
+<p>El viernes hay que hacer el pedido y la planilla de stock tiene 200 productos. Revisar uno por uno cuáles se van a terminar es una mañana entera, y siempre se escapa alguno: el que tiene bastantes unidades pero se vende muy rápido. Con la IA tenés en un minuto la lista de lo que hay que reponer, ordenada por urgencia, y tu trabajo pasa a ser revisarla y mandar el pedido.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>La lista de productos para reponer (los que tienen menos de 7 días de stock).</li>
+<li>Cada uno con cuántos días le quedan, según lo que vendés por día.</li>
+<li>Cuánto pedir de cada uno para cubrir 30 días.</li>
+<li>Un pedido separado por proveedor, listo para mandar.</li>
+<li>Marcado con [FALTA] donde la planilla no tenía un dato.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá el stock a una planilla con estas columnas: producto, stock actual, proveedor.</li>
+<li>Sumá lo que vendiste de cada producto en las últimas 4 semanas (otra columna u otra hoja).</li>
+<li>Pasale las dos cosas a Claude con el prompt de abajo.</li>
+<li>Revisá primero los que tienen 3 días o menos: esos no pueden esperar al viernes.</li>
+<li>Mirá los marcados con [FALTA] y completá el dato antes de pedir.</li>
+<li>Copiá cada pedido y mandalo vos a cada proveedor.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué contar días y no unidades</h2>
+<p>150 bolsas parecen muchas, pero si vendés 50 por día se terminan en 3. 2 tóners parecen pocos, pero si se usa uno por día tenés para 2. Lo que importa no es cuántas unidades hay, sino cuántos días te duran. Por eso conviene pedirle a la IA que divida el stock por lo que vendés por día: así la lista sale ordenada por lo que se termina primero, y no por lo que parece poco.</p>
+
+<h2>Por qué pedirle el pedido por proveedor</h2>
+<p>La lista de lo que falta es la mitad del trabajo; la otra mitad es separar qué le pedís a quién. Si la planilla dice el proveedor de cada producto, la IA te arma un pedido por proveedor con producto y cantidad, y no tenés que reordenar nada.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá las ventas de una semana rara.</b> Si hubo una promoción o un feriado, el promedio puede engañar: decíselo a la IA para que lo tenga en cuenta.</li>
+<li><b>Sumá lo que ya está pedido.</b> Si hay mercadería en camino, pasale esa lista también, para no pedir dos veces.</li>
+<li><b>Mandalo vos.</b> Revisá cantidades antes de enviar cada pedido.</li>
+<li><b>Datos privados.</b> Usá la IA que tu empresa permite para datos internos.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: la planilla con 200 productos, los 12 para reponer con los días de stock que le quedan a cada uno, y el truco de armar el pedido para cada proveedor.</p>
+""",
+"prompt": "Con esta planilla de stock y lo que vendí las últimas 4 semanas, decime qué productos hay que reponer: los que tienen menos de 7 días de stock. Para cada uno, cuántos días le quedan y cuánto pedir para 30 días. Después armá un pedido por proveedor. Si falta un dato, poné [FALTA].",
+"faq": [
+("¿Y si no tengo las ventas por producto?", "Pasale dos fotos del stock con una semana de diferencia: la diferencia es lo que salió. Pedile que lo calcule y que marque los productos donde no le cierra."),
+("¿Sirve para un negocio chico?", "Sí. Con 30 productos también te ahorra el repaso, y el pedido por proveedor sale igual."),
+],
+},
 ]
