@@ -2572,6 +2572,93 @@ P26_PROMPT = ("Compará estas dos versiones del documento y listame todos los ca
               "Si no estás seguro de un cambio, marcalo \"revisar\", no lo inventes.")
 
 
+# ---------- Parte 27: 15 facturas vencidas -> 15 mails de cobro ----------
+P27_FACT = [("Cliente 01", "0412", "$ 84.300", 12), ("Cliente 02", "0398", "$ 26.900", 47),
+            ("Cliente 03", "0377", "$ 152.000", 71), ("Cliente 04", "0421", "$ 9.750", 5),
+            ("Cliente 05", "0385", "[FALTA]", 38), ("Cliente 06", "0360", "$ 61.200", 90)]
+
+
+def p27_tone(dias):
+    if dias < 30:
+        return "AMABLE", (22, 163, 74)
+    if dias <= 60:
+        return "FIRME", (217, 119, 6)
+    return "LLAMAR", RED
+
+
+def p27s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(15, 1 + t * 7))
+    d.text((100, 350), "Facturas vencidas", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((800, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, str(n), font("Black", 46), WHITE, 800, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    hdr = [("Cliente", 95), ("Factura", 380), ("Monto", 580), ("Días", 860)]
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    for txt, x in hdr:
+        d.text((x, 478), txt, font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (cli, fac, monto, dias) in enumerate(P27_FACT):
+        p = prog(t, 0.12 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 104
+        if i:
+            d.line((80, yy - 10, 1000, yy - 10), fill=mix((230, 232, 238), p), width=2)
+        d.text((95, yy + 14), cli, font=font("Medium", 36), fill=mix((30, 40, 60), p))
+        d.text((380, yy + 14), "N.º " + fac, font=font("Medium", 36), fill=mix((30, 40, 60), p))
+        d.text((580, yy + 14), monto, font=font("Bold", 36), fill=mix(RED if monto == "[FALTA]" else (30, 40, 60), p))
+        d.text((860, yy + 14), str(dias), font=font("Bold", 36), fill=mix((30, 40, 60), p))
+    p = prog(t, DURS[0] * 0.62, 0.25)
+    if p > 0:
+        d.rounded_rectangle((150, 1250, 930, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "15 mails por escribir", font("Black", 56), mix(WHITE, p), 150, 930)
+    stamp(d, t)
+
+
+def p27s3(im, d, t):
+    d.text((90, 320), "15 mails", font=font("Black", 60), fill=WHITE)
+    d.rounded_rectangle((600, 322, 990, 392), 30, fill=AMBER)
+    ctext(d, 332, "listos para revisar", font("Black", 38), BG, 600, 990)
+    for i, (cli, fac, monto, dias) in enumerate(P27_FACT[:5]):
+        p = prog(t, 0.15 + i * DURS[2] * 0.12, 0.25)
+        if p <= 0:
+            continue
+        yy = 425 + i * 172
+        card(d, (50, yy, 1030, yy + 156), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=20)
+        d.text((80, yy + 16), "Para: " + cli, font=font("ExtraBold", 38), fill=mix((30, 40, 60), p))
+        d.text((80, yy + 66), f"Asunto: Factura N.º {fac} vencida", font=font("Medium", 32), fill=mix((90, 100, 120), p))
+        x = 80
+        for chip, col in [(monto, RED if monto == "[FALTA]" else (37, 99, 235)), (f"{dias} días", (100, 116, 139))]:
+            w = d.textlength(chip, font=font("Black", 30)) + 40
+            d.rounded_rectangle((x, yy + 108, x + w, yy + 148), 18, fill=mix(col, p))
+            d.text((x + 20, yy + 111), chip, font=font("Black", 30), fill=mix(WHITE, p))
+            x += w + 16
+        ec = mix((205, 110, 70), p)
+        d.rectangle((900, yy + 30, 990, yy + 90), outline=ec, width=5)
+        d.line((900, yy + 30, 945, yy + 64, 990, yy + 30), fill=ec, width=5)
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1300, 960, 1410), 30, fill=mix(GREEN, p))
+        ctext(d, 1318, "+10 más · cada uno con sus datos", font("Black", 44), mix(BG, p), 120, 960)
+
+
+def p27s4(im, d, t):
+    prompt_scene(P27_PROMPT)(im, d, t)
+    rows = [("menos de 30 días", "AMABLE", (22, 163, 74)), ("30 a 60 días", "FIRME", (217, 119, 6)), ("más de 60", "LLAMAR", RED)]
+    for i, (lab, tag, col) in enumerate(rows):
+        p = prog(t, DURS[3] * 0.72 + i * 0.12, 0.2)
+        if p <= 0:
+            continue
+        x = 70 + i * 322
+        d.rounded_rectangle((x, 1405, x + 300, 1470), 26, fill=mix(col, p))
+        ctext(d, 1414, tag, font("Black", 40), mix(WHITE, p), x, x + 300)
+
+
+P27_PROMPT = ("Con esta planilla de facturas vencidas, escribí un mail de cobro por cliente con su factura, monto "
+              "y días de atraso. Tono: menos de 30 días, amable; de 30 a 60, firme; más de 60, pedí una llamada. "
+              "Si falta un dato, poné [FALTA], no lo inventes.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -2986,6 +3073,7 @@ def a5(im, d, t):
 
 
 PARTS = {
+    27: [p27s1, chat_scene("Le pasás la planilla", "Escribile un mail de cobro a cada cliente de esta planilla.", "vencidas.xlsx"), p27s3, p27s4, s5],
     "agente": [a1, a2, a3, a4, a5],
     26: [p26s1, chat_scene("Le pasás las dos", "Decime qué cambió entre estas dos versiones del acuerdo.", "v1.pdf + v2.pdf"), p26s3, prompt_scene(P26_PROMPT), s5],
     25: [p25s1, chat_scene("Le pasás las respuestas", "Agrupame estas 60 respuestas de la encuesta por tema y decime qué es lo que más se repite.", "encuesta.xlsx"), p25s3, prompt_scene(P25_PROMPT), s5],
