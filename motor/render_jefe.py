@@ -2659,6 +2659,85 @@ P27_PROMPT = ("Con esta planilla de facturas vencidas, escribí un mail de cobro
               "Si falta un dato, poné [FALTA], no lo inventes.")
 
 
+# ---------- Parte 28: planilla de stock de 200 productos -> 12 para reponer ----------
+P28_ROWS = [("Resma A4", 18, 6), ("Tóner negro", 2, 1), ("Café 1 kg", 5, 1),
+            ("Guantes M", 40, 10), ("Cinta de embalar", 12, 2), ("Bolsas 40x60", 150, 50)]
+P28_PROV = [("Proveedor A", 5), ("Proveedor B", 4), ("Proveedor C", 3)]
+
+
+def p28_col(dias):
+    if dias <= 3:
+        return RED
+    if dias <= 5:
+        return (217, 119, 6)
+    return (100, 116, 139)
+
+
+def p28s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(200, 8 + t * 60))
+    d.text((100, 350), "Stock", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((760, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, str(n), font("Black", 46), WHITE, 760, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    hdr = [("Producto", 95), ("Stock", 600), ("Vende/día", 790)]
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    for txt, x in hdr:
+        d.text((x, 478), txt, font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (prod, st, vd) in enumerate(P28_ROWS):
+        p = prog(t, 0.12 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 104
+        if i:
+            d.line((80, yy - 10, 1000, yy - 10), fill=mix((230, 232, 238), p), width=2)
+        d.text((95, yy + 14), prod, font=font("Medium", 36), fill=mix((30, 40, 60), p))
+        d.text((600, yy + 14), str(st), font=font("Bold", 36), fill=mix((30, 40, 60), p))
+        d.text((790, yy + 14), str(vd), font=font("Bold", 36), fill=mix((30, 40, 60), p))
+    p = prog(t, DURS[0] * 0.62, 0.25)
+    if p > 0:
+        d.rounded_rectangle((150, 1250, 930, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "Pedido: el viernes", font("Black", 56), mix(WHITE, p), 150, 930)
+    stamp(d, t)
+
+
+def p28s3(im, d, t):
+    d.text((90, 320), "12 para reponer", font=font("Black", 60), fill=WHITE)
+    for i, (prod, st, vd) in enumerate(sorted(P28_ROWS, key=lambda r_: r_[1] // r_[2])):
+        p = prog(t, 0.15 + i * DURS[2] * 0.1, 0.25)
+        if p <= 0:
+            continue
+        dias = st // vd
+        yy = 425 + i * 140
+        card(d, (50, yy, 1030, yy + 124), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=20)
+        d.text((80, yy + 16), prod, font=font("ExtraBold", 40), fill=mix((30, 40, 60), p))
+        d.text((80, yy + 70), f"stock {st} · vende {vd} por día", font=font("Medium", 30), fill=mix((90, 100, 120), p))
+        chip = f"quedan {dias} días"
+        w = d.textlength(chip, font=font("Black", 34)) + 44
+        d.rounded_rectangle((1000 - w, yy + 34, 1000, yy + 90), 24, fill=mix(p28_col(dias), p))
+        d.text((1000 - w + 22, yy + 39), chip, font=font("Black", 34), fill=mix(WHITE, p))
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1300, 960, 1410), 30, fill=mix(GREEN, p))
+        ctext(d, 1318, "+6 más · ordenados por urgencia", font("Black", 44), mix(BG, p), 120, 960)
+
+
+def p28s4(im, d, t):
+    prompt_scene(P28_PROMPT)(im, d, t)
+    for i, (prov, n) in enumerate(P28_PROV):
+        p = prog(t, DURS[3] * 0.62 + i * 0.12, 0.2)
+        if p <= 0:
+            continue
+        x = 70 + i * 322
+        d.rounded_rectangle((x, 1405, x + 300, 1470), 26, fill=mix((37, 99, 235), p))
+        ctext(d, 1417, f"Prov. {prov[-1]} · {n}", font("Black", 36), mix(WHITE, p), x, x + 300)
+
+
+P28_PROMPT = ("Con esta planilla de stock y lo que vendí las últimas 4 semanas, decime qué productos hay que "
+              "reponer: los que tienen menos de 7 días de stock. Para cada uno, cuántos días le quedan y cuánto "
+              "pedir para 30 días. Después armá un pedido por proveedor. Si falta un dato, poné [FALTA].")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -3073,6 +3152,7 @@ def a5(im, d, t):
 
 
 PARTS = {
+    28: [p28s1, chat_scene("Le pasás la planilla", "Decime qué productos tengo que reponer para el pedido del viernes.", "stock.xlsx"), p28s3, p28s4, s5],
     27: [p27s1, chat_scene("Le pasás la planilla", "Escribile un mail de cobro a cada cliente de esta planilla.", "vencidas.xlsx"), p27s3, p27s4, s5],
     "agente": [a1, a2, a3, a4, a5],
     26: [p26s1, chat_scene("Le pasás las dos", "Decime qué cambió entre estas dos versiones del acuerdo.", "v1.pdf + v2.pdf"), p26s3, prompt_scene(P26_PROMPT), s5],
