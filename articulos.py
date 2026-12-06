@@ -1789,4 +1789,53 @@ ARTICULOS = [
 "prompt": "Quiero armar un empleado digital que haga [TAREA] todos los días a las [HORA]. Ayudame en 5 pasos: 1) qué carpeta y archivos necesita, 2) qué lista de contexto le doy, 3) qué permisos mínimos le doy (solo lectura donde se pueda), 4) qué regla escrita tiene que seguir, 5) cómo reviso la primera semana si lo hace bien y qué ajusto.",
 "faq": [("¿Necesito saber programar?", "No. Le explicás la tarea a Claude como a una persona nueva y le pedís que la deje programada. Lo importante es que la regla esté clara."),("¿Qué tareas sirven para un empleado digital?", "Las que se repiten igual todos los días y terminan en algo para revisar: juntar novedades, ordenar mails, revisar una lista, preparar un resumen.")],
 },
+{
+"slug": "mails-de-cobro-con-ia",
+"num": 41,
+"titulo": "Cómo escribir mails de cobro para facturas vencidas con IA (15 en un minuto)",
+"corto": "15 facturas vencidas → 15 mails",
+"desc": "Tenés 15 clientes con facturas vencidas y hay que escribirle a cada uno: pasale la planilla a la IA y te arma un mail por cliente con su número de factura, el monto y los días de atraso. El truco: que cambie el tono según cuántos días lleva vencida.",
+"video": "7_M4bFUu6Dc",
+"fecha": "2026-12-07",
+"cuerpo": """
+<p>Fin de mes, y en la planilla hay 15 facturas vencidas. Hay que escribirle a cada cliente, con su número de factura, su monto y cuántos días lleva de atraso, sin sonar igual con el que se atrasó una semana que con el que no paga hace tres meses. Hecho a mano es una tarde de copiar y pegar. Con la IA tenés los 15 borradores en un minuto, y tu trabajo pasa a ser revisarlos y mandarlos.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Un mail de cobro por cliente, listo para revisar.</li>
+<li>Cada uno con su número de factura, el monto y los días de atraso.</li>
+<li>El tono según el atraso: amable, firme o pidiendo una llamada.</li>
+<li>Marcado con [FALTA] donde la planilla no tenía un dato.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá la lista de facturas vencidas a una planilla con estas columnas: cliente, mail, número de factura, monto, fecha de vencimiento.</li>
+<li>Pasásela a Claude con el prompt de abajo. Si querés, sumá cómo firmás y los datos para pagar (cuenta, link de pago).</li>
+<li>Revisá primero los que marcó [FALTA]: completá el dato antes de mandar.</li>
+<li>Leé los de "pedí una llamada": son los más delicados, y conviene que lleven tu nombre y tu teléfono.</li>
+<li>Copiá cada mail a tu correo y mandalo vos.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que cambie el tono según el atraso</h2>
+<p>Un cliente que se atrasó 5 días casi siempre se olvidó: un recordatorio amable alcanza y no arruina la relación. Uno que lleva 90 días necesita otra cosa: un pedido claro y una conversación. Si le das la regla con números (menos de 30, de 30 a 60, más de 60), la IA la aplica igual en los 15 mails y no tenés que decidir uno por uno.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá los montos contra tu sistema.</b> La IA copia lo que dice la planilla; si la planilla está mal, el mail también.</li>
+<li><b>No inventes plazos ni recargos.</b> Si tu empresa no cobra intereses por atraso, que el mail no los mencione.</li>
+<li><b>Mandalos vos.</b> Revisá cada uno antes de enviarlo, sobre todo los firmes.</li>
+<li><b>Datos privados.</b> Usá la IA que tu empresa permite para datos de clientes.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: la planilla con 15 facturas vencidas, los 15 mails con factura, monto y días de atraso, y el truco de cambiar el tono según cuántos días lleva vencida.</p>
+""",
+"prompt": "Con esta planilla de facturas vencidas, escribí un mail de cobro por cliente con su factura, monto y días de atraso. Tono: menos de 30 días, amable; de 30 a 60, firme; más de 60, pedí una llamada. Si falta un dato, poné [FALTA], no lo inventes.",
+"faq": [
+("¿Sirve si tengo 100 facturas vencidas?", "Sí. Pasale la planilla entera y pedile al final que te diga cuántos mails escribió, para confirmar que no se salteó ningún cliente."),
+("¿Puede mandarlos solo?", "Se puede conectar con el correo, pero para cobranzas conviene que revises y mandes vos cada mail: un monto equivocado le cae mal a cualquier cliente."),
+],
+},
 ]
