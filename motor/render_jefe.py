@@ -2815,7 +2815,178 @@ def u5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Short suelto: "Armé un empleado digital con Claude en 5 pasos" (6/12) ----------
+A_STEPS = [("carpeta", (96, 165, 250)), ("lista de cuentas", (245, 158, 11)), ("permisos", (34, 197, 94)),
+           ("regla escrita", (205, 110, 70)), ("ajuste", (167, 139, 250))]
+
+
+def a_bar(d, y, val):
+    """Barra PASO N / 5 (val fraccionario para animar)."""
+    card(d, (60, y, 1020, y + 100), fill=CARD, outline=LINE, r=26)
+    if val > 0:
+        d.rounded_rectangle((66, y + 6, 66 + int(948 * min(1.0, val / 5)), y + 94), 22, fill=(34, 120, 70))
+    ctext(d, y + 18, f"PASOS   {int(val + 0.001)} / 5", font("Black", 56), WHITE)
+
+
+def a_rows(d, t, done, active=None, x1=440):
+    for i, (lab, col) in enumerate(A_STEPS):
+        y = 440 + i * 196
+        is_done = i < done
+        is_act = i == active and not is_done
+        oc = GREEN if is_done else (YEL if is_act else LINE)
+        card(d, (60, y, x1, y + 176), fill=CARD, outline=oc, r=24, width=5 if (is_done or is_act) else 2)
+        if is_done:
+            d.ellipse((84, y + 54, 152, y + 122), fill=GREEN)
+            d.line((101, y + 88, 115, y + 104), fill=BG, width=8)
+            d.line((115, y + 104, 138, y + 72), fill=BG, width=8)
+        else:
+            d.ellipse((84, y + 54, 152, y + 122), outline=(90, 100, 120), width=5)
+        d.text((172, y + 22), f"PASO {i + 1}", font=font("Black", 34), fill=col if (is_done or is_act) else (90, 100, 120))
+        f = font("Bold", 34)
+        for j, ln in enumerate(wrap(d, lab, f, x1 - 190)[:2]):
+            d.text((172, y + 70 + j * 42), ln, font=f, fill=WHITE if (is_done or is_act) else (90, 100, 120))
+
+
+def a_folder(d, x, y, w, h, col, open_=0.0, a=1.0):
+    d.rounded_rectangle((x, y, x + int(w * 0.42), y + 40), 12, fill=mix(col, a))
+    d.rounded_rectangle((x, y + 24, x + w, y + h), 20, fill=mix(col, a))
+    if open_ > 0:
+        lift = int(h * 0.35 * open_)
+        d.polygon([(x + 10, y + 60 - lift), (x + w - 10, y + 60 - lift), (x + w, y + h), (x, y + h)], fill=mix(tuple(min(255, c + 40) for c in col), a))
+
+
+def a1(im, d, t):
+    moon(d, 175, 360, 50)
+    card(d, (250, 290, 830, 500), fill=CARD, outline=LINE, r=30)
+    ctext(d, 300, "03:47", font("Black", 170), YEL, 250, 830)
+    robot(d, W // 2, 690, 1.25)
+    ctext(d, 830, "EMPLEADO DIGITAL", font("Black", 72), WHITE)
+    pr = prog(t, DURS[0] * 0.35, 0.3)
+    if pr > 0:
+        for i, (lab, col) in enumerate(A_STEPS):
+            p = prog(t, DURS[0] * (0.38 + i * 0.07), 0.25)
+            if p <= 0:
+                continue
+            x = 70 + i * 192
+            card(d, (x, 960, x + 172, 1160), fill=mix(CARD, p), outline=mix(LINE, p), r=22)
+            ctext(d, 975, "PASO", font("Black", 30), mix(MUTED, p), x, x + 172)
+            ctext(d, 1010, str(i + 1), font("Black", 110), mix(col, p), x, x + 172)
+        a_bar(d, 1220, 0)
+    stamp(d, t)
+
+
+A_CUENTAS = ["cuenta 1", "cuenta 2", "cuenta 3", "cuenta 4", "cuenta 5", "cuenta 6"]
+
+
+def a2(im, d, t):
+    half = DURS[1] * 0.45
+    a_bar(d, 300, prog(t, 0.2, half * 0.6) + prog(t, half + 0.2, half * 0.6))
+    a_rows(d, t, (1 if t > half * 0.7 else 0) + (1 if t > DURS[1] * 0.85 else 0), 0 if t < half else 1)
+    x0, x1 = 470, 1020
+    # paso 1: carpeta _radar
+    po = prog(t, 0.3, 0.5)
+    a_folder(d, x0 + 70, 460, 400, 260, (96, 165, 250), po)
+    ctext(d, 740, "_radar", font("Black", 64), (96, 165, 250), x0, x1)
+    # paso 2: creadores.json con filas borrosas
+    pj = prog(t, half, 0.35)
+    if pj > 0:
+        card(d, (x0, 850, x1, 1420), fill=mix((255, 255, 255), pj), outline=mix((210, 215, 225), pj), r=24)
+        d.text((x0 + 30, 875), "creadores.json", font=font("Black", 44), fill=mix((30, 40, 60), pj))
+        for i, c in enumerate(A_CUENTAS):
+            p = prog(t, half + 0.15 + i * 0.12, 0.2)
+            if p <= 0:
+                continue
+            y = 955 + i * 75
+            d.rounded_rectangle((x0 + 30, y, x0 + 90, y + 52), 12, fill=mix((245, 158, 11), p * pj))
+            d.rounded_rectangle((x0 + 110, y + 8, x0 + 110 + 150 + (i * 37) % 80, y + 44), 14, fill=mix((205, 210, 220), p * pj))
+            d.text((x1 - 190, y + 4), c, font=font("Bold", 34), fill=mix((120, 130, 150), p * pj))
+
+
+def a3(im, d, t):
+    half = DURS[2] * 0.6
+    a_bar(d, 300, 2 + prog(t, 0.2, half * 0.5) + prog(t, half + 0.1, 0.5))
+    a_rows(d, t, 2 + (1 if t > half * 0.6 else 0) + (1 if t > DURS[2] * 0.85 else 0), 2 if t < half else 3)
+    x0, x1 = 470, 1020
+    # paso 3: Mac + Chrome solo lectura
+    pm = prog(t, 0.2, 0.35)
+    card(d, (x0, 440, x1, 820), fill=mix(CARD, pm), outline=mix((34, 197, 94), pm), r=24, width=4)
+    d.rounded_rectangle((x0 + 40, 480, x0 + 240, 610), 12, fill=mix((200, 205, 215), pm))
+    d.rounded_rectangle((x0 + 52, 492, x0 + 228, 598), 8, fill=mix(BG, pm))
+    d.text((x0 + 85, 520), ">_", font=font("Black", 48), fill=mix(GREEN, pm))
+    d.rounded_rectangle((x0 + 20, 610, x0 + 260, 630), 8, fill=mix((170, 175, 190), pm))
+    ctext(d, 650, "Mac", font("Black", 46), mix(WHITE, pm), x0 + 20, x0 + 260)
+    pc = prog(t, 0.5, 0.35)
+    cx, cy = x0 + 410, 555
+    for k, c in enumerate([(239, 68, 68), (245, 181, 68), (34, 197, 94)] if pc > 0 else []):
+        d.pieslice((cx - 75, cy - 75, cx + 75, cy + 75), -90 + k * 120, 30 + k * 120, fill=mix(c, pc))
+    if pc > 0:
+        d.ellipse((cx - 34, cy - 34, cx + 34, cy + 34), fill=mix((255, 255, 255), pc))
+        d.ellipse((cx - 24, cy - 24, cx + 24, cy + 24), fill=mix((59, 130, 246), pc))
+    ctext(d, 650, "Chrome", font("Black", 46), mix(WHITE, pc), x0 + 300, x1 - 10)
+    pl = prog(t, 0.9, 0.3)
+    if pl > 0:
+        d.rounded_rectangle((x0 + 40, 720, x1 - 40, 800), 30, fill=mix(AMBER, pl))
+        d.rounded_rectangle((x0 + 70, 748, x0 + 115, 790), 8, fill=mix(BG, pl))
+        d.arc((x0 + 76, 726, x0 + 109, 762), 180, 360, fill=mix(BG, pl), width=7)
+        ctext(d, 730, "solo lectura", font("Black", 46), mix(BG, pl), x0 + 110, x1 - 40)
+    # paso 4: regla escrita
+    pr = prog(t, half, 0.35)
+    if pr > 0:
+        card(d, (x0, 860, x1, 1420), fill=mix((255, 255, 255), pr), outline=mix((205, 110, 70), pr), r=24, width=4)
+        d.text((x0 + 30, 885), "REGLA", font=font("Black", 48), fill=mix((205, 110, 70), pr))
+        rules = [("últimos 7 días", 0), ("≥ 3× lo normal", 1), ("≥ 20.000 vistas", 2)]
+        for txt, i in rules:
+            p = prog(t, half + 0.2 + i * 0.25, 0.25)
+            if p <= 0:
+                continue
+            y = 975 + i * 140
+            d.rounded_rectangle((x0 + 30, y, x1 - 30, y + 115), 18, fill=mix((255, 243, 214), p * pr))
+            d.text((x0 + 55, y + 28), txt, font=font("Black", 50), fill=mix((30, 40, 60), p * pr))
+
+
+def a4(im, d, t):
+    a_bar(d, 300, 4 + prog(t, DURS[3] * 0.25, 0.5))
+    a_rows(d, t, 4 + (1 if t > DURS[3] * 0.5 else 0), 4)
+    x0, x1 = 470, 1020
+    pc = prog(t, 0.2, 0.35)
+    card(d, (x0, 440, x1, 880), fill=mix((255, 255, 255), pc), outline=mix((210, 215, 225), pc), r=24)
+    d.rounded_rectangle((x0, 440, x1, 530), 24, fill=mix((167, 139, 250), pc))
+    d.rectangle((x0, 500, x1, 530), fill=mix((167, 139, 250), pc))
+    ctext(d, 455, "NOVIEMBRE", font("Black", 50), mix(WHITE, pc), x0, x1)
+    for k, (day, lab, at) in enumerate([("24", "lo armé", 0.3), ("26", "ajuste", 0.55)]):
+        p = prog(t, DURS[3] * at, 0.3)
+        y = 560 + k * 155
+        d.rounded_rectangle((x0 + 30, y, x0 + 170, y + 130), 20, fill=mix((240, 242, 247), pc), outline=mix((167, 139, 250) if p > 0.5 else (210, 215, 225), pc), width=4)
+        ctext(d, y + 25, day, font("Black", 70), mix((30, 40, 60), pc), x0 + 30, x0 + 170)
+        if p > 0:
+            d.text((x0 + 200, y + 35), lab, font=font("Black", 54), fill=mix((109, 80, 220), p))
+    pf = prog(t, DURS[3] * 0.6, 0.35)
+    if pf > 0:
+        card(d, (x0, 920, x1, 1420), fill=mix(CARD, pf), outline=mix(YEL, pf), r=24, width=4)
+        # embudo: muchos puntos arriba → pocos abajo
+        cx = (x0 + x1) // 2
+        d.polygon([(cx - 200, 960), (cx + 200, 960), (cx + 40, 1150), (cx - 40, 1150)], outline=mix(WHITE, pf), width=6)
+        d.rectangle((cx - 40, 1150, cx + 40, 1210), outline=mix(WHITE, pf), width=6)
+        for i in range(12):
+            d.ellipse((cx - 170 + (i % 6) * 64, 975 + (i // 6) * 50, cx - 146 + (i % 6) * 64, 999 + (i // 6) * 50), fill=mix(MUTED, pf))
+        d.ellipse((cx - 14, 1225, cx + 14, 1253), fill=mix(YEL, pf))
+        ctext(d, 1290, "solo los más virales", font("Black", 46), mix(YEL, pf), x0, x1)
+
+
+def a5(im, d, t):
+    a_bar(d, 300, 5)
+    ctext(d, 520, "COMENTÁ", font("Black", 120), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 660, "GUIA", font("Black", int(200 * pulse)), YEL)
+    ctext(d, 910, "y te mando 10 tareas más", font("Bold", 56), WHITE)
+    ctext(d, 985, "con su prompt, gratis", font("Medium", 48), MUTED)
+    by = 1110 + int(25 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
+
+
 PARTS = {
+    "agente": [a1, a2, a3, a4, a5],
     26: [p26s1, chat_scene("Le pasás las dos", "Decime qué cambió entre estas dos versiones del acuerdo.", "v1.pdf + v2.pdf"), p26s3, prompt_scene(P26_PROMPT), s5],
     25: [p25s1, chat_scene("Le pasás las respuestas", "Agrupame estas 60 respuestas de la encuesta por tema y decime qué es lo que más se repite.", "encuesta.xlsx"), p25s3, prompt_scene(P25_PROMPT), s5],
     24: [p24s1, chat_scene("Le pasás tus notas", "Me voy dos semanas de vacaciones. Con estas notas armame la nota de traspaso para quien me cubre.", "notas.txt"), p24s3, prompt_scene(P24_PROMPT), s5],
