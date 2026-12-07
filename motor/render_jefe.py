@@ -3151,7 +3151,127 @@ def a5(im, d, t):
     d.polygon([(cx - 60, by), (cx + 60, by), (cx, by + 80)], fill=YEL)
 
 
+# ---------- Short suelto "unvideo": un video -> 2 redes + 1 página (7/12) ----------
+M_TIMES = ["00:30", "02:30", "04:30"]
+M_COLS = [(96, 165, 250), (245, 181, 68), (34, 197, 94)]
+
+
+def m_video(d, cx, cy, w, h, a=1.0, n=None):
+    d.rounded_rectangle((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2), 22, fill=mix((40, 50, 70), a), outline=mix(YEL, a), width=5)
+    s = min(w, h) // 5
+    d.polygon([(cx - s // 2, cy - s), (cx - s // 2, cy + s), (cx + s, cy)], fill=mix(WHITE, a))
+    if n:
+        d.text((cx - w // 2 + 16, cy - h // 2 + 10), n, font=font("Black", 34), fill=mix(YEL, a))
+
+
+def m_check(d, cx, cy, rr, a=1.0, col=GREEN):
+    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=mix(col, a))
+    d.line((cx - rr * 0.45, cy + rr * 0.02, cx - rr * 0.1, cy + rr * 0.38), fill=mix(BG, a), width=max(4, rr // 4))
+    d.line((cx - rr * 0.1, cy + rr * 0.38, cx + rr * 0.5, cy - rr * 0.35), fill=mix(BG, a), width=max(4, rr // 4))
+
+
+def m1(im, d, t):
+    moon(d, 160, 360, 50)
+    ctext(d, 320, "ANOCHE", font("Black", 80), WHITE, 220, W)
+    for i, hh in enumerate(M_TIMES):
+        p = prog(t, DURS[0] * (0.12 + i * 0.12), 0.25)
+        x = 70 + i * 320
+        card(d, (x, 470, x + 300, 830), fill=CARD, outline=mix(M_COLS[i], p) if p > 0 else LINE, r=26, width=5 if p > 0 else 2)
+        ctext(d, 490, hh, font("Black", 78), YEL if p > 0 else (90, 100, 120), x, x + 300)
+        if p > 0:
+            m_video(d, x + 150, 690, 190, 190, p, None)
+    ctext(d, 880, "3 VIDEOS", font("Black", 130), WHITE)
+    pr = prog(t, DURS[0] * 0.55, 0.3)
+    if pr > 0:
+        labs = [("YouTube", (239, 68, 68)), ("TikTok", (45, 212, 191)), ("sitio", (205, 110, 70))]
+        for i, (lab, c) in enumerate(labs):
+            p = prog(t, DURS[0] * (0.55 + i * 0.1), 0.25)
+            if p <= 0:
+                continue
+            x = 70 + i * 320
+            d.rounded_rectangle((x, 1100, x + 300, 1210), 30, fill=mix(c, p))
+            ctext(d, 1118, lab, font("Black", 56), mix(BG, p), x, x + 300)
+    stamp(d, t)
+
+
+M_TXT = [("Título YouTube", (239, 68, 68), [520, 380]), ("Descripción", (205, 110, 70), [560, 500, 420, 300]),
+         ("Texto TikTok", (45, 212, 191), [480, 340])]
+
+
+def m2(im, d, t):
+    ctext(d, 300, "UNA SOLA VEZ", font("Black", 80), YEL)
+    pv = prog(t, 0.1, 0.35)
+    m_video(d, W // 2, 560, 380, 260, pv, "1 video")
+    for i, (lab, c, lens) in enumerate(M_TXT):
+        p = prog(t, DURS[1] * (0.35 + i * 0.13), 0.3)
+        if p <= 0:
+            continue
+        y = 790 + i * 225
+        card(d, (70, y, 1010, y + 200), fill=mix((255, 255, 255), p), outline=mix(c, p), r=24, width=5)
+        d.rounded_rectangle((95, y + 20, 95 + d.textlength(lab, font=font("Black", 44)) + 40, y + 82), 18, fill=mix(c, p))
+        d.text((115, y + 24), lab, font=font("Black", 44), fill=mix(BG, p))
+        for j, ln in enumerate(lens[:2] if len(lens) > 2 else lens):
+            d.rounded_rectangle((100, y + 105 + j * 42, 100 + int(ln * 1.4 * p), y + 127 + j * 42), 9, fill=mix((205, 210, 220), p))
+        ctext(d, y + 20, "texto propio", font("Bold", 34), mix((120, 130, 150), p), 640, 990)
+    # flechas del video a las tarjetas
+    pa = prog(t, DURS[1] * 0.3, 0.3)
+    if pa > 0:
+        cx = W // 2
+        d.polygon([(cx - 40, 712), (cx + 40, 712), (cx, 770)], fill=mix(YEL, pa))
+
+
+def m3(im, d, t):
+    ctext(d, 300, "PROGRAMADO", font("Black", 86), WHITE)
+    cols = [("YouTube", (239, 68, 68), 70), ("TikTok", (45, 212, 191), 560)]
+    for ci, (lab, c, x) in enumerate(cols):
+        card(d, (x, 430, x + 450, 1420), fill=CARD, outline=c, r=28, width=5)
+        d.rounded_rectangle((x + 30, 460, x + 420, 560), 26, fill=c)
+        ctext(d, 472, lab, font("Black", 62), BG, x + 30, x + 420)
+        for i, hh in enumerate(M_TIMES):
+            y = 620 + i * 260
+            p = prog(t, DURS[2] * (0.15 + i * 0.18 + ci * 0.06), 0.25)
+            card(d, (x + 30, y, x + 420, y + 220), fill=(30, 46, 72), outline=LINE, r=22)
+            d.text((x + 50, y + 66), hh, font=font("Black", 70), fill=WHITE if p > 0 else (90, 100, 120))
+            if p > 0:
+                m_check(d, x + 362, y + 110, 40, p)
+
+
+M_SITE = [(37, "Nota de traspaso"), (38, "Resumir una encuesta"), (39, "Comparar versiones"),
+          (40, "Empleado digital"), (41, "Mails de cobro"), (42, "Reponer stock")]
+
+
+def m4(im, d, t):
+    browser(d, 300, 1440, "javierravel.github.io/tareas-ia")
+    d.text((100, 420), "Tareas con IA", font=font("Black", 64), fill=(30, 40, 60))
+    for i, (n, txt) in enumerate(M_SITE):
+        col, row = i % 2, i // 2
+        x, y = 100 + col * 450, 530 + row * 200
+        if n >= 40:
+            p = prog(t, DURS[3] * (0.1 + (n - 40) * 0.14), 0.3)
+            if p <= 0:
+                d.rounded_rectangle((x, y, x + 420, y + 170), 16, outline=(215, 220, 230), width=3)
+                continue
+        else:
+            p = 1.0
+        new = n >= 40
+        d.rounded_rectangle((x, y, x + 420, y + 170), 16, fill=mix((255, 255, 255), p), outline=mix((205, 110, 70) if new else (215, 220, 230), p), width=5 if new else 2)
+        d.text((x + 20, y + 14), f"#{n}", font=font("Black", 44), fill=mix((205, 110, 70), p))
+        d.text((x + 20, y + 72), txt, font=font("Bold", 32), fill=mix((40, 50, 70), p))
+        if new:
+            d.rounded_rectangle((x + 20, y + 118, x + 175, y + 158), 14, fill=mix((40, 50, 70), p))
+            d.polygon([(x + 38, y + 126), (x + 38, y + 150), (x + 58, y + 138)], fill=mix(WHITE, p))
+            d.text((x + 68, y + 120), "video", font=font("Bold", 28), fill=mix(WHITE, p))
+    nshown = 39 + sum(1 for k in range(3) if t > DURS[3] * (0.1 + k * 0.14))
+    pc = prog(t, DURS[3] * 0.55, 0.3)
+    if pc > 0:
+        s = 1 + 0.15 * (1 - pc)
+        d.rounded_rectangle((150, 1170, 930, 1400), 40, fill=mix((205, 110, 70), pc))
+        ctext(d, 1180, f"{nshown}", font("Black", int(120 * s)), mix(WHITE, pc), 150, 930)
+        ctext(d, 1320, "páginas", font("Bold", 52), mix(WHITE, pc), 150, 930)
+
+
 PARTS = {
+    "unvideo": [m1, m2, m3, m4, w5],
     28: [p28s1, chat_scene("Le pasás la planilla", "Decime qué productos tengo que reponer para el pedido del viernes.", "stock.xlsx"), p28s3, p28s4, s5],
     27: [p27s1, chat_scene("Le pasás la planilla", "Escribile un mail de cobro a cada cliente de esta planilla.", "vencidas.xlsx"), p27s3, p27s4, s5],
     "agente": [a1, a2, a3, a4, a5],
