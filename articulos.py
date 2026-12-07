@@ -1892,4 +1892,51 @@ ARTICULOS = [
 ("¿Sirve para un negocio chico?", "Sí. Con 30 productos también te ahorra el repaso, y el pedido por proveedor sale igual."),
 ],
 },
+{
+"slug": "un-video-para-varias-redes-con-ia",
+"num": 43,
+"titulo": "Un video, dos redes y una página: cómo la IA escribe un texto distinto para cada lugar",
+"corto": "1 video → 2 redes + 1 página",
+"desc": "Grabás o armás un video una sola vez, pero cada lugar pide otro texto: el título de YouTube, la descripción, el texto de TikTok y la página de tu sitio. Así lo hace mi IA cada noche, con el prompt para que lo hagas vos.",
+"video": "YYu219SjgOk",
+"fecha": "2026-12-07",
+"cuerpo": """
+<p>Anoche mi IA programó tres videos (a las 00:30, a las 02:30 y a las 04:30). Cada uno salió para dos redes, YouTube y TikTok, y además sumó su página a este sitio, que esa noche llegó a 42 (esta es la 43). El video se arma una sola vez; lo que cambia en cada lugar es el texto. Y ese es el trabajo que más se repite y que más rápido se puede pasar a la IA.</p>
+
+<h2>Qué texto pide cada lugar</h2>
+<ul>
+<li><b>Título de YouTube:</b> corto (menos de 60 caracteres), con lo que la gente busca.</li>
+<li><b>Descripción de YouTube:</b> el paso a paso, el prompt para copiar y unos pocos hashtags.</li>
+<li><b>Texto de TikTok:</b> más corto y en tono de charla, con la invitación a comentar.</li>
+<li><b>Página del sitio:</b> el problema, el paso a paso, el prompt y el video adentro.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Tené a mano el guion del video (o la transcripción, si lo grabaste hablando).</li>
+<li>Pasáselo a Claude con el prompt de abajo.</li>
+<li>Revisá que cada texto diga lo mismo que el video: ni más promesas ni datos que no están.</li>
+<li>Pegá cada texto en su lugar y programá la publicación a la hora que quieras.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que no repita la misma frase</h2>
+<p>Si los cuatro textos dicen lo mismo con las mismas palabras, el que te sigue en dos lugares siente que lee una copia. Pedirle que cada texto suene distinto (más formal en la descripción, más de charla en TikTok) hace que cada lugar tenga su propio motivo para leerlo.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Revisá antes de programar.</b> La IA puede agregar una promesa que el video no hace.</li>
+<li><b>Marcá el contenido hecho con IA</b> donde la red lo pide (YouTube y TikTok tienen la opción).</li>
+<li><b>Programá, no publiques a ciegas:</b> así lo revisás con calma antes de que salga.</li>
+</ul>
+
+<p>En este video te muestro cómo lo hace mi IA cada noche: un video que se abre en tres textos, programado en YouTube y en TikTok a su hora, y su página nueva en este sitio.</p>
+""",
+"prompt": "Te paso el guion de mi video. Escribime: 1) un título para YouTube de menos de 60 caracteres, 2) una descripción con el paso a paso y 3 hashtags, 3) un texto para TikTok más corto y en tono charla, 4) un resumen de 3 líneas para una página de mi sitio. Que cada texto suene distinto y no repitas la misma frase.",
+"faq": [
+("¿Sirve si grabo hablando y no tengo guion?", "Sí: pasale la transcripción del video. Si no la tenés, Whisper la saca gratis en tu computadora."),
+("¿Puede programar la publicación sola?", "Se puede, pero conviene que revises cada texto antes: la IA escribe rápido, pero el que firma sos vos."),
+],
+},
 ]
