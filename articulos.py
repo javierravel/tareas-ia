@@ -1940,3 +1940,55 @@ ARTICULOS = [
 ],
 },
 ]
+
+ARTICULOS.append({
+"slug": "horas-extra-desde-fichadas-con-ia",
+"num": 44,
+"titulo": "Cómo sacar las horas extra de las fichadas con IA (9 personas, un mes, sin inventar días)",
+"corto": "Fichadas del mes → horas extra",
+"desc": "Tenés un mes de fichadas de 9 personas y mañana hay que pasar las horas extra: pasale la planilla a la IA y te da el total de cada persona con los días exactos. El truco: que marque los días sin fichar en vez de completarlos.",
+"video": "K5x78KGNNGE",
+"fecha": "2026-12-07",
+"cuerpo": """
+<p>Fin de mes: la planilla de fichadas tiene una fila por persona y por día, con la hora de entrada y la de salida, y mañana hay que pasar las horas extra. Hacer la cuenta día por día para 9 personas es una tarde de calculadora, y es fácil equivocarse en una resta. Con la IA tenés en un minuto quién hizo horas extra, cuántas y en qué días, y tu trabajo pasa a ser revisar.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>La lista de personas que hicieron horas extra, con el total de cada una.</li>
+<li>Los días exactos en que las hizo, para poder controlarlos.</li>
+<li>Aparte, los días sin fichar (falta la entrada o la salida), para revisarlos con cada persona.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá las fichadas del mes a una planilla con estas columnas: nombre, día, hora de entrada, hora de salida.</li>
+<li>Fijate cuántas horas tiene la jornada (y si el almuerzo se descuenta): eso va en el prompt.</li>
+<li>Pasale la planilla a Claude con el prompt de abajo.</li>
+<li>Revisá primero la lista de días sin fichar y completala con cada persona.</li>
+<li>Controlá dos o tres cuentas a mano: un día con extra y uno sin extra.</li>
+<li>Recién ahí pasá los totales a sueldos.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que no complete nada</h2>
+<p>Si un día falta la salida, la IA puede suponer un horario "normal" para que la cuenta cierre, y ese número inventado termina en un recibo de sueldo. Pidiéndole que ponga esos días aparte como "sin fichar", la cuenta queda solo con datos reales y vos sabés exactamente qué preguntar.</p>
+
+<h2>Por qué pedirle los días y no solo el total</h2>
+<p>Un total de 14 horas no se puede controlar; "6 días: 3, 4, 10, 11, 17 y 24" sí. Con los días a la vista, cualquiera puede revisar un día puntual contra la planilla, y si alguien pregunta por su cuenta, la respuesta está ahí.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Las reglas son de tu empresa.</b> Desde cuándo cuenta la hora extra, si se redondea o si el sábado vale distinto: decíselo en el prompt.</li>
+<li><b>Revisá antes de pagar.</b> La IA ayuda con la cuenta, pero la responsabilidad de lo que se liquida es tuya.</li>
+<li><b>Datos personales.</b> Son horarios de personas: usá la IA que tu empresa permite para datos internos.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: un mes de fichadas de 9 personas, las 5 con horas extra con su total y sus días, y el truco de marcar los días sin fichar.</p>
+""",
+"prompt": "Te paso las fichadas del mes: entrada y salida de cada persona, día por día. La jornada es de [HORAS] horas. Decime quién hizo horas extra: el total de cada persona y en qué días. No completes nada: si un día falta la entrada o la salida, ponelo aparte como \"sin fichar\" para revisarlo.",
+"faq": [
+["¿Y si el almuerzo no se ficha?", "Decíselo en el prompt: \"descontá 1 hora de almuerzo por día\". Así la cuenta usa la misma regla que tu empresa."],
+["¿Sirve si cada uno tiene otro horario?", "Sí. Agregá una columna con la jornada de cada persona y pedile que la use en vez de [HORAS]."],
+],
+})
