@@ -2738,6 +2738,81 @@ P28_PROMPT = ("Con esta planilla de stock y lo que vendí las últimas 4 semanas
               "pedir para 30 días. Después armá un pedido por proveedor. Si falta un dato, poné [FALTA].")
 
 
+# ---------- Parte 29: un mes de fichadas de 9 personas -> horas extra ----------
+P29_ROWS = [("Ana", "lun 3", "08:02", "19:15"), ("Bruno", "lun 3", "08:30", "17:31"),
+            ("Carla", "mar 4", "07:55", "18:40"), ("Diego", "mar 4", "09:10", None),
+            ("Elena", "mié 5", "08:00", "18:05"), ("Fede", "mié 5", "08:45", "17:50")]
+P29_EXTRA = [("Ana", 14, "6 días: 3, 4, 10, 11, 17, 24"), ("Bruno", 11, "5 días: 3, 9, 16, 23, 30"),
+             ("Carla", 8, "4 días: 4, 12, 18, 26"), ("Diego", 6, "3 días: 2, 10, 19"),
+             ("Elena", 3, "2 días: 5, 25")]
+
+
+def p29s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(9, 1 + t * 3))
+    d.text((100, 350), "Fichadas · el mes", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((700, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, f"{n} personas", font("Black", 42), WHITE, 700, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    hdr = [("Nombre", 95), ("Día", 390), ("Entra", 600), ("Sale", 820)]
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    for txt, x in hdr:
+        d.text((x, 478), txt, font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (nom, dia, ent, sal) in enumerate(P29_ROWS):
+        p = prog(t, 0.12 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 104
+        if i:
+            d.line((80, yy - 10, 1000, yy - 10), fill=mix((230, 232, 238), p), width=2)
+        c = mix((30, 40, 60), p)
+        d.text((95, yy + 14), nom, font=font("Medium", 36), fill=c)
+        d.text((390, yy + 14), dia, font=font("Medium", 36), fill=c)
+        d.text((600, yy + 14), ent, font=font("Bold", 36), fill=c)
+        if sal:
+            d.text((820, yy + 14), sal, font=font("Bold", 36), fill=c)
+        else:
+            d.text((820, yy + 14), "— ?", font=font("Black", 36), fill=mix(RED, p))
+    p = prog(t, DURS[0] * 0.62, 0.25)
+    if p > 0:
+        d.rounded_rectangle((120, 1250, 960, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "Horas extra: mañana", font("Black", 56), mix(WHITE, p), 120, 960)
+    stamp(d, t)
+
+
+def p29s3(im, d, t):
+    d.text((90, 320), "5 con horas extra", font=font("Black", 60), fill=WHITE)
+    for i, (nom, hs, dias) in enumerate(P29_EXTRA):
+        p = prog(t, 0.15 + i * DURS[2] * 0.12, 0.25)
+        if p <= 0:
+            continue
+        yy = 425 + i * 160
+        card(d, (50, yy, 1030, yy + 140), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=20)
+        d.text((80, yy + 18), nom, font=font("ExtraBold", 44), fill=mix((30, 40, 60), p))
+        d.text((80, yy + 80), dias, font=font("Medium", 30), fill=mix((90, 100, 120), p))
+        chip = f"+{hs} h"
+        w = d.textlength(chip, font=font("Black", 44)) + 50
+        d.rounded_rectangle((1000 - w, yy + 38, 1000, yy + 102), 28, fill=mix((37, 99, 235), p))
+        d.text((1000 - w + 25, yy + 43), chip, font=font("Black", 44), fill=mix(WHITE, p))
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1270, 960, 1380), 30, fill=mix(GREEN, p))
+        ctext(d, 1288, "Total: 42 h · día por día", font("Black", 46), mix(BG, p), 120, 960)
+
+
+def p29s4(im, d, t):
+    prompt_scene(P29_PROMPT)(im, d, t)
+    p = prog(t, DURS[3] * 0.62, 0.2)
+    if p > 0:
+        d.rounded_rectangle((170, 1400, 910, 1475), 30, fill=mix(RED, p))
+        ctext(d, 1412, "4 días sin fichar → revisar", font("Black", 42), mix(WHITE, p), 170, 910)
+
+
+P29_PROMPT = ("Te paso las fichadas del mes: entrada y salida de cada persona, día por día. La jornada es de "
+              "[HORAS] horas. Decime quién hizo horas extra: el total de cada persona y en qué días. No completes "
+              "nada: si un día falta la entrada o la salida, ponelo aparte como \"sin fichar\" para revisarlo.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -3272,6 +3347,7 @@ def m4(im, d, t):
 
 PARTS = {
     "unvideo": [m1, m2, m3, m4, w5],
+    29: [p29s1, chat_scene("Le pasás la planilla", "Sacame las horas extra de cada uno con estas fichadas del mes.", "fichadas.xlsx"), p29s3, p29s4, s5],
     28: [p28s1, chat_scene("Le pasás la planilla", "Decime qué productos tengo que reponer para el pedido del viernes.", "stock.xlsx"), p28s3, p28s4, s5],
     27: [p27s1, chat_scene("Le pasás la planilla", "Escribile un mail de cobro a cada cliente de esta planilla.", "vencidas.xlsx"), p27s3, p27s4, s5],
     "agente": [a1, a2, a3, a4, a5],
