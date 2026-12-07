@@ -2813,6 +2813,74 @@ P29_PROMPT = ("Te paso las fichadas del mes: entrada y salida de cada persona, d
               "nada: si un día falta la entrada o la salida, ponelo aparte como \"sin fichar\" para revisarlo.")
 
 
+# ---------- Parte 30: manual de 40 páginas -> las 10 preguntas del nuevo ----------
+P30_TOC = [("1. Horarios y fichada", 4), ("2. Vestimenta", 6), ("3. Sueldo y recibos", 9),
+           ("4. Vacaciones y licencias", 12), ("5. Trabajo desde casa", 15), ("6. Sistemas y accesos", 21),
+           ("7. Gastos y reintegros", 27)]
+P30_Q = [("¿A qué hora entro?", 4), ("¿Hay ropa obligatoria?", 6), ("¿Cuándo cobro?", 9),
+         ("¿Cómo pido vacaciones?", 12), ("¿Y si me enfermo?", 13), ("¿Puedo trabajar desde casa?", 15),
+         ("¿Cómo entro al sistema?", 21), ("¿A quién pido una compu?", 22), ("¿Cómo cargo un gasto?", 27),
+         ("¿Quién es mi referente?", 3)]
+
+
+def p30s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(40, 2 + t * 14))
+    d.text((100, 350), "Manual del empleado", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((700, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, f"{n} páginas", font("Black", 42), WHITE, 700, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    d.text((95, 478), "Índice", font=font("ExtraBold", 36), fill=(40, 50, 70))
+    d.text((870, 478), "pág.", font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (cap, pg) in enumerate(P30_TOC):
+        p = prog(t, 0.12 + i * 0.2, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 90
+        c = mix((30, 40, 60), p)
+        d.text((95, yy + 10), cap, font=font("Medium", 38), fill=c)
+        d.text((890, yy + 10), str(pg), font=font("Bold", 38), fill=c)
+    p = prog(t, DURS[0] * 0.6, 0.25)
+    if p > 0:
+        d.rounded_rectangle((120, 1250, 960, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "Entra el lunes · no lo lee", font("Black", 52), mix(WHITE, p), 120, 960)
+    stamp(d, t)
+
+
+def p30s3(im, d, t):
+    d.text((90, 320), "10 preguntas del nuevo", font=font("Black", 58), fill=WHITE)
+    for i, (q, pg) in enumerate(P30_Q):
+        p = prog(t, 0.1 + i * DURS[2] * 0.06, 0.2)
+        if p <= 0:
+            continue
+        yy = 415 + i * 86
+        card(d, (50, yy, 1030, yy + 74), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=16)
+        d.text((80, yy + 14), q, font=font("Bold", 38), fill=mix((30, 40, 60), p))
+        chip = f"pág. {pg}"
+        f = font("Black", 34)
+        w = d.textlength(chip, font=f) + 40
+        d.rounded_rectangle((1010 - w, yy + 12, 1010, yy + 62), 24, fill=mix((37, 99, 235), p))
+        d.text((1010 - w + 20, yy + 16), chip, font=f, fill=mix(WHITE, p))
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1290, 960, 1390), 30, fill=mix(GREEN, p))
+        ctext(d, 1305, "Respuesta corta + su página", font("Black", 46), mix(BG, p), 120, 960)
+
+
+def p30s4(im, d, t):
+    prompt_scene(P30_PROMPT)(im, d, t)
+    p = prog(t, DURS[3] * 0.62, 0.2)
+    if p > 0:
+        d.rounded_rectangle((110, 1400, 970, 1475), 30, fill=mix(RED, p))
+        ctext(d, 1412, "+3 que el manual no responde", font("Black", 42), mix(WHITE, p), 110, 970)
+
+
+P30_PROMPT = ("Te paso el manual del empleado. Armame las 10 preguntas que más hace alguien nuevo la primera "
+              "semana, cada una con una respuesta de 2 renglones y la página donde lo dice. Usá solo lo que dice "
+              "el manual. Las preguntas típicas que el manual no responde, ponelas aparte.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -3347,6 +3415,7 @@ def m4(im, d, t):
 
 PARTS = {
     "unvideo": [m1, m2, m3, m4, w5],
+    30: [p30s1, chat_scene("Le pasás el manual", "Armame las preguntas que siempre hace alguien nuevo, con la respuesta del manual.", "manual.pdf"), p30s3, p30s4, s5],
     29: [p29s1, chat_scene("Le pasás la planilla", "Sacame las horas extra de cada uno con estas fichadas del mes.", "fichadas.xlsx"), p29s3, p29s4, s5],
     28: [p28s1, chat_scene("Le pasás la planilla", "Decime qué productos tengo que reponer para el pedido del viernes.", "stock.xlsx"), p28s3, p28s4, s5],
     27: [p27s1, chat_scene("Le pasás la planilla", "Escribile un mail de cobro a cada cliente de esta planilla.", "vencidas.xlsx"), p27s3, p27s4, s5],
