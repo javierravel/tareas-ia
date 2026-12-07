@@ -1992,3 +1992,55 @@ ARTICULOS.append({
 ["¿Sirve si cada uno tiene otro horario?", "Sí. Agregá una columna con la jornada de cada persona y pedile que la use en vez de [HORAS]."],
 ],
 })
+
+ARTICULOS.append({
+"slug": "preguntas-del-empleado-nuevo-con-ia",
+"num": 45,
+"titulo": "Cómo sacar las 10 preguntas del empleado nuevo de un manual de 40 páginas con IA (con la página de cada respuesta)",
+"corto": "Manual → 10 preguntas del nuevo",
+"desc": "Tenés un manual de 40 páginas y el lunes entra alguien que no lo va a leer: pasale el manual a la IA y te arma las 10 preguntas que siempre hace el nuevo, con una respuesta corta y la página donde lo dice. El truco: que aparte lo que el manual no responde.",
+"video": "YZtr54vnOzE",
+"fecha": "2026-12-08",
+"cuerpo": """
+<p>El lunes entra alguien nuevo. Hay un manual del empleado de 40 páginas que explica horarios, vacaciones, sueldo, sistemas y gastos, pero nadie lo lee entero el primer día: lo que pasa es que la persona te pregunta lo mismo diez veces en la semana. Con la IA convertís el manual en una hoja de preguntas y respuestas, cada una con la página donde está, y el nuevo encuentra solo lo que necesita.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Las 10 preguntas que más hace alguien nuevo la primera semana.</li>
+<li>Una respuesta de 2 renglones para cada una, sacada del manual.</li>
+<li>La página del manual donde está cada respuesta, para ir a leer el detalle.</li>
+<li>Aparte, las preguntas típicas que el manual no responde, para contestarlas vos.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Conseguí el manual en PDF (o en Word) en su última versión.</li>
+<li>Pasale el archivo a Claude con el prompt de abajo.</li>
+<li>Revisá las respuestas contra las páginas que te marca: abrí dos o tres y fijate que diga lo mismo.</li>
+<li>Contestá vos las preguntas que el manual no responde (o pedile la respuesta a quien corresponda).</li>
+<li>Juntá todo en una hoja y dásela al nuevo el primer día, junto con el manual.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle la página</h2>
+<p>Una respuesta de 2 renglones sirve para el día a día, pero a veces hace falta el detalle: con la página al lado, el nuevo va directo a leer esa parte, y vos podés controlar en segundos que la IA no haya resumido mal.</p>
+
+<h2>Por qué pedirle lo que el manual no responde</h2>
+<p>Si le pedís 10 respuestas, la IA puede completar con algo que "suena lógico" aunque el manual no lo diga. Pidiéndole que use solo el manual y que ponga aparte las preguntas sin respuesta, te quedás con dos listas claras: lo que ya está escrito y lo que falta escribir. Esa segunda lista también sirve para mejorar el manual.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>El manual tiene que estar al día.</b> Si cambió una regla y el manual no, la respuesta va a estar vieja: revisala antes de entregarla.</li>
+<li><b>Datos internos.</b> Usá la IA que tu empresa permite para documentos internos.</li>
+<li><b>No reemplaza la bienvenida.</b> La hoja ayuda, pero las dudas del primer día se contestan mejor en persona.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: un manual de 40 páginas, las 10 preguntas del nuevo con su respuesta y su página, y el truco de apartar lo que el manual no responde.</p>
+""",
+"prompt": "Te paso el manual del empleado. Armame las 10 preguntas que más hace alguien nuevo la primera semana, cada una con una respuesta de 2 renglones y la página donde lo dice. Usá solo lo que dice el manual. Las preguntas típicas que el manual no responde, ponelas aparte como \"el manual no lo dice\".",
+"faq": [
+["¿Sirve con un manual escaneado?", "Sí, si el texto se puede leer. Si la IA no encuentra la página de una respuesta, pedile que te lo diga en vez de adivinar."],
+["¿Y si el manual es más largo?", "Funciona igual. Podés pedirle más preguntas o separarlas por tema (horarios, sueldo, sistemas)."],
+],
+})
