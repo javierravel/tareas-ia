@@ -2044,3 +2044,52 @@ ARTICULOS.append({
 ["¿Y si el manual es más largo?", "Funciona igual. Podés pedirle más preguntas o separarlas por tema (horarios, sueldo, sistemas)."],
 ],
 })
+
+ARTICULOS.append({
+"slug": "filtrar-con-una-regla-de-numeros-con-ia",
+"num": 46,
+"titulo": "Cómo hacer que la IA descarte lo que no sirve con una regla con números (y no invente)",
+"corto": "Regla con números → la IA descarta",
+"desc": "Mi IA miró 31 reels de madrugada y los descartó a todos: no porque fueran malos, sino porque le escribí una regla con números. Así se arma un filtro que la IA aplica antes de analizar, con el prompt para copiar.",
+"video": "VPFotrGBxEs",
+"fecha": "2026-12-08",
+"cuerpo": """
+<p>Ayer a las 3:47 de la madrugada, la tarea de IA que me busca videos para analizar miró 31 reels y los descartó a todos. El mejor tenía 4.577 me gusta, y mi regla pedía 20.000 me gusta o 5.000 envíos: no llegó, así que no lo analizó. En TikTok, con otra regla (3 veces lo normal del creador y 20.000 vistas), pasaron 4, y uno lo bajó y lo pasó a texto. Esa noche no hubo nada que valiera la pena, y la IA lo dijo en una línea en vez de inventar un análisis.</p>
+
+<h2>Por qué una regla con números</h2>
+<p>Si le pedís a la IA "buscame lo mejor", siempre te va a dar algo: lo mejor de una lista mala sigue siendo malo. Con una regla con números (un mínimo de me gusta, de ventas, de días de atraso, de monto) la IA primero filtra y recién después analiza, y te dice cuántos pasaron y cuántos quedaron afuera. El "hoy no pasó ninguno" también es una respuesta útil.</p>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Juntá la lista con sus números: videos con vistas, mails con fecha, productos con ventas, facturas con monto.</li>
+<li>Escribí la regla con números concretos (por ejemplo: "más de 20.000 me gusta o más de 5.000 envíos").</li>
+<li>Pasale la lista a Claude con el prompt de abajo.</li>
+<li>Mirá el conteo: cuántos pasaron, cuántos descartó y por qué.</li>
+<li>Si nunca pasa nada (o pasa todo), ajustá el número de la regla, no el pedido.</li>
+</ol>
+
+{prompt}
+
+<h2>Qué tareas se pueden filtrar así</h2>
+<ul>
+<li><b>Contenido:</b> qué videos de la semana merecen que los analices.</li>
+<li><b>Mails:</b> cuáles tienen más de 3 días sin respuesta y son de clientes.</li>
+<li><b>Stock:</b> qué productos tienen menos de 7 días de stock.</li>
+<li><b>Cobranzas:</b> qué facturas pasan de 30 días de atraso.</li>
+</ul>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Los números tienen que estar en la lista.</b> Si falta un dato, pedile que lo marque como "falta" en vez de estimarlo.</li>
+<li><b>Revisá el conteo de vez en cuando.</b> Abrí dos o tres descartados y fijate que la regla se haya aplicado bien.</li>
+<li><b>La regla la decidís vos.</b> La IA la aplica; si el resultado no te sirve, cambiá el número.</li>
+</ul>
+
+<p>En este video te muestro lo que pasó esa madrugada: 31 reels mirados, la regla con números, el mejor que no llegó y los 4 de TikTok que sí pasaron.</p>
+""",
+"prompt": "Te voy a pasar una lista de [videos / mails / productos] con sus números. Antes de analizar nada, aplicá esta regla: [regla con números, por ejemplo: más de 20.000 me gusta]. Decime cuántos pasaron, cuántos descartaste y por qué, y analizá solo los que pasaron. Si no pasa ninguno, decímelo en una línea y no inventes.",
+"faq": [
+["¿Y si no sé qué número poner?", "Pedile primero que te muestre el promedio y el máximo de la lista. Con eso elegís un número que deje pasar solo lo que se destaca."],
+["¿Puede correr sola todos los días?", "Sí, como tarea programada. Conviene que te deje el conteo por escrito, así sabés que miró aunque no haya pasado nada."],
+],
+})
