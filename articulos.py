@@ -2093,3 +2093,55 @@ ARTICULOS.append({
 ["¿Puede correr sola todos los días?", "Sí, como tarea programada. Conviene que te deje el conteo por escrito, así sabés que miró aunque no haya pasado nada."],
 ],
 })
+
+ARTICULOS.append({
+"slug": "renovar-computadoras-desde-inventario-con-ia",
+"num": 47,
+"titulo": "Cómo decidir qué computadoras renovar primero desde el inventario con IA (y que no adivine)",
+"corto": "Inventario de PCs → cuáles renovar",
+"desc": "Tenés 60 computadoras y te piden cuáles renovar primero para el presupuesto: pasale el inventario a la IA y te las ordena de la más urgente a la menos urgente, con su año, sus fallas y por qué va cada una. El truco: que no adivine y marque las que tienen datos faltantes.",
+"video": "6Jy2ynXYXiA",
+"fecha": "2026-12-09",
+"cuerpo": """
+<p>Llega el momento del presupuesto y te preguntan: "¿cuáles computadoras hay que cambiar este año?". Tenés un inventario de 60 equipos con el año de compra, la memoria, el disco y las fallas que tuvieron, pero ordenarlo a mano lleva una tarde. Con la IA lo convertís en una lista por urgencia, cada equipo con una línea que explica por qué va en ese lugar, y lo podés presentar tal cual.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Las computadoras ordenadas de la más urgente a la menos urgente para renovar.</li>
+<li>Para cada una: año, memoria, disco y cuántas fallas tuvo.</li>
+<li>Una línea de por qué va primero (por ejemplo: "2015, 4 GB y disco HDD, 3 fallas en el año").</li>
+<li>Aparte, los equipos con datos faltantes, marcados "revisar" en vez de adivinados.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá el inventario a Excel o CSV con una fila por equipo: nombre, sector, año de compra, memoria, tipo de disco y fallas del último año (si llevás tickets, contalos por equipo).</li>
+<li>Pasale el archivo a Claude con el prompt de abajo.</li>
+<li>Mirá los primeros de la lista: fijate que el orden tenga sentido para tu oficina (un equipo viejo en un puesto que casi no se usa puede esperar).</li>
+<li>Completá los datos de los equipos marcados "revisar" y volvé a pedir el orden.</li>
+<li>Pedile una tabla final con los que entran en el presupuesto de este año.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle el "por qué" de cada una</h2>
+<p>Una lista ordenada sola no convence a nadie en la reunión de presupuesto. Con una línea de motivo al lado de cada equipo, el que decide entiende por qué ese va primero, y vos podés controlar rápido que la IA haya usado los datos correctos.</p>
+
+<h2>Por qué decirle que no adivine</h2>
+<p>En casi todos los inventarios hay equipos sin año de compra o sin el dato del disco. Si no se lo aclarás, la IA puede completarlo con algo que "suena lógico" y ponerlo en un lugar equivocado. Pidiéndole que los marque "revisar" y no los ordene, te quedás con dos listas claras: lo que ya se puede decidir y lo que falta averiguar.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>El inventario tiene que estar al día.</b> Si un equipo ya se cambió o se le agregó memoria, corregilo antes de pedir el orden.</li>
+<li><b>Datos internos.</b> Usá la IA que tu organización permite para documentos internos, y no incluyas usuarios ni contraseñas en la planilla.</li>
+<li><b>La decisión es tuya.</b> La IA ordena por los datos; vos sabés qué puesto es crítico y cuál puede esperar.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: un inventario de 60 computadoras, las 8 para cambiar ya con su año y sus fallas, y el truco de marcar las que tienen datos faltantes.</p>
+""",
+"prompt": "Te paso el inventario de las computadoras: año de compra, memoria, disco y fallas del último año. Ordenalas de la más urgente a la menos urgente para renovar, con una línea de por qué va cada una. No adivines: si falta el año u otro dato, marcala como \"revisar\" y no la ordenes.",
+"faq": [
+["¿Y si no tengo las fallas por equipo?", "Funciona igual con año, memoria y disco. Si llevás tickets de soporte, pedile primero que los cuente por equipo y después que ordene."],
+["¿Sirve para impresoras o notebooks?", "Sí. Cambiá las columnas por las que importan en cada caso (por ejemplo, batería en las notebooks) y pedile el mismo orden con su motivo."],
+],
+})
