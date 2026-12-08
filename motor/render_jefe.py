@@ -2965,6 +2965,80 @@ P31_PROMPT = ("Te paso el inventario de las computadoras: año de compra, memori
               "No adivines: si falta el año u otro dato, marcala \"revisar\" y no la ordenes.")
 
 
+# ---------- Parte 32: 120 tickets de soporte -> los 5 problemas que más se repiten ----------
+P32_ROWS = [("#1043", "La impresora no imprime", "lun"), ("#1044", "Me bloqueó la contraseña", "lun"),
+            ("#1047", "Se corta el wifi en la sala", "mar"), ("#1051", "La impresora de nuevo…", "mar"),
+            ("#1058", "El proyector no da imagen", "mié"), ("#1062", "Outlook no sincroniza", "jue")]
+P32_TOP = [("Impresora no imprime", "Cola trabada · driver viejo", 31), ("Contraseña bloqueada", "Vence cada 30 días sin aviso", 24),
+           ("Wifi que se corta", "Un solo punto de acceso", 18), ("Outlook no sincroniza", "Perfil dañado tras update", 12),
+           ("Proyector sin imagen", "Cable HDMI suelto en el atril", 9)]
+
+
+def p32s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(120, 6 + t * 40))
+    d.text((100, 350), "Soporte · el mes", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((640, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, f"{n} tickets", font("Black", 42), WHITE, 640, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    hdr = [("N.º", 95), ("Pedido", 270), ("Día", 900)]
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    for txt, x in hdr:
+        d.text((x, 478), txt, font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (num, txt, dia) in enumerate(P32_ROWS):
+        p = prog(t, 0.12 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 104
+        if i:
+            d.line((80, yy - 10, 1000, yy - 10), fill=mix((230, 232, 238), p), width=2)
+        c = mix((30, 40, 60), p)
+        d.text((95, yy + 14), num, font=font("Bold", 34), fill=mix((90, 100, 120), p))
+        d.text((270, yy + 14), txt, font=font("Medium", 36), fill=c)
+        d.text((900, yy + 14), dia, font=font("Medium", 34), fill=c)
+    p = prog(t, DURS[0] * 0.6, 0.25)
+    if p > 0:
+        d.rounded_rectangle((120, 1250, 960, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "¿Qué se repite más?", font("Black", 54), mix(WHITE, p), 120, 960)
+    stamp(d, t)
+
+
+def p32s3(im, d, t):
+    d.text((90, 320), "Los 5 que más se repiten", font=font("Black", 56), fill=WHITE)
+    for i, (prob, sol, n) in enumerate(P32_TOP):
+        p = prog(t, 0.15 + i * DURS[2] * 0.11, 0.25)
+        if p <= 0:
+            continue
+        yy = 420 + i * 165
+        card(d, (50, yy, 1030, yy + 148), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=20)
+        d.text((80, yy + 14), f"{i + 1}. {prob}", font=font("ExtraBold", 40), fill=mix((30, 40, 60), p))
+        bw = int(560 * n / 31 * p)
+        d.rounded_rectangle((80, yy + 70, 80 + max(bw, 12), yy + 86), 8, fill=mix(RED if i == 0 else (217, 119, 6) if i < 3 else (37, 99, 235), p))
+        d.text((80, yy + 96), "Fondo: " + sol, font=font("Medium", 30), fill=mix((22, 120, 60), p))
+        chip = f"{n} veces"
+        f = font("Black", 34)
+        w = d.textlength(chip, font=f) + 44
+        d.rounded_rectangle((1000 - w, yy + 20, 1000, yy + 76), 24, fill=mix((30, 40, 60), p))
+        d.text((1000 - w + 22, yy + 25), chip, font=f, fill=mix(WHITE, p))
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1270, 960, 1380), 30, fill=mix(GREEN, p))
+        ctext(d, 1288, "94 de 120 · con solución de fondo", font("Black", 42), mix(BG, p), 120, 960)
+
+
+def p32s4(im, d, t):
+    prompt_scene(P32_PROMPT)(im, d, t)
+    p = prog(t, DURS[3] * 0.55, 0.2)
+    if p > 0:
+        d.rounded_rectangle((170, 1400, 910, 1475), 30, fill=mix(GREEN, p))
+        ctext(d, 1412, "3 tickets de ejemplo c/u", font("Black", 42), mix(BG, p), 170, 910)
+
+
+P32_PROMPT = ("Te paso los tickets de soporte del mes. Agrupalos por problema y decime los 5 que más se repiten, "
+              "con cuántos tickets tiene cada uno (contalos, no estimes) y una solución de fondo para que no vuelva. "
+              "De cada problema mostrame 3 números de ticket de ejemplo.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -3629,6 +3703,7 @@ def g5(im, d, t):
 PARTS = {
     "regla": [g1, g2, g3, g4, g5],
     "unvideo": [m1, m2, m3, m4, w5],
+    32: [p32s1, chat_scene("Le pasás los tickets", "Decime qué problemas se repiten más en los tickets de este mes y cómo los soluciono de fondo.", "tickets_noviembre.csv"), p32s3, p32s4, s5],
     31: [p31s1, chat_scene("Le pasás el inventario", "Decime qué computadoras tengo que renovar primero con este inventario.", "inventario.xlsx"), p31s3, p31s4, s5],
     30: [p30s1, chat_scene("Le pasás el manual", "Armame las preguntas que siempre hace alguien nuevo, con la respuesta del manual.", "manual.pdf"), p30s3, p30s4, s5],
     29: [p29s1, chat_scene("Le pasás la planilla", "Sacame las horas extra de cada uno con estas fichadas del mes.", "fichadas.xlsx"), p29s3, p29s4, s5],
