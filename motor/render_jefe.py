@@ -3413,7 +3413,137 @@ def m4(im, d, t):
         ctext(d, 1320, "páginas", font("Bold", 52), mix(WHITE, pc), 150, 930)
 
 
+
+# ---------- Short suelto "regla": la IA descarta 31 reels por una regla con números (8/12) ----------
+G_RED = (239, 68, 68)
+
+
+def g_cross(d, x0, y0, x1, y1, a=1.0, w=8):
+    d.line((x0 + 14, y0 + 14, x1 - 14, y1 - 14), fill=mix(G_RED, a), width=w)
+    d.line((x0 + 14, y1 - 14, x1 - 14, y0 + 14), fill=mix(G_RED, a), width=w)
+
+
+def g1(im, d, t):
+    u_clock(d, 210, 470, 130, 3, 47)
+    card(d, (110, 620, 310, 700), fill=CARD, outline=YEL, r=20, width=4)
+    ctext(d, 628, "03:47", font("Black", 56), YEL, 110, 310)
+    n = int(round(31 * prog(t, 0.2, DURS[0] * 0.35)))
+    ctext(d, 330, f"{n}", font("Black", 230), WHITE, 380, 1020)
+    ctext(d, 600, "reels mirados", font("Bold", 52), MUTED, 380, 1020)
+    tx0 = DURS[0] * 0.5
+    killed = 0
+    for i in range(31):
+        col, row = i % 8, i // 8
+        x, y = 68 + col * 118, 760 + row * 150
+        p = prog(t, 0.2 + i * DURS[0] * 0.35 / 31, 0.2)
+        if p <= 0:
+            continue
+        d.rounded_rectangle((x, y, x + 100, y + 130), 14, fill=mix((40, 56, 84), p), outline=mix(LINE, p), width=3)
+        d.polygon([(x + 40, y + 45), (x + 40, y + 85), (x + 68, y + 65)], fill=mix(MUTED, p))
+        pk = prog(t, tx0 + i * DURS[0] * 0.4 / 31, 0.12)
+        if pk > 0:
+            g_cross(d, x, y, x + 100, y + 130, pk, 9)
+            killed += 1
+    if killed:
+        d.rounded_rectangle((150, 1370, 930, 1460), 30, fill=G_RED)
+        ctext(d, 1380, f"descartados: {killed} / 31", font("Black", 56), WHITE, 150, 930)
+    stamp(d, t)
+
+
+def g2(im, d, t):
+    ctext(d, 320, "NO ERAN MALOS", font("Black", 80), WHITE)
+    pc = prog(t, DURS[1] * 0.25, 0.3)
+    if pc > 0:
+        card(d, (80, 470, 1000, 1180), fill=mix((255, 255, 255), pc), outline=mix(YEL, pc), r=30, width=6)
+        ctext(d, 500, "MI REGLA", font("Black", 58), mix((205, 110, 70), pc), 80, 1000)
+        p1 = prog(t, DURS[1] * 0.4, 0.3)
+        if p1 > 0:
+            ctext(d, 600, "≥ 20.000", font("Black", 150), mix((30, 40, 60), p1), 80, 1000)
+            ctext(d, 770, "me gusta", font("Bold", 56), mix((90, 100, 120), p1), 80, 1000)
+        p2 = prog(t, DURS[1] * 0.55, 0.3)
+        if p2 > 0:
+            ctext(d, 850, "o", font("Black", 56), mix((205, 110, 70), p2), 80, 1000)
+            ctext(d, 920, "≥ 5.000", font("Black", 150), mix((30, 40, 60), p2), 80, 1000)
+            ctext(d, 1090, "envíos", font("Bold", 56), mix((90, 100, 120), p2), 80, 1000)
+    p3 = prog(t, DURS[1] * 0.72, 0.3)
+    if p3 > 0:
+        d.rounded_rectangle((110, 1240, 970, 1400), 30, fill=mix(CARD, p3), outline=mix(G_RED, p3), width=5)
+        ctext(d, 1258, "si no llega:", font("Bold", 48), mix(MUTED, p3), 110, 970)
+        ctext(d, 1318, "NO SE ANALIZA", font("Black", 62), mix(G_RED, p3), 110, 970)
+
+
+G_BARS = [("Reel A", 4577), ("Reel B", 1512), ("Reel C", 1178), ("Reel D", 930)]
+
+
+def g3(im, d, t):
+    ctext(d, 320, "EL MEJOR DE AYER", font("Black", 76), WHITE)
+    x0, x1, yb, ytop = 110, 990, 1300, 560
+    card(d, (60, 440, 1020, 1420), fill=CARD, outline=LINE, r=26)
+    # línea roja 20.000
+    for xx in range(x0, x1, 46):
+        d.line((xx, ytop, xx + 26, ytop), fill=G_RED, width=8)
+    d.rounded_rectangle((640, ytop - 78, 990, ytop - 14), 18, fill=G_RED)
+    ctext(d, ytop - 72, "20.000 me gusta", font("Black", 38), WHITE, 640, 990)
+    d.line((x0, yb, x1, yb), fill=MUTED, width=4)
+    g = prog(t, DURS[2] * 0.1, DURS[2] * 0.4)
+    for i, (lab, v) in enumerate(G_BARS):
+        bx = x0 + 30 + i * 215
+        h = (yb - ytop) * v / 20000 * g
+        col = YEL if i == 0 else (96, 110, 140)
+        d.rounded_rectangle((bx, yb - max(6, h), bx + 160, yb), 14, fill=col)
+        ctext(d, yb + 18, lab, font("Bold", 36), WHITE if i == 0 else MUTED, bx - 20, bx + 180)
+        if g > 0.2:
+            num = f"{int(v * g):,}".replace(",", ".")
+            ctext(d, yb - h - 62, num, font("Black", 44 if i == 0 else 34), YEL if i == 0 else MUTED, bx - 30, bx + 190)
+    p = prog(t, DURS[2] * 0.6, 0.25)
+    if p > 0:
+        s = 1 + 0.2 * (1 - p)
+        d.rounded_rectangle((300, 720, 780, 880), 30, fill=mix(G_RED, p))
+        ctext(d, 738, "NO LLEGÓ", font("Black", int(84 * s)), mix(WHITE, p), 300, 780)
+    p2 = prog(t, DURS[2] * 0.8, 0.25)
+    if p2 > 0:
+        ctext(d, 920, "sin analizar", font("Bold", 54), mix(MUTED, p2), 300, 780)
+
+
+def g4(im, d, t):
+    ctext(d, 320, "EN TIKTOK", font("Black", 80), WHITE)
+    for i in range(4):
+        p = prog(t, 0.1 + i * DURS[3] * 0.08, 0.25)
+        if p <= 0:
+            continue
+        x = 70 + i * 240
+        sel = i == 1 and t > DURS[3] * 0.5
+        d.rounded_rectangle((x, 450, x + 220, 730), 20, fill=mix((40, 56, 84), p), outline=mix(YEL if sel else LINE, p), width=6 if sel else 3)
+        d.polygon([(x + 90, 545), (x + 90, 615), (x + 140, 580)], fill=mix(MUTED, p))
+        m_check(d, x + 185, 485, 30, p)
+    pc = prog(t, DURS[3] * 0.35, 0.25)
+    if pc > 0:
+        d.rounded_rectangle((280, 770, 800, 870), 30, fill=mix(GREEN, pc))
+        ctext(d, 782, "pasaron 4", font("Black", 62), mix(BG, pc), 280, 800)
+    pw = prog(t, DURS[3] * 0.5, 0.25)
+    if pw > 0:
+        card(d, (60, 910, 1020, 1430), fill=mix(CARD, pw), outline=mix((96, 165, 250), pw), r=26, width=4)
+        d.text((100, 935), "bajado  →  texto", font=font("Black", 50), fill=mix(WHITE, pw))
+        wave_bars(d, t, 100, 1020, 880, 110, pw)
+        for j, wl in enumerate([820, 760, 640, 700]):
+            pl = prog(t, DURS[3] * (0.62 + j * 0.07), 0.2)
+            if pl > 0:
+                d.rounded_rectangle((100, 1170 + j * 60, 100 + int(wl * pl), 1200 + j * 60), 10, fill=mix(WHITE, pl * 0.85))
+
+
+def g5(im, d, t):
+    ctext(d, 420, "COMENTÁ", font("Black", 130), WHITE)
+    pulse = 1 + 0.05 * abs(((t * 2) % 2) - 1)
+    ctext(d, 580, "GUIA", font("Black", int(220 * pulse)), YEL)
+    ctext(d, 860, "y te mando 10 tareas más", font("Bold", 58), WHITE)
+    ctext(d, 945, "con su prompt, gratis", font("Medium", 50), MUTED)
+    by = 1110 + int(30 * abs(((t * 1.6) % 2) - 1))
+    cx = W // 2
+    d.polygon([(cx - 80, by), (cx + 80, by), (cx, by + 110)], fill=YEL)
+
+
 PARTS = {
+    "regla": [g1, g2, g3, g4, g5],
     "unvideo": [m1, m2, m3, m4, w5],
     30: [p30s1, chat_scene("Le pasás el manual", "Armame las preguntas que siempre hace alguien nuevo, con la respuesta del manual.", "manual.pdf"), p30s3, p30s4, s5],
     29: [p29s1, chat_scene("Le pasás la planilla", "Sacame las horas extra de cada uno con estas fichadas del mes.", "fichadas.xlsx"), p29s3, p29s4, s5],
