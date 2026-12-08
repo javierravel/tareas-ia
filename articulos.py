@@ -2145,3 +2145,55 @@ ARTICULOS.append({
 ["¿Sirve para impresoras o notebooks?", "Sí. Cambiá las columnas por las que importan en cada caso (por ejemplo, batería en las notebooks) y pedile el mismo orden con su motivo."],
 ],
 })
+
+ARTICULOS.append({
+"slug": "problemas-repetidos-en-tickets-de-soporte-con-ia",
+"num": 48,
+"titulo": "Cómo encontrar los problemas que más se repiten en los tickets de soporte con IA (y arreglarlos de fondo)",
+"corto": "Tickets de soporte → lo que más se repite",
+"desc": "Tenés 120 tickets de soporte en el mes y nadie sabe qué es lo que más se repite: pasale la lista a la IA y te saca los 5 problemas que más vuelven, con cuántas veces pasó cada uno y una solución de fondo. El truco: que te muestre 3 tickets de ejemplo de cada problema para comprobar que no inventó nada.",
+"video": "IBuFscIg6sE",
+"fecha": "2026-12-09",
+"cuerpo": """
+<p>En soporte se apagan incendios todo el día: la impresora, la contraseña, el wifi, otra vez la impresora. A fin de mes hay 120 tickets cerrados y la sensación de que siempre es lo mismo, pero nadie lo contó. Con la IA convertís esa lista en los 5 problemas que más se repiten, cada uno con su cantidad y una solución de fondo, así el mes que viene hay menos tickets en vez de los mismos.</p>
+
+<h2>Qué vas a tener al final</h2>
+<ul>
+<li>Los 5 problemas que más se repitieron en el mes, de mayor a menor.</li>
+<li>Para cada uno: cuántos tickets tuvo (contados, no estimados).</li>
+<li>Una solución de fondo para que no vuelva (por ejemplo: actualizar el driver de la impresora, avisar antes de que venza la contraseña).</li>
+<li>3 números de ticket de ejemplo por problema, para que puedas comprobar que el grupo está bien armado.</li>
+</ul>
+
+<h2>Paso a paso</h2>
+<ol>
+<li>Exportá los tickets del mes a Excel o CSV: número, fecha, asunto y, si lo tenés, la descripción o la solución que se aplicó.</li>
+<li>Sacá nombres, mails y datos personales de los usuarios: para esta tarea no hacen falta.</li>
+<li>Pasale el archivo a Claude con el prompt de abajo.</li>
+<li>Abrí los 3 tickets de ejemplo de cada problema: si alguno no corresponde, pedile que vuelva a agrupar.</li>
+<li>Elegí una solución de fondo para el primero de la lista y medí el mes que viene si bajaron esos tickets.</li>
+</ol>
+
+{prompt}
+
+<h2>Por qué pedirle que cuente y no que estime</h2>
+<p>Si no se lo aclarás, la IA puede contestar "alrededor de 30" o "muchos". Pidiéndole que cuente, tenés un número que podés llevar a una reunión y comparar con el mes siguiente.</p>
+
+<h2>Por qué pedirle tickets de ejemplo</h2>
+<p>Agrupar es la parte donde más se puede equivocar: dos problemas parecidos pueden quedar juntos, o uno puede quedar partido en dos. Con 3 números de ticket por grupo, en un minuto revisás si el agrupamiento tiene sentido, sin tener que releer los 120.</p>
+
+<h2>Cuidado</h2>
+<ul>
+<li><b>Datos de usuarios.</b> Usá la IA que tu organización permite y no subas nombres, mails ni contraseñas.</li>
+<li><b>La solución de fondo es una propuesta.</b> Vos conocés tu red y tus equipos: decidí cuál conviene y cuánto cuesta.</li>
+<li><b>Asuntos genéricos.</b> Si muchos tickets dicen solo "no anda", pedile que los ponga aparte en vez de adivinar el problema.</li>
+</ul>
+
+<p>En este video te muestro esta misma tarea: 120 tickets de soporte del mes, los 5 problemas que más se repiten con su cantidad y su solución de fondo, y el truco de pedir tickets de ejemplo.</p>
+""",
+"prompt": "Te paso los tickets de soporte del mes. Agrupalos por problema y decime los 5 que más se repiten, con cuántos tickets tiene cada uno (contalos, no estimes) y una solución de fondo para que no vuelva. De cada problema mostrame 3 números de ticket de ejemplo.",
+"faq": [
+["¿Y si los tickets no tienen descripción?", "Funciona con el asunto solo, pero agrupa peor. Si podés, sumá la columna con la solución que se aplicó: ayuda mucho a separar los problemas."],
+["¿Puedo compararlo con el mes anterior?", "Sí. Pasale los dos meses y pedile la misma tabla con una columna por mes, así ves si la solución de fondo bajó los tickets."],
+],
+})
