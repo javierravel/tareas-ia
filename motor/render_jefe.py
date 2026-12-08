@@ -2881,6 +2881,90 @@ P30_PROMPT = ("Te paso el manual del empleado. Armame las 10 preguntas que más 
               "el manual. Las preguntas típicas que el manual no responde, ponelas aparte.")
 
 
+# ---------- Parte 31: inventario de 60 computadoras -> cuáles renovar primero ----------
+P31_ROWS = [("PC-03", "2015", "4 GB", "HDD"), ("PC-11", "2021", "16 GB", "SSD"),
+            ("PC-14", "2016", "4 GB", "HDD"), ("PC-22", "2019", "8 GB", "SSD"),
+            ("PC-27", None, "8 GB", "HDD"), ("PC-35", "2017", "4 GB", "HDD")]
+P31_TOP = [("PC-03 · Recepción", "2015 · 4 GB · disco HDD", 3), ("PC-14 · Compras", "2016 · 4 GB · disco HDD", 3),
+           ("PC-35 · Sala 2", "2017 · 4 GB · disco HDD", 2), ("PC-08 · Caja", "2016 · 8 GB · disco HDD", 2),
+           ("PC-41 · Depósito", "2017 · 4 GB · SSD", 1), ("PC-19 · Secretaría", "2018 · 8 GB · disco HDD", 1)]
+
+
+def p31_col(n):
+    if n >= 3:
+        return RED
+    if n == 2:
+        return (217, 119, 6)
+    return (37, 99, 235)
+
+
+def p31s1(im, d, t):
+    card(d, (60, 330, 1020, 430), fill=CARD, outline=LINE, r=26)
+    n = int(min(60, 3 + t * 20))
+    d.text((100, 350), "Inventario · PCs", font=font("Bold", 44), fill=WHITE)
+    d.rounded_rectangle((640, 345, 990, 415), 30, fill=RED)
+    ctext(d, 352, f"{n} equipos", font("Black", 42), WHITE, 640, 990)
+    card(d, (60, 460, 1020, 1210), fill=(255, 255, 255), outline=(200, 205, 215), r=24)
+    hdr = [("Equipo", 95), ("Año", 360), ("RAM", 560), ("Disco", 790)]
+    d.rectangle((62, 462, 1018, 540), fill=(226, 232, 240))
+    for txt, x in hdr:
+        d.text((x, 478), txt, font=font("ExtraBold", 36), fill=(40, 50, 70))
+    for i, (pc, an, ram, disco) in enumerate(P31_ROWS):
+        p = prog(t, 0.12 + i * 0.22, 0.25)
+        if p <= 0:
+            continue
+        yy = 560 + i * 104
+        if i:
+            d.line((80, yy - 10, 1000, yy - 10), fill=mix((230, 232, 238), p), width=2)
+        c = mix((30, 40, 60), p)
+        d.text((95, yy + 14), pc, font=font("Bold", 36), fill=c)
+        if an:
+            d.text((360, yy + 14), an, font=font("Medium", 36), fill=c)
+        else:
+            d.text((360, yy + 14), "— ?", font=font("Black", 36), fill=mix(RED, p))
+        d.text((560, yy + 14), ram, font=font("Medium", 36), fill=c)
+        d.text((790, yy + 14), disco, font=font("Medium", 36), fill=c)
+    p = prog(t, DURS[0] * 0.6, 0.25)
+    if p > 0:
+        d.rounded_rectangle((120, 1250, 960, 1360), 30, fill=mix(RED, p))
+        ctext(d, 1268, "¿Cuáles cambio primero?", font("Black", 54), mix(WHITE, p), 120, 960)
+    stamp(d, t)
+
+
+def p31s3(im, d, t):
+    d.text((90, 320), "8 para cambiar ya", font=font("Black", 60), fill=WHITE)
+    for i, (pc, det, fallas) in enumerate(P31_TOP):
+        p = prog(t, 0.15 + i * DURS[2] * 0.1, 0.25)
+        if p <= 0:
+            continue
+        yy = 425 + i * 140
+        card(d, (50, yy, 1030, yy + 124), fill=mix((255, 255, 255), p), outline=mix((200, 205, 215), p), r=20)
+        d.text((80, yy + 16), f"{i + 1}. {pc}", font=font("ExtraBold", 40), fill=mix((30, 40, 60), p))
+        d.text((80, yy + 70), det, font=font("Medium", 30), fill=mix((90, 100, 120), p))
+        chip = f"{fallas} falla" + ("s" if fallas > 1 else "")
+        f = font("Black", 34)
+        w = d.textlength(chip, font=f) + 44
+        d.rounded_rectangle((1000 - w, yy + 34, 1000, yy + 90), 24, fill=mix(p31_col(fallas), p))
+        d.text((1000 - w + 22, yy + 39), chip, font=f, fill=mix(WHITE, p))
+    p = prog(t, DURS[2] * 0.72, 0.3)
+    if p > 0:
+        d.rounded_rectangle((120, 1300, 960, 1410), 30, fill=mix(GREEN, p))
+        ctext(d, 1318, "+2 más · y por qué va cada una", font("Black", 44), mix(BG, p), 120, 960)
+
+
+def p31s4(im, d, t):
+    prompt_scene(P31_PROMPT)(im, d, t)
+    p = prog(t, DURS[3] * 0.62, 0.2)
+    if p > 0:
+        d.rounded_rectangle((170, 1400, 910, 1475), 30, fill=mix(RED, p))
+        ctext(d, 1412, "5 sin dato → revisar", font("Black", 42), mix(WHITE, p), 170, 910)
+
+
+P31_PROMPT = ("Te paso el inventario de las computadoras: año de compra, memoria, disco y fallas del último año. "
+              "Ordenalas de la más urgente a la menos urgente para renovar, con una línea de por qué va cada una. "
+              "No adivines: si falta el año u otro dato, marcala \"revisar\" y no la ordenes.")
+
+
 # ---------- Short suelto: "Mi IA usa 3 conectores a las 3:47" (3/12) ----------
 K_PLUGS = [("Mac", (96, 165, 250)), ("Chrome", (34, 197, 94)), ("Proyecto", (205, 110, 70))]
 
@@ -3545,6 +3629,7 @@ def g5(im, d, t):
 PARTS = {
     "regla": [g1, g2, g3, g4, g5],
     "unvideo": [m1, m2, m3, m4, w5],
+    31: [p31s1, chat_scene("Le pasás el inventario", "Decime qué computadoras tengo que renovar primero con este inventario.", "inventario.xlsx"), p31s3, p31s4, s5],
     30: [p30s1, chat_scene("Le pasás el manual", "Armame las preguntas que siempre hace alguien nuevo, con la respuesta del manual.", "manual.pdf"), p30s3, p30s4, s5],
     29: [p29s1, chat_scene("Le pasás la planilla", "Sacame las horas extra de cada uno con estas fichadas del mes.", "fichadas.xlsx"), p29s3, p29s4, s5],
     28: [p28s1, chat_scene("Le pasás la planilla", "Decime qué productos tengo que reponer para el pedido del viernes.", "stock.xlsx"), p28s3, p28s4, s5],
